@@ -2,13 +2,23 @@
 // keep that to itself, and ev-figures.js read a boolean off the DOM by checking whether the
 // logout menu item was visible — which works as a yes/no and can never carry a name.
 //
-// Every test here aborts all http(s), so silent SSO and /account/me cannot run. A signed-in
-// visitor is a seeded ev_token: that drives decodeName() synchronously, and refreshName()'s
-// fetch failing is a path the existing code already handles by keeping the JWT-derived name.
+// Every test here aborts all http(s) except what a case fulfils. A signed-in visitor is a
+// session check (/api/auth/session) answered with a token: the token is held in memory only
+// (audit F6-04 — it used to be a seeded localStorage ev_token), decodeName() reads its name,
+// and refreshName()'s fetch failing is a path the code handles by keeping the JWT-derived name.
 const { chromium } = require('playwright');
 const assert = require('assert');
+const path = require('path');
+const { pathToFileURL } = require('url');
 
-const URL = 'file:///C:/ev-landing/ev-landing-main/index.html#figdebug';
+const URL = pathToFileURL(path.resolve(__dirname, '../../index.html')).href + '#figdebug';
+
+// Answer the session check with a token, the way the accounts API's cookie does.
+function sessionWith(tok) {
+  return function (r) {
+    return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ access_token: tok }) });
+  };
+}
 
 // An unsigned JWT with the payload we want. Nothing verifies the signature client-side;
 // decodeName() only base64-decodes the middle segment.
@@ -47,19 +57,17 @@ async function makePage(browser, init) {
   // ── signed in: the name reaches EVSession, not just the menu
   {
     const t = token({ display_name: 'Chris Cantrell' });
-    // Built by hand rather than via makePage(): the token has to be seeded by an init
-    // script that TAKES AN ARGUMENT, which makePage's fixed signature cannot pass along.
+    // Built by hand rather than via makePage(): the session check has to be answered with
+    // this token, which makePage's fixed signature cannot pass along.
     const p2 = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     await p2.route('**/*', function (r) {
       return /^https?:/.test(r.request().url()) ? r.abort() : r.continue();
     });
-    await p2.addInitScript(function (tok) {
-      try { localStorage.setItem('ev_token', tok); } catch (e) {}
-    }, t);
+    await p2.route('**/api/auth/session', sessionWith(t));
     await p2.goto(URL);
     await p2.waitForTimeout(500);
     const s = await p2.evaluate(function () { return window.EVSession; });
-    assert.strictEqual(s.loggedIn, true, 'a stored token must publish loggedIn');
+    assert.strictEqual(s.loggedIn, true, 'a session token must publish loggedIn');
     assert.strictEqual(s.name, 'Chris Cantrell', 'the JWT display_name must reach EVSession');
     // and the menu still agrees — this replaces a DOM scrape, it does not break it
     const menu = await p2.evaluate(function () {
@@ -119,8 +127,8 @@ async function makePage(browser, init) {
 
   // ── a refined name from /account/me must reach EVSession too, not just the menu
   //
-  // Every other case in this file aborts all http(s) so silent SSO/refresh can never run.
-  // This one path is unreachable under that convention, so it gets the one exception: the
+  // Every other case in this file aborts all http(s) except the session check. This one
+  // path is unreachable under that convention, so it gets one more exception: the
   // /api/account/me request is fulfilled with a mock response instead of aborted. Everything
   // else is still aborted — register the abort-all route first so the specific one (added
   // after) wins for that URL, per Playwright's route precedence.
@@ -137,9 +145,7 @@ async function makePage(browser, init) {
         body: JSON.stringify({ display_name: 'Refined Name' })
       });
     });
-    await p3.addInitScript(function (tok) {
-      try { localStorage.setItem('ev_token', tok); } catch (e) {}
-    }, t);
+    await p3.route('**/api/auth/session', sessionWith(t));
     await p3.goto(URL);
     await p3.waitForTimeout(600);
     const s = await p3.evaluate(function () {
