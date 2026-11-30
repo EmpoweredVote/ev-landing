@@ -2140,7 +2140,13 @@
         (function () {
             var AUTH_HUB  = 'https://accounts.empowered.vote';
             var API_HUB   = 'https://accounts-api.empowered.vote';
-            var TOKEN_KEY = 'ev_token';
+            // SECURITY (audit F6-04): the access token is held in memory only, in this
+            // closure. It used to be kept in localStorage as `ev_token`, where any script on
+            // the page could read it. The accounts API keeps the session in an httpOnly
+            // cookie that no script can read, and /api/auth/session trades it for a fresh
+            // token, so every page load asks the cookie and writes the token nowhere.
+            // Keys older builds stored the token under; deleted from both storage areas.
+            var LEGACY_TOKEN_KEYS = ['ev_token'];
 
             var btn      = document.getElementById('profile-btn');
             var dropdown = document.getElementById('profile-menu-dropdown');
@@ -2150,6 +2156,9 @@
 
             // Sign in → central auth hub, returning to wherever the visitor is now
             if (signin) signin.href = AUTH_HUB + '/login?redirect=' + encodeURIComponent(window.location.href);
+            // No signed-out flash: "Sign in" stays hidden until the first session check
+            // answers. showLoggedIn()/showLoggedOut() reveal the right item.
+            if (signin) signin.hidden = true;
 
             // ---- dropdown open/close ----
             function openMenu()  { if (dropdown) { dropdown.hidden = false; if (btn) btn.setAttribute('aria-expanded', 'true'); } }
@@ -2167,13 +2176,49 @@
                 if (e.key === 'Escape' && dropdown && !dropdown.hidden) { closeMenu(); if (btn) btn.focus(); }
             });
 
-            function getToken()   { try { return localStorage.getItem(TOKEN_KEY); } catch (e) { return null; } }
-            function setToken(t)  { try { localStorage.setItem(TOKEN_KEY, t); } catch (e) {} }
-            function clearToken() { try { localStorage.removeItem(TOKEN_KEY); } catch (e) {} }
+            var memToken = null;
+            function getToken()   { return memToken; }
+            function setToken(t)  { memToken = t || null; }
+            function clearToken() { memToken = null; }
+
+            function purgeStoredTokens() {
+                ['localStorage', 'sessionStorage'].forEach(function (area) {
+                    var store;
+                    try { store = window[area]; } catch (e) { return; } // blocked storage
+                    if (!store) return;
+                    LEGACY_TOKEN_KEYS.forEach(function (k) { try { store.removeItem(k); } catch (e) {} });
+                });
+            }
+            purgeStoredTokens();
+
+            // Ask the session cookie for a fresh token. One request at a time: callers that
+            // arrive while one is in flight share it. Resolves to one of
+            //   'authenticated' — memToken now holds a fresh token
+            //   'signed_out'    — a 401: the session is over (the ONLY answer that signs out)
+            //   'unavailable'   — a 5xx, a network failure or a timeout: the session may be
+            //                     fine, so the token in memory (if any) is kept
+            var inflight = null;
+            function refreshSession() {
+                if (inflight) return inflight;
+                var controller = new AbortController();
+                var timeout = setTimeout(function () { controller.abort(); }, 3000);
+                inflight = fetch(API_HUB + '/api/auth/session', { credentials: 'include', signal: controller.signal })
+                    .then(function (res) {
+                        if (res.status === 401) { clearToken(); return 'signed_out'; }
+                        if (!res.ok) return 'unavailable';
+                        return res.json().then(function (data) {
+                            if (data && data.access_token) { setToken(data.access_token); return 'authenticated'; }
+                            return 'unavailable';
+                        });
+                    })
+                    .catch(function () { return 'unavailable'; })
+                    .then(function (status) { clearTimeout(timeout); inflight = null; return status; });
+                return inflight;
+            }
 
             // Who you are, for anything on the page that needs it — the greeter picks a line
             // with it (see ev-lines.js). These two functions are already the single funnel
-            // every auth path ends in (hash token, stored token, silent SSO, a 401, logout),
+            // every auth path ends in (hash token, session cookie, a 401, logout),
             // so publishing here covers all of them without touching the fetch logic.
             //
             // Resolution is asynchronous and silent SSO has a 3s budget, so a snapshot read at
@@ -2203,15 +2248,14 @@
                 publishSession(false, null);
             }
 
-            // Capture a token handed back via the login redirect hash (#access_token=...)
-            function extractHashToken() {
+            // Take a token handed back via the login redirect hash (#access_token=...),
+            // clear it from the address bar, and keep it in memory only — never storage.
+            function takeHashToken() {
                 if (window.location.hash.indexOf('access_token=') === -1) return null;
                 var params = new URLSearchParams(window.location.hash.substring(1));
                 var t = params.get('access_token');
-                if (!t) return null;
                 window.history.replaceState(null, '', window.location.pathname + window.location.search);
-                setToken(t);
-                return t;
+                return t || null;
             }
 
             // Best-effort display name straight from the JWT payload (no extra request)
@@ -2225,16 +2269,28 @@
             }
 
             // Refine the name from /account/me (same host as the session check).
-            // If CORS blocks it we keep the JWT-derived name; an explicit 401 means a
-            // stale token → drop back to logged-out.
-            function refreshName(token) {
-                fetch(API_HUB + '/api/account/me', {
+            // If CORS blocks it we keep the JWT-derived name. A 401 means the token in
+            // memory has expired: get a fresh one from the session cookie and retry once.
+            // Only a 401 from the session check itself drops back to logged-out; a server
+            // or network failure keeps the visitor signed in (audit F6-04).
+            function getMe(token) {
+                return fetch(API_HUB + '/api/account/me', {
                     credentials: 'include',
                     headers: token ? { Authorization: 'Bearer ' + token } : {}
+                });
+            }
+            function refreshName(token) {
+                getMe(token)
+                .then(function (res) {
+                    if (res.status !== 401) return res;
+                    return refreshSession().then(function (status) {
+                        if (status === 'signed_out') { showLoggedOut(); return null; }
+                        if (status !== 'authenticated') return null;
+                        return getMe(getToken());
+                    });
                 })
                 .then(function (res) {
-                    if (res.status === 401) { clearToken(); showLoggedOut(); return null; }
-                    return res.ok ? res.json() : null;
+                    return res && res.ok ? res.json() : null;
                 })
                 .then(function (data) {
                     // Route the refined name through the same funnel every other path uses,
@@ -2265,24 +2321,37 @@
                 refreshName(token);
             }
 
-            // 1) Token from the redirect hash, or one already stored locally
-            var token = extractHashToken() || getToken();
-            if (token) {
-                activate(token);
+            // 1) Token from the redirect hash (kept in memory only), else
+            // 2) the shared .empowered.vote session cookie.
+            var handed = takeHashToken();
+            if (handed) {
+                setToken(handed);
+                activate(handed);
             } else {
-                // 2) Silent SSO via the shared .empowered.vote session cookie
-                var controller = new AbortController();
-                var timeout = setTimeout(function () { controller.abort(); }, 3000);
-                fetch(API_HUB + '/api/auth/session', { credentials: 'include', signal: controller.signal })
-                    .then(function (res) { clearTimeout(timeout); return res.ok ? res.json() : null; })
-                    .then(function (data) {
-                        if (data && data.access_token) { setToken(data.access_token); activate(data.access_token); }
-                        else showLoggedOut();
-                    })
-                    // Offline, blocked, or timed out. showLoggedOut() leaves "Sign in" visible
-                    // exactly as before; what it adds is telling listeners the answer is
+                refreshSession().then(function (status) {
+                    if (status === 'authenticated') { activate(getToken()); return; }
+                    // Signed out, or offline/blocked/timed out with no token to keep.
+                    // showLoggedOut() shows "Sign in" and tells listeners the answer is
                     // "nobody" rather than "not yet".
-                    .catch(function () { clearTimeout(timeout); showLoggedOut(); });
+                    showLoggedOut();
+                    if (status === 'unavailable') retryWhenBack();
+                });
+            }
+
+            // The accounts API was unreachable at load: ask again when the tab comes back
+            // into view or the network returns.
+            function retryWhenBack() {
+                function retry() {
+                    if (document.visibilityState !== 'visible' || getToken()) return;
+                    refreshSession().then(function (status) {
+                        if (status === 'unavailable') return;
+                        window.removeEventListener('online', retry);
+                        document.removeEventListener('visibilitychange', retry);
+                        if (status === 'authenticated') activate(getToken());
+                    });
+                }
+                window.addEventListener('online', retry);
+                document.addEventListener('visibilitychange', retry);
             }
 
             // Logout → clear the session, then reset to logged-out
