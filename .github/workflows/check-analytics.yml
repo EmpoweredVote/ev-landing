@@ -59,6 +59,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Sign-in tokens are scrubbed from every analytics event (F6-05)
+        # Plain Node, no install: runs analytics.js in a sandbox and calls its
+        # before_send. See tests/analytics/token-scrub.mjs.
+        run: node tests/analytics/token-scrub.mjs
+
       - name: Verify every page-rendering HTML file includes analytics.js
         run: |
           missing=()

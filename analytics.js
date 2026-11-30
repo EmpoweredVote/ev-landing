@@ -38,8 +38,55 @@
     var PH_RECENT_EXCEPTIONS = new Map();
     var PH_DEDUP_WINDOW_MS = 5000;
 
+    // ── Sign-in token scrub (security audit 2026-12, finding F6-05) ──────────
+    // After sign-in this page receives the access token in the address fragment
+    // (#access_token=…) and removes it with history.replaceState, but PostHog's
+    // default pageview capture can record the address before that runs. So every
+    // event is scrubbed here, before any other filter: the token keys are removed
+    // from the query and fragment of every string in properties, $set and
+    // $set_once, at any depth (web vitals nest a $current_url per metric). A
+    // percent-encoded token the parameter pass cannot see is redacted in place.
+    // Mirrors scrubTokens.ts in @empoweredvote/analytics — keep the two in sync.
+    // No regex lookbehind: older Safari fails to PARSE it, which would take the
+    // whole file, and all tracking, down with it.
+    var PH_TOKEN_KEYS = 'access_token|refresh_token|id_token|provider_token|provider_refresh_token';
+    var PH_TOKEN_PARAM = new RegExp('([?#&])(?:' + PH_TOKEN_KEYS + ')=[^&#]*&?', 'i');
+    var PH_TOKEN_ANYWHERE = new RegExp('(' + PH_TOKEN_KEYS + ')(=|%3D)[^&#%\\s]*', 'gi');
+
+    function phScrubUrl(url) {
+        if (!/token/i.test(url)) return url;
+        var out = url;
+        // One parameter per pass: a single global replace would skip the next
+        // parameter when the previous match consumed its separator.
+        for (var i = 0; i < 20; i++) {
+            var next = out.replace(PH_TOKEN_PARAM, '$1');
+            if (next === out) break;
+            out = next;
+        }
+        if (out !== url) {
+            out = out.replace(/&(?=#|$)/g, '').replace(/\?(?=#|$)/g, '').replace(/#$/, '');
+        }
+        return out.replace(PH_TOKEN_ANYWHERE, '$1$2[redacted]');
+    }
+
+    function phScrubValue(value, depth) {
+        if (typeof value === 'string') return phScrubUrl(value);
+        if (depth >= 8 || !value || typeof value !== 'object') return value;
+        if (Array.isArray(value)) {
+            for (var i = 0; i < value.length; i++) value[i] = phScrubValue(value[i], depth + 1);
+            return value;
+        }
+        var keys = Object.keys(value);
+        for (var k = 0; k < keys.length; k++) value[keys[k]] = phScrubValue(value[keys[k]], depth + 1);
+        return value;
+    }
+
     function phBeforeSend(event) {
-        if (!event || event.event !== '$exception') return event;
+        if (!event) return event;
+        phScrubValue(event.properties, 0);
+        if (event.$set) phScrubValue(event.$set, 0);
+        if (event.$set_once) phScrubValue(event.$set_once, 0);
+        if (event.event !== '$exception') return event;
         var list = (event.properties && event.properties['$exception_list']) || [];
         var first = list.length ? list[0] : {};
         var type = first['$exception_type'] || '';
