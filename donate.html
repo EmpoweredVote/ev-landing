@@ -27,13 +27,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- No-flash theme boot: matches newsletter.html / feedback.html. Dark is the site default. -->
-  <script>
-    (function () {
-      var s = localStorage.getItem('ev:color-scheme');
-      var t = (s === 'dark' || s === 'light') ? s : 'dark';
-      document.documentElement.dataset.theme = t;
-    })();
-  </script>
+  <script src="privacy-theme-boot.js"></script>
 
   <!-- Givebutter widget library (loads the <givebutter-widget> element below).
        ?acct= is required and pairs with the widget id (jb95Pp). Dashboard: Settings > Integrations > Widgets. -->
@@ -216,110 +210,8 @@
     </div>
   </footer>
 
-  <script>
-    (function () {
-      var KEY = 'ev:color-scheme';
-      document.getElementById('theme-toggle').addEventListener('click', function () {
-        var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-        localStorage.setItem(KEY, next);
-        document.documentElement.dataset.theme = next;
-      });
-      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
-        var stored = localStorage.getItem(KEY);
-        if (stored !== 'dark' && stored !== 'light') {
-          document.documentElement.dataset.theme = e.matches ? 'dark' : 'light';
-        }
-      });
-    })();
+  <script src="privacy-page.js"></script>
 
-    // Footer: year + newsletter sign-up (same AWS Lambda relay as the rest of the site).
-    (function () {
-      var yearEl = document.getElementById('foot-year');
-      if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-      var toggle = document.getElementById('nl-toggle');
-      var form = document.getElementById('nl-form');
-      var note = document.getElementById('nl-note');
-      var email = document.getElementById('nl-email');
-      var ENDPOINT = 'https://gq2nohazl3447rhtau34o6yqs40vpude.lambda-url.us-east-1.on.aws/';
-
-      toggle.addEventListener('click', function () {
-        var open = form.classList.toggle('open');
-        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-        form.setAttribute('aria-hidden', open ? 'false' : 'true');
-        email.tabIndex = open ? 0 : -1;
-        form.querySelector('.foot-nl-btn').tabIndex = open ? 0 : -1;
-        if (open) setTimeout(function () { email.focus(); }, 260);
-      });
-
-      function setNote(msg, isError) {
-        if (!msg) { note.hidden = true; note.textContent = ''; return; }
-        note.hidden = false;
-        note.textContent = msg;
-        note.classList.toggle('is-error', isError === true);
-      }
-
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        if (!email.checkValidity()) { email.reportValidity(); return; }
-        var btn = form.querySelector('.foot-nl-btn');
-        var payload = { email: email.value.trim(), company: (form.querySelector('input[name="company"]') || {}).value || '' };
-        btn.disabled = true;
-        setNote('Adding you…', false);
-        fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
-          .then(function (r) { return r.json().catch(function () { return { ok: r.ok }; }); })
-          .then(function (data) {
-            if (data && data.ok) { form.reset(); setNote('You’re on the list — thanks for following the build. 🎉', false); }
-            else { setNote((data && data.error) || 'Something went wrong. Please try again.', true); }
-            btn.disabled = false;
-          })
-          .catch(function () { setNote('Couldn’t reach us just now. Please try again in a moment.', true); btn.disabled = false; });
-      });
-    })();
-  </script>
-
-  <script>
-    // ── Donation-funnel analytics (decision 0021; Chris Cantrell's ask) ───────
-    // PostHog here is cookieless, so these events carry NO cross-site identifier
-    // — only a plain ?src= label saying where the visit came from. PostHog also
-    // CANNOT see a completed donation: the card flow runs inside GiveButter's
-    // cross-domain iframe, and completion is recorded server-side by the
-    // givebutter-webhook into treasury — never here. So we capture two honest
-    // steps: the /donate page was viewed (with its source), and the visitor
-    // engaged the widget (the furthest client-side signal before the iframe
-    // takes over). "Engaged" is NOT "donated".
-    (function () {
-      if (typeof posthog === 'undefined') return;
-
-      // Source marker from the inbound link, e.g. /donate?src=financials. A plain
-      // URL label, not an identifier. Missing marker → a direct visit.
-      var raw = new URLSearchParams(window.location.search).get('src');
-      var source = raw ? raw.slice(0, 64) : 'direct';
-
-      posthog.capture('landing_donate_viewed', { source: source });
-
-      // First real interaction with the GiveButter embed, fired at most once. The
-      // widget may render inline (pointerdown bubbles to the slot) or as an iframe
-      // (clicking into it moves focus and blurs the window). Cover both; neither
-      // depends on GiveButter emitting a postMessage.
-      var slot = document.querySelector('.gb-slot');
-      var engaged = false;
-      function fireEngaged() {
-        if (engaged || !slot) return;
-        engaged = true;
-        posthog.capture('landing_donate_widget_engaged', { source: source });
-      }
-      if (slot) {
-        slot.addEventListener('pointerdown', fireEngaged, true);
-        window.addEventListener('blur', function () {
-          // Let activeElement settle, then see if focus went into the embed.
-          setTimeout(function () {
-            var ae = document.activeElement;
-            if (ae && ae !== slot && slot.contains(ae)) fireEngaged();
-          }, 0);
-        }, true);
-      }
-    })();
-  </script>
+  <script src="donate-funnel.js"></script>
 </body>
 </html>

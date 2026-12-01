@@ -49,6 +49,10 @@ Follow "Publishing a new edition" in the README exactly. In outline:
 1. **Freeze the outgoing edition first.** `cp briefing/index.html briefing/<its date>/index.html`,
    then retitle it, point its canonical at its own dated address, add `robots: noindex`, and
    insert the `.archived` banner. The worked example is `briefing/2026-09-11/index.html`.
+   `node briefing/freeze.mjs <copy> <date> "<Month D, YYYY>"` does those edits and also copies the
+   page's script files (`section-marker.js`, `coverage-maps.js`, `briefing-picker.js`) into the
+   dated folder. Never write an inline `<script>` into a page: the site's Content-Security-Policy
+   refuses it.
    **Nothing else in this job matters if this step is skipped** — publishing over an unfrozen
    predecessor destroys it and there is no other copy.
 2. Give tonight's edition its dated folder with a forwarder to `/briefing`.

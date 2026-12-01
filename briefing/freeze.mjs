@@ -20,8 +20,16 @@
 // <div class="wrap">. Change any of those in briefing/index.html and this throws
 // on the next freeze, naming the one it could not find. That is the intended
 // failure -- fix the string here, do not loosen the match.
+//
+// SCRIPTS. The page loads its scripts from files beside it (section-marker.js and the
+// rest), because the site's Content-Security-Policy refuses inline scripts (audit F6-03).
+// An archived edition must not change when the current one's scripts do, so this also
+// copies every script the page names by a bare relative path from briefing/ into the
+// copy's own folder. A missing script throws before anything is written.
 
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, copyFileSync, existsSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 const p = process.argv[2], date = process.argv[3], human = process.argv[4];
 if (!p || !/^\d{4}-\d{2}-\d{2}$/.test(date || '') || !human) {
   throw new Error('usage: node briefing/freeze.mjs <copy>/index.html YYYY-MM-DD "Month D, YYYY"');
@@ -51,5 +59,9 @@ sub1(`<div class="wrap">${E}`,
      `  <b>This is an archived briefing.</b>  It was published on <b>${human}</b> and has not been${E}` +
      `  changed since.  Every figure on this page was true on that date and is not kept current.${E}` +
      `  For where the platform stands today, read the <a href="/briefing">current briefing</a>.${E}</div>${E}`);
+const HERE = dirname(fileURLToPath(import.meta.url));
+const scripts = [...s.matchAll(/<script src="([^"/:]+\.js)"><\/script>/g)].map((m) => m[1]);
+for (const f of scripts) if (!existsSync(join(HERE, f))) throw new Error(`the page loads ${f}, which is not in briefing/`);
 writeFileSync(p, s);
-console.log('frozen', p, s.length, crlf ? 'CRLF' : 'LF');
+for (const f of scripts) copyFileSync(join(HERE, f), join(dirname(p), f));
+console.log('frozen', p, s.length, crlf ? 'CRLF' : 'LF', '+ ' + (scripts.join(', ') || 'no scripts'));

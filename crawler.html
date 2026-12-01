@@ -26,13 +26,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Anti-FOUC: apply theme before first paint -->
-  <script>
-      (function () {
-          var s = localStorage.getItem('ev:color-scheme');
-          var t = (s === 'dark' || s === 'light') ? s : 'dark';
-          document.documentElement.dataset.theme = t;
-      })();
-  </script>
+  <script src="newsletter-theme-boot.js"></script>
   <style>
     :root {
       --bg: #F7F7F8;
@@ -372,26 +366,6 @@ Disallow: /</code></pre>
     </p>
   </div>
 
-  <script>
-    // Theme management — mirrors feedback.html / newsletter.html.
-    // Priority: stored ev:color-scheme → dark. The OS scheme only gets a say mid-session
-    // when nothing is stored (the matchMedia listener below).
-    (function () {
-      var KEY = 'ev:color-scheme';
-
-      document.getElementById('theme-toggle').addEventListener('click', function () {
-        var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-        localStorage.setItem(KEY, next);
-        document.documentElement.dataset.theme = next;
-      });
-
-      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
-        var stored = localStorage.getItem(KEY);
-        if (stored !== 'dark' && stored !== 'light') {
-          document.documentElement.dataset.theme = e.matches ? 'dark' : 'light';
-        }
-      });
-    })();
-  </script>
+  <script src="crawler-page.js"></script>
 </body>
 </html>

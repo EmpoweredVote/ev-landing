@@ -58,6 +58,15 @@ Then, by hand, in `briefing/2026-09-22/index.html`:
 - insert the `.archived` banner and its CSS immediately after `<div class="wrap">`.
 
 Copy all three from `briefing/2026-09-11/index.html`; it is the worked example.
+(`node briefing/freeze.mjs` does all three.)
+
+**The page's scripts are files, and the freeze needs them too.**  The site's
+Content-Security-Policy refuses inline scripts (audit F6-03), so the edition loads
+`section-marker.js`, `coverage-maps.js` and `briefing-picker.js` from beside it.  Copy them into
+the dated folder with the page, so the archive keeps the scripts it was published with.
+`freeze.mjs` does this, and refuses if one is missing.  Never add an inline `<script>` to the
+page; put new behaviour in a file next to it.  `tests/meta/no-inline-script.mjs` checks every
+page.
 
 ```bash
 # 2. Write the new edition into briefing/index.html.  Fresh prose.  Keep the stylesheet,
