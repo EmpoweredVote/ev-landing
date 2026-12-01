@@ -23,6 +23,8 @@ function jwt(payload) {
 }
 const SECRET = jwt({ display_name: 'From Cookie', marker: 'AT-SECRET-must-never-be-stored' });
 const HANDED = jwt({ display_name: 'From Hash', marker: 'AT-HANDED-must-never-be-stored' });
+// A token the session check hands out first and /account/me then refuses (expired).
+const STALE = jwt({ display_name: 'Stale', marker: 'AT-STALE-must-never-be-stored' });
 const PLANTED = 'PLANTED-by-another-script';
 
 const json = (status, body) => ({ status, contentType: 'application/json', body: JSON.stringify(body) });
@@ -76,7 +78,7 @@ async function state(page) {
   }));
 }
 
-const leaks = (s) => s.stored.filter((v) => /AT-SECRET|AT-HANDED|PLANTED|eyJ/.test(v) || v.split('.').length === 3);
+const leaks = (s) => s.stored.filter((v) => /AT-SECRET|AT-HANDED|AT-STALE|PLANTED|eyJ/.test(v) || v.split('.').length === 3);
 
 async function waitFor(page, fn, ms = 4000) {
   await page.waitForFunction(fn, null, { timeout: ms });
@@ -121,15 +123,21 @@ async function waitFor(page, fn, ms = 4000) {
     await page.close();
   });
 
-  await check('a #access_token= hand-off is used from memory, cleared from the address bar, and stored nowhere', async () => {
-    const { page } = await open(browser, {
+  // Audit F6-05: a fragment carries no proof of who put it there, so a link holding someone
+  // else's token would sign the visitor into that account. It is cleared and never used.
+  await check('a #access_token= in the address is refused: cleared, never sent, and the visitor stays signed out', async () => {
+    const { page, seen } = await open(browser, {
       plant: false,
       hash: '#access_token=' + HANDED,
+      session: () => json(401, {}),
       me: (auth) => (auth === 'Bearer ' + HANDED ? json(200, { display_name: 'Hash Person' }) : json(401, {})),
     });
-    await waitFor(page, () => window.EVSession && window.EVSession.name === 'Hash Person');
+    await waitFor(page, () => !document.getElementById('menu-signin').hidden);
+    await page.waitForTimeout(200);
     const s = await state(page);
-    assert.strictEqual(s.hash, '');
+    assert.strictEqual(s.hash, '', 'the fragment must be cleared from the address bar');
+    assert.strictEqual(s.session.loggedIn, false, 'a token in the address must not sign anyone in');
+    assert.ok(!seen.me.includes('Bearer ' + HANDED), 'the address token must never be sent');
     assert.deepStrictEqual(leaks(s), []);
     await page.close();
   });
@@ -153,28 +161,31 @@ async function waitFor(page, fn, ms = 4000) {
   });
 
   await check('a 401 from /account/me gets a fresh token from the cookie and retries once', async () => {
+    // The first session check hands out a token /account/me refuses; the next a good one.
+    let asked = 0;
     const { page, seen } = await open(browser, {
       plant: false,
-      hash: '#access_token=' + HANDED,
-      session: () => json(200, { access_token: SECRET }),
+      session: () => json(200, { access_token: ++asked === 1 ? STALE : SECRET }),
       me: (auth) => (auth === 'Bearer ' + SECRET ? json(200, { display_name: 'Retried' }) : json(401, {})),
     });
     await waitFor(page, () => window.EVSession && window.EVSession.name === 'Retried');
     const s = await state(page);
     assert.strictEqual(s.session.loggedIn, true);
-    assert.deepStrictEqual(seen.me, ['Bearer ' + HANDED, 'Bearer ' + SECRET]);
+    assert.deepStrictEqual(seen.me, ['Bearer ' + STALE, 'Bearer ' + SECRET]);
     assert.deepStrictEqual(leaks(s), []);
     await page.close();
   });
 
   await check('a server error from the session check does not sign a held token out', async () => {
+    // Signed in by the first session check; every later one fails.
+    let asked = 0;
     const { page, seen } = await open(browser, {
       plant: false,
-      hash: '#access_token=' + HANDED,
-      session: () => json(503, {}),
+      session: () => (++asked === 1 ? json(200, { access_token: STALE }) : json(503, {})),
       me: () => json(401, {}),
     });
     await page.waitForTimeout(800);
+    assert.ok(seen.session >= 2, 'the 401 must have asked the session check again');
     const s = await state(page);
     assert.strictEqual(s.session.loggedIn, true, 'a 5xx must not sign the visitor out');
     assert.strictEqual(s.logoutHidden, false);
