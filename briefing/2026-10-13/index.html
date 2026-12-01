@@ -758,73 +758,8 @@
 
 </div>
 
-<script>
-/* Marks the section you are currently reading.  The strip works without this --
-   these are ordinary anchors -- so an unsupported browser just leaves it
-   unmarked rather than broken.
+<script src="section-marker.js"></script>
 
-   Picks the LAST heading scrolled past, not whichever heading happens to be on
-   screen.  The first version used an IntersectionObserver over a narrow band
-   near the top, which meant nothing was marked at all for most of the page:
-   these sections run thousands of pixels, so once you are reading inside one,
-   its heading is long gone above the band. */
-(function () {
-  var links = [].slice.call(document.querySelectorAll('.jump a'));
-  if (!links.length) return;
-  var sections = links
-    .map(function (a) { return { link: a, el: document.getElementById(a.getAttribute('href').slice(1)) }; })
-    .filter(function (s) { return s.el; });
-  var ticking = false, marked = null;
-
-  function mark() {
-    ticking = false;
-    var current = null;
-    for (var i = 0; i < sections.length; i++) {
-      if (sections[i].el.getBoundingClientRect().top <= 60) current = sections[i];
-      else break;                       // sections are in document order
-    }
-    if (current === marked) return;
-    marked = current;
-    sections.forEach(function (s) {
-      if (s === current) s.link.setAttribute('aria-current', 'true');
-      else s.link.removeAttribute('aria-current');
-    });
-    /* On a phone the strip is scrolled sideways, so the marked label can sit off
-       the right edge. block:'nearest' keeps this from moving the page. */
-    if (current && current.link.scrollIntoView) {
-      current.link.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-    }
-  }
-
-  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(mark); } }
-  addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', onScroll, { passive: true });
-  mark();
-})();
-</script>
-
-<script>
-/* The Previous Briefings picker works with no JavaScript at all -- it is a
-   <details>, and clicking the summary opens it.  This only adds the two
-   behaviours a reader expects from a menu and that <details> does not give:
-   clicking anywhere else closes it, and so does Escape.
-
-   Escape is handled on the document rather than on the panel because focus is
-   usually still on the summary button, which is OUTSIDE the panel; a listener
-   bound to the panel would never see the key. */
-(function () {
-  var d = document.querySelector('.prevdrop');
-  if (!d) return;
-  document.addEventListener('click', function (e) {
-    if (d.open && !d.contains(e.target)) d.open = false;
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key !== 'Escape' || !d.open) return;
-    d.open = false;
-    var s = d.querySelector('summary');
-    if (s) s.focus();
-  });
-})();
-</script>
+<script src="briefing-picker.js"></script>
 </body>
 </html>

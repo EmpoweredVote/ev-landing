@@ -4,7 +4,7 @@
 //
 // Freezes a copy of briefing/index.html in each ending, checks that every edit landed,
 // that the ending was kept, and that the two results are the same page.
-import { readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdtempSync, rmSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
@@ -34,6 +34,15 @@ try {
     '  .archived{',
     '<div class="wrap">\n<div class="archived">\n  <b>This is an archived briefing.</b>',
   ]) assert.ok(lf.out.includes(want), 'missing after freeze: ' + want.slice(0, 60));
+
+  // The frozen copy loads its scripts from its own folder (F6-03), so freezing must copy
+  // every one the page names, byte for byte.
+  const named = [...src.matchAll(/<script src="([^"/:]+\.js)"><\/script>/g)].map((m) => m[1]);
+  assert.ok(named.length >= 3, 'briefing/index.html names fewer scripts than expected: ' + named);
+  for (const f of named) {
+    assert.ok(existsSync(join(dir, f)), 'freeze did not copy ' + f);
+    assert.strictEqual(readFileSync(join(dir, f), 'utf8'), readFileSync(join('briefing', f), 'utf8'), f + ' differs');
+  }
 
   const mixed = run('mixed.html', src.replace('\n', '\r\n'));
   assert.notStrictEqual(mixed.r.status, 0, 'mixed line endings should be refused');

@@ -64,11 +64,11 @@ jobs:
         # before_send. See tests/analytics/token-scrub.mjs.
         run: node tests/analytics/token-scrub.mjs
 
-      - name: index.html carries no inline script, and no page an inline handler (F6-03)
-        # Plain Node, no install: reads the pages as text. The site's coming
+      - name: No served page carries an inline script or handler (F6-03)
+        # Plain Node, no install: reads every page as text. The site's coming
         # Content-Security-Policy refuses inline scripts and handlers. See
-        # tests/meta/index-no-inline-script.mjs.
-        run: node tests/meta/index-no-inline-script.mjs
+        # tests/meta/no-inline-script.mjs.
+        run: node tests/meta/no-inline-script.mjs
 
       - name: Verify every page-rendering HTML file includes analytics.js
         run: |
