@@ -555,6 +555,15 @@ Render redeploys automatically on push.  The script needs `DATABASE_URL`
   whose only positions were Season 3.  Pick controls whose records make the two bases disagree,
   and include one researched weeks ago so a stale cache cannot explain the result.
 
+  ⚠ **The control query has the same trap in it, one level down.**  Paid for on 2026-12-01.
+  Checking a control person with `count(*) ... WHERE s.status <> 'draft' AND value > 0` reads every
+  published row, so a person holding a Season 1 **and** a Season 2 answer on the same topic is
+  counted twice.  That gave Elizabeth Warren **42** against the live API's **39**, which looks
+  exactly like the service being wrong.  The control has to use the same basis as the headline —
+  `DISTINCT ON (politician_id, topic_id) ... ORDER BY ... s.number DESC` over published seasons only.
+  On that basis Warren reproduced at 39 and Bernie Sanders at 28, both to the row.  Generalise it:
+  **a check written on a different basis from the thing it checks is not a check.**
+
 - 🔴 **`git log --since=2026-09-29` does NOT mean midnight.**  Git's approxidate fills the unstated
   time of day from *now*, so a bare date silently starts the window at this afternoon's clock time
   and drops everything earlier that day.  On 2026-10-05 the same query read **11** commits as a bare
@@ -608,7 +617,11 @@ Render redeploys automatically on push.  The script needs `DATABASE_URL`
   A `git fetch` HAD been run; the comparison was made against the stale local ref anyway, so the
   file read was four sessions old and every one of those six collections had since been closed.
   **Three habits, all cheap:** fetch, then `git rev-list --count master..origin/master` and say the
-  number out loud; read living documents with `git show origin/master:<path>` rather than `cat`;
+  number out loud; read living documents with `git show origin/master:<path>` rather than `cat`
+  (🔴 **on Windows/Git Bash prefix that with `MSYS_NO_PATHCONV=1`** — otherwise the shell rewrites
+  the `ref:path` argument into a Windows path, git fails, and the command prints NOTHING, which
+  reads exactly like "that file is not in the repo".  Cost an hour on 2026-12-01 and nearly put a
+  wrong "no such phase" claim on the page);
   and re-derive any figure the document itself tells you to re-derive -- this one says so in its
   own first paragraph, and following that instruction would have caught it without any git at all.
   The trivia bank totals on the page were right precisely because they came from SQL.
