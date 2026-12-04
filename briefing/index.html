@@ -111,6 +111,11 @@
      are relying on it. */
   .mapttl{margin:0 0 8px;font-size:14px;font-weight:600;color:var(--text)}
   .js-tabs .mapttl{display:none}
+  /* ...and the mirror of that rule, which was missing.  The tab row is only a control
+     if the script is there to answer it; without .js-tabs every pane is already open
+     under its own heading, so a visible tablist is three buttons that look live and do
+     nothing when pressed.  Hide it in exactly the case the headings appear. */
+  html:not(.js-tabs) .maptabs{display:none}
   .js-tabs .mappane[hidden]{display:none}
   /* On a phone the three labels cannot share a 320px row, and letting them WRAP stacks
      three 44px rows on top of the map -- 132px of chrome before the reader sees a tile.
@@ -403,24 +408,24 @@
     <details class="prevdrop">
       <summary>Previous Briefings <span class="caret">&#9660;</span></summary>
       <div class="prevmenu">
-        <a href="/briefing/2026-12-04">December 4, 2026<span class="cur">current</span><small>Three states of budgets arrived and the Compass did not move.</small></a>
-        <a href="/briefing/2026-12-01">December 1, 2026<small>We added 2,043 Indiana county officials and opened the budgets of 947 Iowa cities.</small></a>
-        <a href="/briefing/2026-11-24">November 24, 2026<small>We can now tell you when 1,228 election winners take office.</small></a>
-        <a href="/briefing/2026-11-20">November 20, 2026<small>We can now name the winner in 1,074 of 1,102 state legislative races.</small></a>
-        <a href="/briefing/2026-11-13">November 13, 2026<small>The map gained 343 officials and a voter can read a position for eight of them.</small></a>
-        <a href="/briefing/2026-11-10">November 10, 2026<small>The state legislature results were in an Associated Press file we had never opened.</small></a>
-        <a href="/briefing/2026-11-06">November 6, 2026<small>We can show the position, the money and the face for four in five of the called winners, and for one in four of everyone who ran.</small></a>
-        <a href="/briefing/2026-11-03">November 3, 2026<small>It is election day, and a voter can read a position for 1,663 of the 3,900 candidates on the ballots we hold.</small></a>
-        <a href="/briefing/2026-10-29">October 29, 2026<small>The provenance debt is paid: 207,185 budgets now say where their numbers came from.</small></a>
-        <a href="/briefing/2026-10-27">October 27, 2026<small>We researched 102 officials, could seat none of them, and for the first time a voter can read that.</small></a>
-        <a href="/briefing/2026-10-23">October 23, 2026<small>A debt five editions old is paid and a promise three days old is not.</small></a>
-        <a href="/briefing/2026-10-20">October 20, 2026<small>Georgia twice over: 2,246 governments get budgets and 15 officials get positions; every new budget arrives with no provenance grade; the slot-C question is answered.</small></a>
-        <a href="/briefing/2026-10-13">October 13, 2026<small>717 school districts and a kind of government we had never held; the stance line stops dead; a fix that had landed all along.</small></a>
-        <a href="/briefing/2026-10-10">October 10, 2026<small>The stance total rose while the positions a voter can read fell; 8.4 million roll-call votes; New York City.</small></a>
-        <a href="/briefing/2026-10-05">October 5, 2026<small>Six cities researched and nothing published; a sponsor list that seated four members; the first certified reliability stratum.</small></a>
-        <a href="/briefing/2026-09-29">September 29, 2026<small>Four states seated in eight days; the trivia bank audited collection by collection; a measurement that broke by being fixed.</small></a>
-        <a href="/briefing/2026-09-22">September 22, 2026<small>Three states seated; Tennessee 1 to 115; the Maine misfile corrected; On the Record restarts.</small></a>
-        <a href="/briefing/2026-09-11">September 11, 2026<small>Treasury Tracker goes statewide in four states; Season 2 opens to voters; the first rise in the stance total in months.</small></a>
+        <a href="/briefing/2026-12-04/">December 4, 2026<span class="cur">current</span><small>Three states of budgets arrived and the Compass did not move.</small></a>
+        <a href="/briefing/2026-12-01/">December 1, 2026<small>We added 2,043 Indiana county officials and opened the budgets of 947 Iowa cities.</small></a>
+        <a href="/briefing/2026-11-24/">November 24, 2026<small>We can now tell you when 1,228 election winners take office.</small></a>
+        <a href="/briefing/2026-11-20/">November 20, 2026<small>We can now name the winner in 1,074 of 1,102 state legislative races.</small></a>
+        <a href="/briefing/2026-11-13/">November 13, 2026<small>The map gained 343 officials and a voter can read a position for eight of them.</small></a>
+        <a href="/briefing/2026-11-10/">November 10, 2026<small>The state legislature results were in an Associated Press file we had never opened.</small></a>
+        <a href="/briefing/2026-11-06/">November 6, 2026<small>We can show the position, the money and the face for four in five of the called winners, and for one in four of everyone who ran.</small></a>
+        <a href="/briefing/2026-11-03/">November 3, 2026<small>It is election day, and a voter can read a position for 1,663 of the 3,900 candidates on the ballots we hold.</small></a>
+        <a href="/briefing/2026-10-29/">October 29, 2026<small>The provenance debt is paid: 207,185 budgets now say where their numbers came from.</small></a>
+        <a href="/briefing/2026-10-27/">October 27, 2026<small>We researched 102 officials, could seat none of them, and for the first time a voter can read that.</small></a>
+        <a href="/briefing/2026-10-23/">October 23, 2026<small>A debt five editions old is paid and a promise three days old is not.</small></a>
+        <a href="/briefing/2026-10-20/">October 20, 2026<small>Georgia twice over: 2,246 governments get budgets and 15 officials get positions; every new budget arrives with no provenance grade; the slot-C question is answered.</small></a>
+        <a href="/briefing/2026-10-13/">October 13, 2026<small>717 school districts and a kind of government we had never held; the stance line stops dead; a fix that had landed all along.</small></a>
+        <a href="/briefing/2026-10-10/">October 10, 2026<small>The stance total rose while the positions a voter can read fell; 8.4 million roll-call votes; New York City.</small></a>
+        <a href="/briefing/2026-10-05/">October 5, 2026<small>Six cities researched and nothing published; a sponsor list that seated four members; the first certified reliability stratum.</small></a>
+        <a href="/briefing/2026-09-29/">September 29, 2026<small>Four states seated in eight days; the trivia bank audited collection by collection; a measurement that broke by being fixed.</small></a>
+        <a href="/briefing/2026-09-22/">September 22, 2026<small>Three states seated; Tennessee 1 to 115; the Maine misfile corrected; On the Record restarts.</small></a>
+        <a href="/briefing/2026-09-11/">September 11, 2026<small>Treasury Tracker goes statewide in four states; Season 2 opens to voters; the first rise in the stance total in months.</small></a>
       </div>
     </details>
   </div>
@@ -711,6 +716,7 @@
   <p style="font-size:13px;color:var(--dim)">Tuesday&rsquo;s edition said the Santa Monica trivia round had been rewritten rather than grown.  That reading was wrong.  Those questions are written carrying an expiry date that has already passed, so the hourly job retires them before a player can ever meet them.  136 more were written that way in the last three days, every one of them expired on arrival, and the round still serves the 72 questions it already had.  A count that balances can still be measuring a loop that achieves nothing.</p>
   <p style="margin-top:10px;font-size:13px;color:var(--dim)">We also said nobody had used Treasury Tracker in seven days.  Somebody drilled into a budget chart on Thursday morning, two days after we published that.</p>
   <p style="margin-top:10px;font-size:13px;color:var(--dim)">The portrait rights figure needs a third correction in a row, and this time we are stopping at what we can prove.  Tuesday printed 773 portraits with no usable rights statement.  On the rule Tuesday wrote down, the answer today is 910.  We can account for 114 of that rise and not for the other 23, so the two figures do not compare.  The method note sets out the arithmetic.</p>
+  <p style="margin-top:10px;font-size:13px;color:var(--dim)"><b>And this edition was corrected on the day it was published, before it was archived.</b>  It first said 5,098 finished positions were sitting where no voter can reach them.  That counted every finished answer in the unpublished season, which is not what opening it would add: 292 of that season&rsquo;s rows withdraw a position a voter can read today, and 256 only re-answer one.  The net gain is <b>4,550</b>, which is the figure the same paragraph&rsquo;s 36,122 was already built on, so the page had been carrying two bases for one claim.  It is recorded here rather than fixed quietly, because a page that claims its numbers can be checked cannot change underneath a reader in silence.  <b>The archived editions are untouched</b> and stay that way; this one had not been frozen yet.</p>
 </div>
 
 <div class="h2row" id="inform"><h2>Inform Pillar: Shared Facts</h2><p>Open to everyone, no login.  Evidence-based, engaging, anti-partisan.</p></div>
@@ -977,7 +983,7 @@
     <div class="when">Now to Dec</div>
     <div>
       <h4>Open the next season</h4>
-      <p><b>5,098 finished positions are sitting where no voter can reach them</b>, up 610 since Tuesday.  Publishing them is still the single largest thing we could do for a reader.  It would take the public figure to 36,122, past 35,000 for the first time.  Nobody has set a date, and this is the seventh edition to ask.</p>
+      <p><b>4,550 positions would become visible the moment the next season opens</b>.  The unpublished season holds 5,098 finished answers, up 610 since Tuesday; 4,822 of them are positions nobody can read today and 20 restore one that had been withdrawn, while the other 256 only re-answer a position a voter already sees.  That same season also withdraws 292 positions that are visible now, so the net gain is 4,550.  Publishing is still the single largest thing we could do for a reader.  It would take the public figure to 36,122, past 35,000 for the first time.  Nobody has set a date, and this is the seventh edition to ask.</p>
     </div>
   </div>
   <div class="horizon">
@@ -1048,7 +1054,7 @@
 </details>
 
 <footer>
-  <b>This edition is permanently archived at <a href="/briefing/2026-12-04" style="color:var(--gold)">empowered.vote/briefing/2026-12-04</a> and will not be edited after publication.</b>  In keeping with the platform&rsquo;s anti-partisan commitment, nothing in this report is colored red or blue.
+  <b>This edition is permanently archived at <a href="/briefing/2026-12-04/" style="color:var(--gold)">empowered.vote/briefing/2026-12-04</a> and will not be edited after publication.</b>  In keeping with the platform&rsquo;s anti-partisan commitment, nothing in this report is colored red or blue.
 </footer>
 
 </div>
