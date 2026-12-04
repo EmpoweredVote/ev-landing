@@ -131,4 +131,24 @@
     });
     // Stamp every event with app + environment so the shared PostHog project slices cleanly.
     posthog.register({ app: 'landing', environment: phEnvironment() });
+
+    // ── Approximate visitor location (ev-cto decision 0043) ──────────────────
+    // The accounts API looks the visitor's IP up on EV's own server and returns
+    // only { country, region, city } — never the IP, coordinates or ZIP. No
+    // visitor data goes to any other company, and nothing is stored on the
+    // device. Only those three fields are registered, whatever comes back.
+    // Mirrors attachCoarseLocation in @empoweredvote/analytics — keep in sync.
+    if (typeof fetch === 'function') {
+        fetch('https://accounts-api.empowered.vote/api/geo', { credentials: 'omit' })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (b) {
+                if (!b || typeof b !== 'object') return;
+                var geo = {};
+                if (typeof b.country === 'string' && b.country) geo.geo_country = b.country;
+                if (typeof b.region === 'string' && b.region) geo.geo_region = b.region;
+                if (typeof b.city === 'string' && b.city) geo.geo_city = b.city;
+                if (Object.keys(geo).length) posthog.register(geo);
+            })
+            .catch(function () { /* location is optional */ });
+    }
 })();
