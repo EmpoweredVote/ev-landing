@@ -117,6 +117,24 @@ copies each script the page names into the dated folder so an archived edition i
 and `tests/meta/briefing-freeze.mjs` asserts the names carry no slash.  An ev-infra route
 redirects a typed `/briefing` to `/briefing/`; everything we write must already have it.
 
+**Each frozen edition also carries `<base href="/briefing/<date>/">`,** added by `freeze.mjs`
+right after the charset.  The slash rule above covers the links we write; this covers the ones we
+do not -- an old bookmark, a shared URL, a search result.  Without it an archived page reached at
+`/briefing/2026-12-01` resolves its relative script names one folder up and silently runs the
+**current** edition scripts instead of the frozen copies sitting beside it.  Measured on
+production 2026-12-04, before the fix: that page requested `/briefing/coverage-maps.js`.  It looked
+fine only because the bytes matched; the first time `briefing/coverage-maps.js` changes, every
+archived page reached that way runs new script against old markup.  The base is the whole fix --
+the script names stay bare, so `tests/meta/briefing-freeze.mjs` still checks that freeze copied
+each one.
+
+One consequence, and it is the reason `tests/layout/briefing-tables-mobile.cjs` now starts a small
+HTTP server instead of using `file://`: a root-absolute base resolves to `C:/briefing/...` under
+`file://`, so a frozen edition opened that way loses all three scripts AND sends every in-page
+jump into a document that does not exist.  **Serve the archive over HTTP to verify it.**  That was
+always half true -- `/analytics.js` has 404ed under `file://` since the beginning -- and the base
+is what made it worth fixing properly.
+
 ## How to write it
 
 Every rule here is a count taken off the 2026-10-23 edition, which read as

@@ -45,6 +45,15 @@ const sub1 = (old, nw) => {
   if (n !== 1) throw new Error(`expected 1 occurrence, got ${n}: ${old.slice(0,60)}`);
   s = s.replace(old, () => nw);
 };
+// A frozen edition keeps its own copy of every script it names, and names them
+// relatively.  Reached at /briefing/${date} -- no trailing slash, which is how a bookmark
+// or an old external link arrives -- the browser treats that as a FILE, so the base URL
+// is /briefing/ and those names resolve to the CURRENT edition's scripts one folder up
+// instead of the frozen ones beside the page.  It looks fine today because the bytes
+// match; the day briefing/coverage-maps.js changes, an archived page runs new script
+// against old markup.  <base> pins the page to its own folder either way.
+sub1(`<meta charset="utf-8">${E}`,
+     `<meta charset="utf-8">${E}<base href="/briefing/${date}/">${E}`);
 sub1('<title>Empowered Vote: State of the Platform</title>',
      `<title>Empowered Vote: State of the Platform &mdash; ${human}</title>`);
 sub1(`<link rel="canonical" href="https://empowered.vote/briefing/" />${E}`,

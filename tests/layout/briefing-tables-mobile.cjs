@@ -22,7 +22,8 @@
 const { chromium, webkit, devices } = require('playwright');
 const assert = require('assert');
 const path = require('path');
-const { pathToFileURL } = require('url');
+const http = require('http');
+const fs = require('fs');
 
 const CASES = [
   ['iPhone SE', webkit],
@@ -37,7 +38,36 @@ const CASES = [
 // comment at the assertion for why zero is the wrong threshold here.
 const TABLE_SLACK = 1;
 
-const loc = (r) => pathToFileURL(path.resolve(__dirname, '../..', r)).href;
+// Served over HTTP, not file://, since 2026-12-04.  A frozen edition carries
+// <base href="/briefing/<date>/"> so that reaching it WITHOUT a trailing slash still loads
+// the scripts frozen beside it rather than the current edition's one folder up (the whole
+// story is in briefing/README.md).  Under file:// that base resolves to C:/briefing/...,
+// which does not exist: the page loses all three scripts AND every in-page jump navigates
+// into nothing, so the jump-strip assertions below end up measuring a blank document.
+// Serving the tree the way Render does keeps this test honest, and feeds it /analytics.js
+// -- missing under file:// since the beginning -- as a bonus.
+const ROOT = path.resolve(__dirname, '../..');
+const TYPES = {
+  '.html': 'text/html; charset=utf-8', '.js': 'application/javascript',
+  '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml',
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp', '.ico': 'image/x-icon', '.woff2': 'font/woff2',
+  '.txt': 'text/plain; charset=utf-8',
+};
+const server = http.createServer((req, res) => {
+  let rel = decodeURIComponent(req.url.split('?')[0].split('#')[0]);
+  if (rel.endsWith('/')) rel += 'index.html';
+  const file = path.resolve(ROOT, '.' + rel);
+  if (!file.startsWith(ROOT) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
+    res.writeHead(404, { 'content-type': 'text/plain' });
+    res.end('not found: ' + rel);
+    return;
+  }
+  res.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream' });
+  fs.createReadStream(file).pipe(res);
+});
+// Directory URLs, with the trailing slash Render's redirect sends readers to.
+const loc = (r) => '/' + r.replace(/index.html$/, '');
 // Every edition, not just the newest two. An archived edition is frozen in what it CLAIMS, not
 // in how it renders, and each one carries its own copy of the stylesheet -- so a fix applied to
 // the current page reaches the archive only by hand, and nothing but this list would notice it
@@ -64,6 +94,8 @@ const PAGES = [
 ];
 
 (async () => {
+  await new Promise((done) => server.listen(0, '127.0.0.1', done));
+  const origin = 'http://127.0.0.1:' + server.address().port;
   const failures = [];
 
   for (const [devName, engine] of CASES) {
@@ -76,9 +108,17 @@ const PAGES = [
           : d.viewport;
         const ctx = await br.newContext({ ...d, viewport });
         const p = await ctx.newPage();
+        // Nothing leaves the machine.  Under file:// /analytics.js simply 404ed; served
+        // over HTTP it loads, and it reaches PostHog's CDN and the accounts API /api/geo.
+        // One run is 6 devices x 18 editions x 2 orientations, so that is 216 calls into
+        // production from a layout test -- slow, flaky, and not ours to send.
+        await p.route('**/*', (route) => {
+          const u = route.request().url();
+          return u.startsWith(origin) ? route.continue() : route.abort();
+        });
         const pageErrors = [];
         p.on('pageerror', (e) => pageErrors.push(e.message));
-        await p.goto(url);
+        await p.goto(origin + url);
         await p.waitForTimeout(250);
 
         const r = await p.evaluate(() => {
@@ -251,6 +291,8 @@ const PAGES = [
     }
     await br.close();
   }
+
+  server.close();
 
   if (failures.length) {
     console.error('briefing tables do not fit:\n  ' + failures.join('\n  '));

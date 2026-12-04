@@ -30,6 +30,9 @@ try {
 
   for (const want of [
     '<title>Empowered Vote: State of the Platform &mdash; January 2, 2026</title>',
+    // Pins the page every relative URL resolves against to its own folder, so reaching it
+    // without a trailing slash does not load the CURRENT edition's scripts one level up.
+    '<meta charset="utf-8">\n<base href="/briefing/2026-01-02/">\n',
     '<link rel="canonical" href="https://empowered.vote/briefing/2026-01-02/" />\n<meta name="robots" content="noindex">\n',
     '  .archived{',
     '<div class="wrap">\n<div class="archived">\n  <b>This is an archived briefing.</b>',
