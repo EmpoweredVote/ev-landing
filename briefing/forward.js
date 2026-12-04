@@ -1,1 +1,1 @@
-location.replace('/briefing');
+location.replace('/briefing/');

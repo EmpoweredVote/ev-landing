@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.png">
 <title>Empowered Vote: State of the Platform &mdash; October 27, 2026</title>
-<link rel="canonical" href="https://empowered.vote/briefing/2026-10-27" />
+<link rel="canonical" href="https://empowered.vote/briefing/2026-10-27/" />
 <meta name="robots" content="noindex">
 <script src="/analytics.js"></script>
 </head>
@@ -367,7 +367,7 @@
 <div class="archived">
   <b>This is an archived briefing.</b>  It was published on <b>October 27, 2026</b> and has not been
   changed since.  Every figure on this page was true on that date and is not kept current.
-  For where the platform stands today, read the <a href="/briefing">current briefing</a>.
+  For where the platform stands today, read the <a href="/briefing/">current briefing</a>.
 </div>
 <header>
   <div class="hrow">
@@ -375,15 +375,15 @@
     <details class="prevdrop">
       <summary>Previous Briefings <span class="caret">&#9660;</span></summary>
       <div class="prevmenu">
-        <a href="/briefing/2026-10-27">October 27, 2026<span class="cur">current</span><small>We researched 102 officials, could seat none of them, and for the first time a voter can read that.</small></a>
-        <a href="/briefing/2026-10-23">October 23, 2026<small>A debt five editions old is paid and a promise three days old is not; the audit takes back 230 positions; nine tenths of what a voter reads comes from a season that is closed.</small></a>
-        <a href="/briefing/2026-10-20">October 20, 2026<small>Georgia twice over: 2,246 governments get budgets and 15 officials get positions; every new budget arrives with no provenance grade; the slot-C question is answered.</small></a>
-        <a href="/briefing/2026-10-13">October 13, 2026<small>717 school districts and a kind of government we had never held; the stance line stops dead; a fix that had landed all along.</small></a>
-        <a href="/briefing/2026-10-10">October 10, 2026<small>The stance total rose while the positions a voter can read fell; 8.4 million roll-call votes; New York City.</small></a>
-        <a href="/briefing/2026-10-05">October 5, 2026<small>Six cities researched and nothing published; a sponsor list that seated four members; the first certified reliability stratum.</small></a>
-        <a href="/briefing/2026-09-29">September 29, 2026<small>Four states seated in eight days; the trivia bank audited collection by collection; a measurement that broke by being fixed.</small></a>
-        <a href="/briefing/2026-09-22">September 22, 2026<small>Three states seated; Tennessee 1 to 115; the Maine misfile corrected; On the Record restarts.</small></a>
-        <a href="/briefing/2026-09-11">September 11, 2026<small>Treasury Tracker goes statewide in four states; Season 2 opens to voters; the first rise in the stance total in months.</small></a>
+        <a href="/briefing/2026-10-27/">October 27, 2026<span class="cur">current</span><small>We researched 102 officials, could seat none of them, and for the first time a voter can read that.</small></a>
+        <a href="/briefing/2026-10-23/">October 23, 2026<small>A debt five editions old is paid and a promise three days old is not; the audit takes back 230 positions; nine tenths of what a voter reads comes from a season that is closed.</small></a>
+        <a href="/briefing/2026-10-20/">October 20, 2026<small>Georgia twice over: 2,246 governments get budgets and 15 officials get positions; every new budget arrives with no provenance grade; the slot-C question is answered.</small></a>
+        <a href="/briefing/2026-10-13/">October 13, 2026<small>717 school districts and a kind of government we had never held; the stance line stops dead; a fix that had landed all along.</small></a>
+        <a href="/briefing/2026-10-10/">October 10, 2026<small>The stance total rose while the positions a voter can read fell; 8.4 million roll-call votes; New York City.</small></a>
+        <a href="/briefing/2026-10-05/">October 5, 2026<small>Six cities researched and nothing published; a sponsor list that seated four members; the first certified reliability stratum.</small></a>
+        <a href="/briefing/2026-09-29/">September 29, 2026<small>Four states seated in eight days; the trivia bank audited collection by collection; a measurement that broke by being fixed.</small></a>
+        <a href="/briefing/2026-09-22/">September 22, 2026<small>Three states seated; Tennessee 1 to 115; the Maine misfile corrected; On the Record restarts.</small></a>
+        <a href="/briefing/2026-09-11/">September 11, 2026<small>Treasury Tracker goes statewide in four states; Season 2 opens to voters; the first rise in the stance total in months.</small></a>
       </div>
     </details>
   </div>
@@ -926,7 +926,7 @@
 </div>
 
 <footer>
-  <b>Sources and method.</b>  App statuses come from git history across all repositories, read from each repository&rsquo;s published branch rather than from a working copy.  Every window carries an explicit time of day.  This cycle covers the four days since the last edition was committed.  <b>One repository, Fallacy Finders, has no remote</b>, so it is the single exception and is read locally.  Database counts were queried live on <span data-auto="asof">October 27, 2026</span>, against a database with no load in flight.  Reach figures are from PostHog &mdash; the 30 and 90 days ending <span data-auto="asof">October 27, 2026</span>, internal and test traffic excluded, each app counted once across every hostname that serves it.  The substitution used to exclude that traffic was controlled against the native filter on two rows and agreed exactly.  &ldquo;Visitors&rdquo; and the per-app action counts are both unique people over the same window, so a rate between them is fair but is not a strict funnel.  <b>The headline stance figure counts positions, not stored rows.</b>  It is the newest season&rsquo;s answer per person and topic, where that answer is not a withdrawal.  It is <b>not comparable with editions before October 10</b>.  The coverage table reconciles against the stored count, which is printed beside it.  <b>The 102 research findings were read from the research-outcomes table and then checked from outside</b>, against the live public API and the JavaScript bundle that Essentials serves today.  <b>The Treasury timings were measured with a scripted browser</b> against the live site, three cold loads, from one machine on a home connection.  <b>The trivia bank reconciles exactly</b>: 3,323 plus 40 written minus 57 expired is 3,306.  The expiries have to be read from each question&rsquo;s own expiry history, because the job that writes them does not always touch the row&rsquo;s update time.  <b>Provenance grades are read from the budget rows themselves</b>; 287,006 older budgets carry no creation timestamp, so the unknown pile is reported as a standing total rather than a time series.  A politician&rsquo;s state resolves through a fixed order of jurisdiction links, and federal seats are identified structurally, which is why they form one row.  <b>This edition is permanently archived at <a href="/briefing/2026-10-27" style="color:var(--gold)">empowered.vote/briefing/2026-10-27</a> and will not be edited after publication.</b>  In keeping with the platform&rsquo;s anti-partisan commitment, nothing in this report is colored red or blue.
+  <b>Sources and method.</b>  App statuses come from git history across all repositories, read from each repository&rsquo;s published branch rather than from a working copy.  Every window carries an explicit time of day.  This cycle covers the four days since the last edition was committed.  <b>One repository, Fallacy Finders, has no remote</b>, so it is the single exception and is read locally.  Database counts were queried live on <span data-auto="asof">October 27, 2026</span>, against a database with no load in flight.  Reach figures are from PostHog &mdash; the 30 and 90 days ending <span data-auto="asof">October 27, 2026</span>, internal and test traffic excluded, each app counted once across every hostname that serves it.  The substitution used to exclude that traffic was controlled against the native filter on two rows and agreed exactly.  &ldquo;Visitors&rdquo; and the per-app action counts are both unique people over the same window, so a rate between them is fair but is not a strict funnel.  <b>The headline stance figure counts positions, not stored rows.</b>  It is the newest season&rsquo;s answer per person and topic, where that answer is not a withdrawal.  It is <b>not comparable with editions before October 10</b>.  The coverage table reconciles against the stored count, which is printed beside it.  <b>The 102 research findings were read from the research-outcomes table and then checked from outside</b>, against the live public API and the JavaScript bundle that Essentials serves today.  <b>The Treasury timings were measured with a scripted browser</b> against the live site, three cold loads, from one machine on a home connection.  <b>The trivia bank reconciles exactly</b>: 3,323 plus 40 written minus 57 expired is 3,306.  The expiries have to be read from each question&rsquo;s own expiry history, because the job that writes them does not always touch the row&rsquo;s update time.  <b>Provenance grades are read from the budget rows themselves</b>; 287,006 older budgets carry no creation timestamp, so the unknown pile is reported as a standing total rather than a time series.  A politician&rsquo;s state resolves through a fixed order of jurisdiction links, and federal seats are identified structurally, which is why they form one row.  <b>This edition is permanently archived at <a href="/briefing/2026-10-27/" style="color:var(--gold)">empowered.vote/briefing/2026-10-27</a> and will not be edited after publication.</b>  In keeping with the platform&rsquo;s anti-partisan commitment, nothing in this report is colored red or blue.
 </footer>
 
 </div>

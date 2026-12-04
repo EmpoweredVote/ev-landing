@@ -30,7 +30,7 @@ try {
 
   for (const want of [
     '<title>Empowered Vote: State of the Platform &mdash; January 2, 2026</title>',
-    '<link rel="canonical" href="https://empowered.vote/briefing/2026-01-02" />\n<meta name="robots" content="noindex">\n',
+    '<link rel="canonical" href="https://empowered.vote/briefing/2026-01-02/" />\n<meta name="robots" content="noindex">\n',
     '  .archived{',
     '<div class="wrap">\n<div class="archived">\n  <b>This is an archived briefing.</b>',
   ]) assert.ok(lf.out.includes(want), 'missing after freeze: ' + want.slice(0, 60));

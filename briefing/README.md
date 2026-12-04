@@ -102,6 +102,21 @@ unfrozen predecessor destroys that edition, and there is no copy anywhere else.
   the archive — each edition carries its own copy of the stylesheet, so nothing else would.  The
   summary line counts `PAGES.length`; do not hard-code it again.
 
+**Every briefing URL ends in a slash.**  `/briefing/`, `/briefing/2026-12-01/`, never the bare
+form.  These are directories, and Render serves a bare directory path with a 200 and no redirect
+to the slashed one.  The browser then reads `/briefing` as a file, so the page's base URL is the
+site root and every relative `<script src>` on the page resolves there, 404s, and is refused for
+its MIME type.  Nothing on the page runs: no tabs, no section marker, no edition picker, just the
+no-JS fallback with a tab row that does not answer.  This began on 2026-12-01, when the audit
+F6-03 change (2584fa0) moved every page's scripts out of the HTML and into files; until then they
+were inline and the missing slash cost nothing.  It broke the current edition and all 17 archived
+ones at once, and ran undetected until 2026-12-04, because every check — curl, Playwright, the
+suite — had been pointed at the slashed form while readers arrived from the homepage link, which
+had none.  The scripts cannot be made root-absolute instead: `freeze.mjs`
+copies each script the page names into the dated folder so an archived edition is self-contained,
+and `tests/meta/briefing-freeze.mjs` asserts the names carry no slash.  An ev-infra route
+redirects a typed `/briefing` to `/briefing/`; everything we write must already have it.
+
 ## How to write it
 
 Every rule here is a count taken off the 2026-10-23 edition, which read as

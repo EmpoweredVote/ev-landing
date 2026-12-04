@@ -47,8 +47,8 @@ const sub1 = (old, nw) => {
 };
 sub1('<title>Empowered Vote: State of the Platform</title>',
      `<title>Empowered Vote: State of the Platform &mdash; ${human}</title>`);
-sub1(`<link rel="canonical" href="https://empowered.vote/briefing" />${E}`,
-     `<link rel="canonical" href="https://empowered.vote/briefing/${date}" />${E}<meta name="robots" content="noindex">${E}`);
+sub1(`<link rel="canonical" href="https://empowered.vote/briefing/" />${E}`,
+     `<link rel="canonical" href="https://empowered.vote/briefing/${date}/" />${E}<meta name="robots" content="noindex">${E}`);
 sub1(`  .sw{width:13px;height:13px;border-radius:2px;display:inline-block}${E}`,
      `  .sw{width:13px;height:13px;border-radius:2px;display:inline-block}${E}` +
      `  .archived{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--amber);padding:14px 16px;margin:24px 0 0;font-size:14px;color:var(--dim)}${E}` +
@@ -58,7 +58,7 @@ sub1(`<div class="wrap">${E}`,
      `<div class="wrap">${E}<div class="archived">${E}` +
      `  <b>This is an archived briefing.</b>  It was published on <b>${human}</b> and has not been${E}` +
      `  changed since.  Every figure on this page was true on that date and is not kept current.${E}` +
-     `  For where the platform stands today, read the <a href="/briefing">current briefing</a>.${E}</div>${E}`);
+     `  For where the platform stands today, read the <a href="/briefing/">current briefing</a>.${E}</div>${E}`);
 const HERE = dirname(fileURLToPath(import.meta.url));
 const scripts = [...s.matchAll(/<script src="([^"/:]+\.js)"><\/script>/g)].map((m) => m[1]);
 for (const f of scripts) if (!existsSync(join(HERE, f))) throw new Error(`the page loads ${f}, which is not in briefing/`);
