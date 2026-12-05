@@ -226,8 +226,11 @@ Briefing".
 - **A headline is one plain claim of about 12 words.**  No setup and twist.
 - **Don't call ourselves honest.**  No "honestly", no "to be honest".  The Road
   Ahead subtitle is "How much further we have to go."
-- **Read & Rank keeps its row.**  It is not retired.  It moves to another section
-  of the site when the next election cycle starts.
+- **Read & Rank keeps its row in the FEATURE table.**  It is not retired.  It moves to
+  another section of the site when the next election cycle starts.  This covers the
+  pillar/feature table and the "Not launched yet" line only.  It does **not** cover the
+  adoption and engagement tables, which dropped Read & Rank on 2026-12-04 because the home
+  page no longer links it; see the struck-through host row in Adoption and engagement.
 
 ### What changed since <day>
 
@@ -404,7 +407,6 @@ The per-app actions are:
 | App | The action | Event |
 | --- | --- | --- |
 | Compass | completed a calibration | `compass_calibration_completed` |
-| Read & Rank | revealed a ballot | `readrank_ballot_revealed` |
 | Essentials | looked up an official | `essentials_politician_viewed` |
 | Civic Trivia | finished a game | `ctc_game_completed` |
 | Treasury | anything past the front page | OR of `treasury_line_item_viewed`, `treasury_category_drilled`, `treasury_entity_selected`, `treasury_search`, `treasury_year_changed`, `treasury_visualization_changed` |
@@ -453,7 +455,18 @@ Two traps in that table, both already paid for:
   | essentials | `essentials.empowered.vote`, `essentials-b1e0.onrender.com` |
   | compass | `compass.empowered.vote`, `compass-frontend-mtj4.onrender.com` |
   | civic trivia | `ctc.empowered.vote`, `civic-trivia-frontend.onrender.com` |
-  | readrank | `readrank.empowered.vote`, `read-rank-frontend.onrender.com` |
+  | ~~readrank~~ *(excluded 2026-12-04)* | `readrank.empowered.vote`, `read-rank-frontend.onrender.com` |
+
+  ⛔ **Read & Rank is no longer tracked, from the 2026-12-04 edition on.**  It left the
+  home-page showcase on 2026-11-08 to be rebuilt as an election hub, and the adoption
+  tables only report products a reader can reach from the home page.  Its row is struck
+  through rather than deleted on purpose: the reconciliation below asks you to treat an
+  unlisted hostname as a new one, and a deleted row would make `readrank.empowered.vote`
+  look like a discovery next cycle and get it silently re-added.  It still serves traffic
+  and still fires its events; we are choosing not to publish them.  **When it returns to
+  the home page, un-strike this row and restore the two entries removed with it** — the
+  funnel-table row (revealed a ballot, `readrank_ballot_revealed`) and the start event
+  `readrank_race_started`.
 
   Re-run the `$host` breakdown every cycle and reconcile it against this table — a new
   hostname is how the next undercount arrives.  When the basis changes, say so on the page:
@@ -463,7 +476,8 @@ Two traps in that table, both already paid for:
   the window.  Keep them in the filter anyway — a host with no traffic costs nothing, and
   dropping it is how it comes back unnoticed.
 - Start events, for the start-vs-finish caption: `compass_quiz_started`,
-  `readrank_race_started`, `ctc_game_started`.
+  `ctc_game_started`.  (`readrank_race_started` was dropped 2026-12-04 — see the
+  struck-through host row above.)
 - **Comparing a per-event count to a per-app total is a rate, not a funnel.**
   Both sides are unique people over the same window, which makes the ratio fair,
   but a person can fire the action without a `$pageview` attributed to that
