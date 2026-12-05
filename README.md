@@ -140,10 +140,30 @@ That's intentional — for now. Please ask before changing it.
   the site, pull its `/assets/index-*.js` chunk, and grep around the call you added.
   That is what settled the Treasury fix, after the browser tests proved nothing
   either way.
-- **At our traffic levels, check where the "visitors" are before believing them.**
-  A `$geoip_city_name` breakdown is the cheap discriminator — Boardman, Burleson and
-  Dulles are datacenter ranges, not people. Four of Treasury's first six post-fix
-  visitors were bots or us.
+- 🔴 **At our traffic levels, check who the "visitors" are before believing them —
+  but `$geoip_city_name` can no longer tell you.** It was the cheap discriminator
+  (Boardman, Burleson and Dulles are datacenter ranges, not people), and four of
+  Treasury's first six post-fix visitors were caught that way. **It has returned
+  nothing since 2026-09-16.** Cookieless mode means the visitor's IP never reaches
+  PostHog, so every geoip property is empty on every event from that date on. The
+  check did not start failing loudly; it started returning an empty breakdown, which
+  reads exactly like "no datacenter traffic". Every visitor count published between
+  2026-09-16 and 2026-12-04 was unfiltered.
+- **Use engagement as the stand-in until `geo_city` covers every app.** The
+  replacement is EV's own coarse lookup (ev-cto 0043, live 2026-12-04) — the
+  `geo_country` / `geo_region` / `geo_city` properties — but it only reaches apps
+  that have the updated `@empoweredvote/analytics`. Meanwhile, group by
+  `person_id` and ask whether the visitor did anything at all beyond the first
+  paint: any `$autocapture`, `$pageleave` or `$rageclick`, more than one
+  `$pageview`, or a second day. Real browsers sit at 50–80% by that measure.
+  Anything far below is not a person.
+- 🤖 **A known bot fleet is in the numbers, and it is large.** In the 60 days to
+  2026-12-04, **231 of ~970 "people" reported `$browser = 'Chrome iOS'` and only
+  3.0% of them engaged.** 213 of those 231 share one fingerprint: browser version
+  **120**, viewport width **1920**, `$direct`, exactly one pageview each. No iOS
+  device has a 1920px viewport and no real population freezes on one version while
+  every other browser spans 142–156. Exclude that fingerprint before publishing a
+  visitor count, and re-check it each cycle — the shape will change.
 - **PostHog's relative date ranges snap to midnight.** `-2d` with a daily interval
   silently excludes today, which reads as a confident zero. Use `-24h` or `-12h`
   with an hourly interval when you're checking whether something that shipped this

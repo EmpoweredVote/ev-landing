@@ -468,6 +468,19 @@ Two traps in that table, both already paid for:
   Both sides are unique people over the same window, which makes the ratio fair,
   but a person can fire the action without a `$pageview` attributed to that
   host.  Say "of 152", never "converted".
+- 🔴 **Since 2026-09-16 NO app has a publishable denominator, and the reason is not Treasury's.**
+  PostHog runs in cookieless mode (`cookieless_mode: 'always'` in `analytics.js`, decision 0021;
+  the project setting was switched to match on 2026-09-16).  Identity is a server-side hash that
+  **changes every day**, so one human returning on three days is three "people".  Measured on
+  equal 60-day windows either side of the switch: before, 445 people and 12.1% came back on
+  another day; after, 872 people and **1.1%**.  Same traffic.  The count roughly doubled and
+  returning visitors all but vanished.
+  **Therefore: never call a unique-visitor figure "people" in an edition.**  It is visitor-days.
+  A 30-day and a 90-day column are not comparable to each other, and neither is comparable to
+  anything published before 2026-09-16.  Say "visits" or give the window explicitly, and do not
+  divide one of these numbers by another and call the result a rate.
+  This is deliberate and is not being reverted — it is what lets the sites run with no cookie
+  banner.  The cost is that PostHog can count actions well and people badly.
 - 🔴 **Treasury still has no publishable denominator, though it now has a measurable one.**
   The navigation fix shipped 2026-08-16 and is capturing: budget views arrive as their own URLs
   (`?entity=austin-tx&year=2025&dataset=operating`), and in the five days to 2026-08-21, 10 of the
@@ -480,13 +493,21 @@ Two traps in that table, both already paid for:
   *events* are sound — `treasury_category_drilled` is driven off the chart's
   `navigationPath`, so the icicle (`BudgetIcicle.onPathClick`), the sunburst and
   the category list are all covered, and it fires only on a forward drill.  The
-  problem is the other side of the ratio: Treasury calls `history.pushState`
-  for in-app navigation but **never captures a `$pageview` for it**, so every
-  visitor is recorded against the bare host and nothing else — confirmed by the
-  distinct `$current_url` values, which for Treasury are only
+  problem was the other side of the ratio: **as it stood in August 2026**, Treasury
+  called `history.pushState` for in-app navigation but never captured a `$pageview`
+  for it, so every visitor was recorded against the bare host and nothing else —
+  confirmed by the distinct `$current_url` values, which for Treasury were only
   `https://treasurytracker.empowered.vote/` and `https://financials.empowered.vote/`
-  while Essentials and Read & Rank show `/politician/…`, `/results?…`,
-  `/race/…/read`.  On top of that the app opens on an *entity picker*
+  while Essentials and Read & Rank showed `/politician/…`, `/results?…`,
+  `/race/…/read`.
+  ⚠ **That sentence describes 2026-08-15 and nothing later.  Do not copy it into an
+  edition.**  The fix shipped 2026-08-16 and has captured ever since; in the 120 days
+  to 2026-12-04 Treasury's hosts carry 1,133 `$pageview`s, **622 of them bearing
+  `?entity=`, across 154 recorded identities** (identities, not people — see the
+  cookieless bullet above).  The 2026-12-04 edition printed the stale claim one
+  paragraph above its own count of visitors who "reached a budget address", which is
+  a number only those page views can produce.  The real blocker is the bullet above.
+  On top of that the app opens on an *entity picker*
   (`selectedEntity` starts `null`), so an unknown share of its visitors never
   had a chart to drill.  Report it as **unmeasured, not low** — and check the raw event counts before calling
   anything quiet: in the 90 days to 2026-08-16 those few users produced 56
