@@ -157,27 +157,40 @@ That's intentional — for now. Please ask before changing it.
   paint: any `$autocapture`, `$pageleave` or `$rageclick`, more than one
   `$pageview`, or a second day. Real browsers sit at 50–80% by that measure.
   Anything far below is not a person.
-- 🤖 **An automated client is in the numbers, and it inflates the IDENTITY count far
-  more than the traffic.** One fingerprint — `$browser = 'Chrome iOS'`, version
-  **120**, viewport width **1920**, `$direct`, root path, exactly one pageview each —
-  accounts for **213 of ~970 counted identities in the 60 days to 2026-12-04, but only
-  214 of ~3,413 pageviews.** 6.3% of the traffic, 22% of the "visitors". No iOS device
-  has a 1920px viewport; that is a desktop headless browser with a spoofed mobile UA.
-  **It is a handful of clients, not 213 of anything** — 1 to 14 a day over 46 days,
-  re-counted as a new person each day by the cookieless hash. Do not describe it as a
-  large fleet; that mistake was made on 2026-12-04 by reading the identity count as a
-  population.
-- 🔍 **That client is pointed at our ALIAS hostnames, which is the tell.** All 214 hits
-  land on `alpha`, `tt`, `financials` and `treasurytracker` in near-identical
-  shares (53/54/54/53) and **zero** land on `empowered.vote` or on any canonical
-  product host. A crawler finding us organically would hit the apex hardest; an agent
-  iterating a configured list of four alias URLs hits exactly this. It ran 2026-10-06 →
-  **2026-11-26** and has sent nothing since, which fits an uptime monitor that lapsed.
-  Most likely ours. **It is NOT removed by the internal-traffic cohort** (333605), which
-  matches on person properties (`$internal_or_test_user`, `email`) that anonymous
-  cookieless traffic never has — measured: 0 of the 214 carry either. So it is inside
-  every published figure for that period. Settle the ownership question in Cloudflare
-  (source IP / ASN) or by asking who set up uptime checks in October; PostHog cannot.
+- 🤖 **An automated client is in the numbers, it inflates the IDENTITY count far more
+  than the traffic, and `filterTestAccounts` does not remove it.** One fingerprint —
+  `$browser = 'Chrome iOS'`, version **120**, viewport width **1920**, `$direct`, root
+  path, exactly one pageview each — accounts for **220 pageviews and 219 separate
+  identities** in the 150 days to 2026-12-04. Almost one identity per pageview, because
+  the cookieless hash re-counts it every day. **It is a handful of clients, not 219 of
+  anything** — 1 to 14 a day. Do not describe it as a large fleet; that mistake was made
+  on 2026-12-04 by reading the identity count as a population.
+- ✂️ **Exclude it by the viewport, not by the version or the hostname, and cut at 1600.**
+  `$browser = 'Chrome iOS' AND $viewport_width >= 1600`: a mobile browser cannot be on a
+  1600px screen. **Not 1024 and not 1366** — a real iPad Pro in Chrome reports 1366 and a
+  real iPad 1024–1180, and those are people. Pinning the version breaks the day the client
+  bumps it; pinning the hostnames throws away the real visitors who use them. Pair it with
+  `environment` not in (`development`, `preview`) to drop our own dev and preview traffic,
+  but do **not** require `environment = 'production'`: 1,267 pageviews from before
+  2026-10-13 predate that stamp. Excluding both costs Treasury **45% of its 90-day visitor
+  count** (378 → 209) and the main site 10% (554 → 499). The full recipe and the per-app
+  measurements are in `briefing/README.md` under Reach & Engagement.
+- 🔍 **It is pointed at our ALIAS hostnames, which is the tell.** The daily run hit
+  `treasurytracker`, `tt`, `financials` and `alpha` in near-identical shares
+  (58/55/55/54) across roughly 24 active days each, between **2026-10-03 and 2026-11-26**,
+  root path only. An earlier and more scattered phase touched `empowered.vote`,
+  `essentials` and `ctc` from **2026-08-17**. A crawler finding us organically hits the
+  apex hardest; an agent iterating a configured list of alias URLs hits exactly this.
+  **It is NOT removed by the internal-traffic cohort** (333605), which matches person
+  properties (`$internal_or_test_user`, `email`) that anonymous cookieless traffic never
+  has — measured: 0 of them carry either. **Ownership is still unsettled, and two obvious
+  places have been ruled out.** On 2026-12-04 the whole EmpoweredVote GitHub org was
+  searched: no file in any of the 29 repos names those hostnames, no monitoring vendor
+  appears anywhere, and `ev-qa` — the one scheduled browser we own — was created
+  2026-10-21, two weeks after the traffic began, and is still running now that it has
+  stopped. This machine was checked too: no scheduled task reaches those hosts. It can
+  only be settled in Cloudflare (source IP / ASN), which needs Enterprise Logpush for
+  per-request IPs, or by asking people directly. PostHog cannot.
 - **PostHog's relative date ranges snap to midnight.** `-2d` with a daily interval
   silently excludes today, which reads as a confident zero. Use `-24h` or `-12h`
   with an hourly interval when you're checking whether something that shipped this

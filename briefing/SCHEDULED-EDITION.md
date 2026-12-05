@@ -91,7 +91,11 @@ The README has the detail. The shape of it:
 - **PostHog**: `POSTHOG_API_KEY` and `POSTHOG_PROJECT_ID` are in the same env file. Re-run the
   `$host` breakdown first as discovery, reconcile it against the host map in the README, then
   query each app once with an exact host filter. Control the cohort substitution against
-  `filterTestAccounts` on at least one row and require exact agreement.
+  `filterTestAccounts` on at least one row and require exact agreement. **Then apply the two
+  mandatory exclusions to every series** — `environment` neither `development` nor `preview`,
+  and NOT (`$browser` = `Chrome iOS` AND `$viewport_width` >= 1600). `filterTestAccounts` does
+  neither of them, and without them Treasury's 90-day visitor count reads **45% high**. The
+  HogQL, the measured cost per app and the three traps are in the README.
 - **`inform.seasons`** every cycle, even when nothing moved — a season opening is a launch and no
   other figure announces it.
 

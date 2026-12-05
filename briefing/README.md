@@ -412,6 +412,67 @@ The per-app actions are:
 | Treasury | anything past the front page | OR of `treasury_line_item_viewed`, `treasury_category_drilled`, `treasury_entity_selected`, `treasury_search`, `treasury_year_changed`, `treasury_visualization_changed` |
 | Main site | clicked through to an app | OR of `landing_tool_clicked`, `landing_app_link_clicked`, `landing_financials_clicked` |
 
+🔴 **Two exclusions are MANDATORY on every one of these queries, and
+`filterTestAccounts: true` does neither of them.**  Added 2026-12-04, after the
+automated client described in the root `README.md` turned out to be inside the
+published figures — heavily since October, and in smaller numbers since August.  Apply both as property filters on each series:
+
+| Exclude | Filter | Why |
+| --- | --- | --- |
+| our own dev and preview traffic | `environment` is neither `development` nor `preview` | `analytics.js` stamps every event via `phEnvironment()`: `localhost`, `127.0.0.1` and `*.local` are `development`; `*.onrender.com`, `*preview*` and `*-pr-*` are `preview` |
+| the automated client | NOT (`$browser` = `Chrome iOS` AND `$viewport_width` >= 1600) | a mobile browser cannot be on a 1600px screen |
+
+In HogQL, written so that a missing property does not silently drop the row:
+
+```sql
+coalesce(toString(properties.environment), 'production') NOT IN ('development', 'preview')
+AND NOT coalesce(properties.$browser = 'Chrome iOS'
+                 AND toFloat(properties.$viewport_width) >= 1600, false)
+```
+
+**What it costs, measured on the 90 days to 2026-12-04** — unique identities,
+before the exclusions and after:
+
+| Row | 30 days | 90 days |
+| --- | --- | --- |
+| main site | 187 → **170** | 554 → **499** |
+| treasury | 112 → **75** | 378 → **209** |
+| essentials | 65 → **63** | 249 → **245** |
+| compass | 79 → **79** | 207 → **206** |
+| civic trivia | 24 → **24** | 85 → **84** |
+
+**Treasury loses 45% of its 90-day figure.**  The two filters are exactly additive
+there: of the 169 identities removed, the automated client accounts for **164** and
+dev/preview for **5**.  This is not a rounding fix.  The client first reached
+Treasury’s hostnames on **2026-10-03**, so every Treasury visitor count published
+from October 2026 onward reads up to **80% high** — editions before that are
+unaffected on this row.
+
+Three traps in those two filters, all paid for on 2026-12-04:
+
+- **Do not require `environment = 'production'`.**  The stamp does not cover the
+  whole history: **1,267 pageviews across 104 identities, none of them after 2026-10-13,**
+  carry no `environment` at all.  Requiring `production` silently deletes them —
+  real traffic, in every window reaching back past mid-October.  Exclude the two
+  bad values and let a missing one through.
+- **Do not cut the viewport at 1024 or at 1366.**  A real iPad Pro in Chrome
+  reports **1366** and a real iPad reports **1024–1180**.  Those are people.  No
+  iOS device of any size reports 1600 or more, which is why the line goes there.
+- **Do not filter on the four alias hostnames instead.**  That is where this
+  client happened to point, not what makes it a robot.  Dropping the hosts loses
+  the real visitors who use them, and still publishes the next automated client
+  that points somewhere else.
+
+⚠ **These two filters do not catch our own ordinary browsing of the live site.**
+Cookieless mode stores nothing on the device, so there is no way to mark our own
+browser and no way to find it after the fact — this machine put roughly twenty
+real pageviews into `treasurytracker.empowered.vote` during debugging in November
+2026, and they are indistinguishable from a visitor's.  The only control is at
+the source: internal checks either run against `localhost` (stamped
+`development`) or block the PostHog host outright, as
+`tests/layout/briefing-tables-mobile.cjs` does.  Never drive the live site with a
+browser that can reach PostHog.
+
 🔴 **`read-data-schema` lists the last 30 days, so a real event with older data is simply
 absent from it — and that absence reads exactly like "this event does not exist."**  Paid for on
 2026-10-29.  `treasury_search` is in the list above, did not appear in the taxonomy, and was
