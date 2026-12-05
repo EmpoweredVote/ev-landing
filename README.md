@@ -157,13 +157,27 @@ That's intentional — for now. Please ask before changing it.
   paint: any `$autocapture`, `$pageleave` or `$rageclick`, more than one
   `$pageview`, or a second day. Real browsers sit at 50–80% by that measure.
   Anything far below is not a person.
-- 🤖 **A known bot fleet is in the numbers, and it is large.** In the 60 days to
-  2026-12-04, **231 of ~970 "people" reported `$browser = 'Chrome iOS'` and only
-  3.0% of them engaged.** 213 of those 231 share one fingerprint: browser version
-  **120**, viewport width **1920**, `$direct`, exactly one pageview each. No iOS
-  device has a 1920px viewport and no real population freezes on one version while
-  every other browser spans 142–156. Exclude that fingerprint before publishing a
-  visitor count, and re-check it each cycle — the shape will change.
+- 🤖 **An automated client is in the numbers, and it inflates the IDENTITY count far
+  more than the traffic.** One fingerprint — `$browser = 'Chrome iOS'`, version
+  **120**, viewport width **1920**, `$direct`, root path, exactly one pageview each —
+  accounts for **213 of ~970 counted identities in the 60 days to 2026-12-04, but only
+  214 of ~3,413 pageviews.** 6.3% of the traffic, 22% of the "visitors". No iOS device
+  has a 1920px viewport; that is a desktop headless browser with a spoofed mobile UA.
+  **It is a handful of clients, not 213 of anything** — 1 to 14 a day over 46 days,
+  re-counted as a new person each day by the cookieless hash. Do not describe it as a
+  large fleet; that mistake was made on 2026-12-04 by reading the identity count as a
+  population.
+- 🔍 **That client is pointed at our ALIAS hostnames, which is the tell.** All 214 hits
+  land on `alpha`, `tt`, `financials` and `treasurytracker` in near-identical
+  shares (53/54/54/53) and **zero** land on `empowered.vote` or on any canonical
+  product host. A crawler finding us organically would hit the apex hardest; an agent
+  iterating a configured list of four alias URLs hits exactly this. It ran 2026-10-06 →
+  **2026-11-26** and has sent nothing since, which fits an uptime monitor that lapsed.
+  Most likely ours. **It is NOT removed by the internal-traffic cohort** (333605), which
+  matches on person properties (`$internal_or_test_user`, `email`) that anonymous
+  cookieless traffic never has — measured: 0 of the 214 carry either. So it is inside
+  every published figure for that period. Settle the ownership question in Cloudflare
+  (source IP / ASN) or by asking who set up uptime checks in October; PostHog cannot.
 - **PostHog's relative date ranges snap to midnight.** `-2d` with a daily interval
   silently excludes today, which reads as a confident zero. Use `-24h` or `-12h`
   with an hourly interval when you're checking whether something that shipped this
