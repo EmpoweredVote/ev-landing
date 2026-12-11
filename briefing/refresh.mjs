@@ -112,7 +112,18 @@ const core = await one(`SELECT
      JOIN inform.politician_answers pa ON pa.politician_id = rc.politician_id) AS candidates_with_stances,
   (SELECT round(avg(cnt),1) FROM (SELECT count(*) cnt FROM inform.politician_answers GROUP BY politician_id) t) AS avg_stances,
   (SELECT count(*) FROM essentials.districts) AS districts,
-  (SELECT count(*) FROM essentials.legislative_votes) AS leg_votes,
+  -- 🔴 NOT count(*).  CLAUDE.md forbids an unfiltered aggregate over essentials.legislative_votes,
+  -- and on 2026-12-11 the planner costed count(*) here as a 10 GB parallel SEQ SCAN: the single
+  -- largest read this script would make, against a production instance with a daily Disk IO budget.
+  -- No index here supports an index-only count -- 1.4M dead tuples leave the visibility map cold,
+  -- so every index route falls back to the heap and costs MORE than the seq scan (9.1M vs 925k).
+  -- The figure is therefore an ESTIMATE and the page must say so.  n_live_tup rather than
+  -- pg_class.reltuples: reltuples only moves on ANALYZE and read 1.6% low after this cycle's load,
+  -- while n_live_tup carries the inserts and deletes since.  CORROBORATE with TABLESAMPLE
+  -- SYSTEM (1) before publishing -- five draws on 2026-12-11 gave 24.79 to 25.13M against
+  -- n_live_tup's 24.90M.  Never publish this as an exact total.
+  (SELECT n_live_tup FROM pg_stat_user_tables
+    WHERE schemaname='essentials' AND relname='legislative_votes') AS leg_votes,
   (SELECT count(*) FROM essentials.legislative_bills) AS bills,
   (SELECT count(*) FROM meetings.meetings) AS meetings,
   (SELECT count(*) FROM meetings.segments) AS segments,
@@ -610,7 +621,7 @@ const values = {
   verified_sources: fmt(core.verified_sources),
   candidates_2026: fmt(core.candidates_2026), candidates_with_stances: fmt(core.candidates_with_stances),
   avg_stances: String(core.avg_stances),
-  districts: fmt(core.districts), leg_votes: fmt(core.leg_votes), bills: fmt(core.bills),
+  districts: fmt(core.districts), leg_votes: fmtM(core.leg_votes), bills: fmt(core.bills),
   meetings: fmt(core.meetings), segments: fmt(core.segments), speakers: fmt(core.speakers),
   council_votes: fmt(core.council_votes),
   trivia_active: fmt(core.trivia_active),
