@@ -93,6 +93,9 @@
   .legend{display:flex;flex-wrap:wrap;gap:18px;font-size:12.5px;color:var(--dim)}
   .legend span{display:inline-flex;align-items:center;gap:7px}
   .sw{width:13px;height:13px;border-radius:2px;display:inline-block}
+  .archived{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--amber);padding:14px 16px;margin:24px 0 0;font-size:14px;color:var(--dim)}
+  .archived b{color:var(--text)}
+  .archived a{color:var(--gold)}
   /* Three maps, one set of boxes.  The tabs pick which number fills them; see the
      comment on the tablist in the map card for why the panes work without script. */
   .maptabs{display:flex;flex-wrap:wrap;gap:4px;margin:14px 0 2px;border-bottom:1px solid var(--line)}
@@ -404,11 +407,12 @@
 <div class="wrap">
 <header>
   <div class="hrow">
-    <p class="eyebrow">Empowered Vote &middot; Progress Briefing &middot; <span data-auto="asof">December 15, 2026</span></p>
+    <p class="eyebrow">Empowered Vote &middot; Progress Briefing &middot; <span data-auto="asof">December 18, 2026</span></p>
     <details class="prevdrop">
       <summary>Previous Briefings <span class="caret">&#9660;</span></summary>
       <div class="prevmenu">
-        <a href="/briefing/2026-12-15/">December 15, 2026<span class="cur">current</span><small>Los Angeles changed hands on Monday, and our pages changed with it.</small></a>
+        <a href="/briefing/2026-12-18/">December 18, 2026<span class="cur">current</span><small>Almost no new data arrived, and far more of what we hold can be checked.</small></a>
+        <a href="/briefing/2026-12-15/">December 15, 2026<small>Los Angeles changed hands on Monday, and our pages changed with it.</small></a>
         <a href="/briefing/2026-12-11/">December 11, 2026<small>Officeholder pages took up to 24 seconds to appear, and now take under a second.</small></a>
         <a href="/briefing/2026-12-08/">December 8, 2026<small>3.6 million more recorded votes are now on your representatives&rsquo; pages.</small></a>
         <a href="/briefing/2026-12-04/">December 4, 2026<small>Three states of budgets arrived and the Compass did not move.</small></a>
@@ -432,48 +436,48 @@
       </div>
     </details>
   </div>
-  <h1 class="serif">Los Angeles changed hands on Monday, and our pages changed with it.</h1>
-  <p class="sub">Where the Empowered Vote platform stands, in numbers anyone can check.  This edition covers the four days since Friday.</p>
+  <h1 class="serif">Almost no new data arrived, and far more of it can be checked.</h1>
+  <p class="sub">Where the Empowered Vote platform stands, in numbers anyone can check.  This edition covers the three days since Tuesday.</p>
 
   <div class="statband">
-    <div class="stat"><div class="n">13</div><div class="l">seats that changed holder on Monday, with no one touching the site</div></div>
-    <div class="stat"><div class="n">2,430</div><div class="l">county council votes you can now read, the first county we hold</div></div>
-    <div class="stat"><div class="n">552</div><div class="l">Nebraska governments with figures past 2011, up from 474</div></div>
+    <div class="stat"><div class="n">19,365</div><div class="l">budget rows that now say how well checked they are, where they said nothing</div></div>
+    <div class="stat"><div class="n">1,719</div><div class="l">votes you can now read from an Indiana school board and town council</div></div>
+    <div class="stat"><div class="n">153</div><div class="l">federal budget rows that gained a link you can open</div></div>
     <div class="stat"><div class="n" data-auto="leg_votes">24.9 million</div><div class="l">recorded votes you can look up, <b>an estimate</b></div></div>
-    <div class="stat"><div class="n" data-auto="stances_live">31,573</div><div class="l">positions a voter can see, up by one</div></div>
+    <div class="stat"><div class="n" data-auto="stances_live">31,573</div><div class="l">positions a voter can see, the same as Tuesday</div></div>
     <div class="stat"><div class="n" data-auto="commits30">~1,400</div><div class="l">code changes landed in the last 30 days</div></div>
   </div>
 
-  <h3 class="serif" style="margin-top:26px">What changed since Friday</h3>
+  <h3 class="serif" style="margin-top:26px">What changed since Tuesday</h3>
   <ul class="since">
     <li><span class="tag tag--essentials">Essentials</span><ul>
-      <li>Los Angeles and Culver City swore in their new officeholders on Monday.  Your lookup showed the change that morning, including a new mayor in Los Angeles.</li>
-      <li>Monroe County, Indiana is the first county council whose votes you can read.  All seven members now carry a voting record going back to January 2025.</li>
-      <li>The browse list gained 36 cities, among them Honolulu, which gives Hawaii its first entry. <a class="since-more" href="https://essentials.empowered.vote">Take a look<span aria-hidden="true"> &rarr;</span></a></li>
+      <li>You can now read how the Monroe County school board in Indiana voted.  All seven of its members carry a record going back to January 2025.</li>
+      <li>The Ellettsville town council joined on the same night, with 585 votes across its five members, the oldest from January 2024.</li>
+      <li>That makes four elected bodies in one Indiana county whose votes you can look up, alongside Bloomington and the county council. <a class="since-more" href="https://essentials.empowered.vote">Take a look<span aria-hidden="true"> &rarr;</span></a></li>
     </ul></li>
     <li><span class="tag tag--treasury-tracker">Treasury Tracker</span><ul>
-      <li>Nebraska&rsquo;s figures reached past 2011 for 474 of its governments on Friday.  They now do for 552, and 254 of those reach 2025.</li>
-      <li>886 of the new budget rows came off scanned audit reports that no machine could read until we gave them a text layer. <a class="since-more" href="https://treasurytracker.empowered.vote">Take a look<span aria-hidden="true"> &rarr;</span></a></li>
+      <li>19,365 Wisconsin and federal budget rows used to tell you nothing about how well their figures were checked.  They now say they are self-reported and unaudited, which is what the filings behind them are.</li>
+      <li>153 federal budget rows gained a link to the document their figures came from.  Across the whole site, 117 rows are left with no address you can open, down from 270.</li>
+      <li>The federal page now runs to the 2026 financial year, read from the US Treasury&rsquo;s own statement. <a class="since-more" href="https://treasurytracker.empowered.vote">Take a look<span aria-hidden="true"> &rarr;</span></a></li>
     </ul></li>
-    <li><span class="tag tag--compass">Compass</span><ul>
-      <li>Two Brewer, Maine council members now show a position on transportation.  They are the first new positions anyone can read since December 3.</li>
-      <li>We took back one position in Culver City, California, because the record behind it did not hold up. <a class="since-more" href="https://compass.empowered.vote">Take a look<span aria-hidden="true"> &rarr;</span></a></li>
+    <li><span class="tag tag--civic-trivia">Civic Trivia</span><ul>
+      <li>A Culver City round is live with 100 new questions, and every one of them is good for at least a year. <a class="since-more" href="https://ctc.empowered.vote">Play a round<span aria-hidden="true"> &rarr;</span></a></li>
     </ul></li>
     <li><span class="tag tag--security-and-privacy">Security and privacy</span><ul>
-      <li>We improved how our backend server, our database and sign-in check who is allowed to do what.</li>
+      <li>We improved how our community spaces and our database decide who is allowed to see what.</li>
     </ul></li>
     <li><span class="tag tag--not-launched-yet">Not launched yet</span><ul>
-      <li>We also made progress on Empowered Listening. <a class="since-more" href="/maps/purpose-map.html">See the Mind Map<span aria-hidden="true"> &rarr;</span></a></li>
+      <li>We also made progress on Empowered Listening and on the next round of Compass research. <a class="since-more" href="/maps/purpose-map.html">See the Mind Map<span aria-hidden="true"> &rarr;</span></a></li>
     </ul></li>
   </ul>
 
   <div class="push">
-    <h3 class="serif">The handover we promised in November ran without us</h3>
-    <p style="margin-top:10px">Fourteen terms in Los Angeles and Culver City ended on December 13.  Thirteen new terms began the next morning.  Our pages moved with them on the day, and nobody touched the site to make it happen.</p>
-    <p style="margin-top:10px">Los Angeles has a new mayor.  Nithya Raman moved from the city council to the mayor&rsquo;s office, and Karen Ruth Bass&rsquo;s page now shows no office at all.  The city also swore in a new city attorney and two new council members, and re-seated seven incumbents.</p>
-    <p style="margin-top:10px">The seat Nithya Raman left behind is the one gap.  It shows as a council seat with nobody in it, which is what it is.</p>
-    <p style="margin-top:10px">Our November 24 edition said your lookup would show a new officeholder on the day their term began.  Eleven of these thirteen terms were written down before this cycle started, the earliest on November 19.  Monday was the first time those dates mattered for a city this size.</p>
-    <p style="margin-top:10px">We checked it from outside the database rather than trusting our own query.  The live site returns Nithya Raman as Mayor of Los Angeles with a term starting December 14, and returns no office for Karen Ruth Bass.</p>
+    <h3 class="serif">Three days that added five budget rows and one position</h3>
+    <p style="margin-top:10px">Almost nothing new arrived.  Five budget rows were created and one new position was written.  No officeholder term was recorded anywhere, no government joined Treasury Tracker, and no public meeting was transcribed.</p>
+    <p style="margin-top:10px">What moved was the record we already had.  19,365 budget rows had carried no grade for how well their figures are checked, from the day they were loaded.  They carry one now.  Nearly all of them are Wisconsin, where a state agency gathers and publishes what local governments report about themselves.</p>
+    <p style="margin-top:10px">The pile with no grade fell from 207,855 to 188,490.  It has fallen only once before, by 1,590 a week ago, so this is twelve times the largest move it had ever made.  What is left is concentrated: 165,405 of those rows are Iowa, and no other state holds more than 17,000.</p>
+    <p style="margin-top:10px">The other 153 rows are federal, and they also gained a link.  Before Tuesday there were 270 budget rows on the whole site with no address a reader could open.  Tonight there are 117.</p>
+    <p style="margin-top:10px">We read the result back rather than trusting the script that wrote it.  The six grades still add to the full row count of 801,997, which is the check that would catch a row dropping out of one grade without arriving in another.</p>
   </div>
 </header>
 
@@ -491,7 +495,7 @@
   </ul>
 </nav>
 
-<div class="h2row" id="coverage"><h2>Coverage across the map</h2><p>Three readings of the same 52 boxes.  The boxes never move, and only the fill changes.  Set one tab against another and the gap is the work still to do.</p></div>
+<div class="h2row" id="coverage"><h2>Coverage across the map</h2><p>Three readings of the same 52 boxes.  Only the fill changes.  The gap between one tab and the next is the work still to do.</p></div>
 <div class="card">
   <!--
     The tabs are an ENHANCEMENT.  With JavaScript off every pane renders, stacked, each
@@ -507,7 +511,7 @@
 
   <div class="mappane" id="mpane-seeded" role="tabpanel" aria-labelledby="mtab-seeded" tabindex="0">
   <h4 class="mapttl">Officials on file</h4>
-  <p>Shading shows how many officials each jurisdiction has on file, <b>researched or not</b>.  This is the figure the next tab is a fraction of.  No tile changed its count of officials on file.  Los Angeles changed who sits in thirteen of its seats, and that changes the names behind a tile rather than the number on it.</p>
+  <p>Shading shows how many officials each jurisdiction has on file, <b>researched or not</b>.  This is the figure the next tab is a fraction of.  Nobody was added to the database in these three days, so no tile moved and none changed shade.</p>
 
 <div class="usmap" data-map="seeded">
     <div class="st t2" style="grid-row:1;grid-column:1" title="Alaska: 82 officials on file, 10 researched">AK</div>
@@ -560,7 +564,7 @@
     <div class="st t3" style="grid-row:7;grid-column:8" title="Georgia: 338 officials on file, 189 researched">GA</div>
     <div class="st t2" style="grid-row:8;grid-column:1" title="Hawaii: 99 officials on file, 64 researched">HI</div>
     <div class="st t3" style="grid-row:8;grid-column:4" title="Texas: 542 officials on file, 273 researched">TX</div>
-    <div class="st t3" style="grid-row:8;grid-column:9" title="Florida: 266 officials on file, 132 researched">FL</div>
+    <div class="st t3" style="grid-row:8;grid-column:9" title="Florida: 266 officials on file, 133 researched">FL</div>
     <div class="st t3" style="grid-row:8;grid-column:10" title="Puerto Rico: 160 officials on file, 0 researched">PR</div>
   </div>
   <div class="legend">
@@ -571,12 +575,12 @@
   </div>
 
 
-  <p style="margin-top:12px;font-size:13px">Hover any state for its officials on file and how many we have researched.  We have researched 5,059 of the people on these tiles.  Federal seats are on none of these maps, and the table further down counts them.  Another 1,642 researched people sit on no tile at all.  The table splits them into a national row and a row for people holding no seat we can place.</p>
+  <p style="margin-top:12px;font-size:13px">Hover any state for its officials on file and how many we have researched.  We have researched 5,060 of the people on these tiles.  Federal seats are on none of these maps, and the table further down counts them.  Another 1,642 researched people sit on no tile at all.  The table splits them into a national row and a row for people holding no seat we can place.</p>
   </div>
 
   <div class="mappane" id="mpane-stances" role="tabpanel" aria-labelledby="mtab-stances" tabindex="0">
   <h4 class="mapttl">Stance research</h4>
-  <p>Hover any state for its exact count.  <b>This map counts people we have researched whatever season their answers sit in, so it is not the headline figure.</b>  Two tiles moved.  Maine gained two researched officials and California lost one, and neither tile changed shade.</p>
+  <p>Hover any state for its exact count.  <b>This map counts everyone we have researched, whichever round of research their answers sit in, so it is not the headline figure.</b>  One tile moved.  Florida gained a researched official and kept its shade.</p>
 
 <div class="usmap" data-map="stances">
     <div class="st t2" style="grid-row:1;grid-column:1" title="Alaska: 10 researched officials">AK</div>
@@ -629,14 +633,14 @@
     <div class="st t3" style="grid-row:7;grid-column:8" title="Georgia: 189 researched officials">GA</div>
     <div class="st t2" style="grid-row:8;grid-column:1" title="Hawaii: 64 researched officials">HI</div>
     <div class="st t3" style="grid-row:8;grid-column:4" title="Texas: 273 researched officials">TX</div>
-    <div class="st t3" style="grid-row:8;grid-column:9" title="Florida: 132 researched officials">FL</div>
+    <div class="st t3" style="grid-row:8;grid-column:9" title="Florida: 133 researched officials">FL</div>
     <div class="st t0" style="grid-row:8;grid-column:10" title="Puerto Rico: 160 officials seeded, stance research not started">PR</div>
   </div>
   <div class="legend">
     <span><span class="sw" style="background:var(--gold)"></span>Deep: 100+ officials (<span data-auto="tier_deep">26</span> jurisdictions)</span>
     <span><span class="sw" style="background:rgba(227,181,74,.48)"></span>Growing: 10 to 99 (<span data-auto="tier_growing">6</span> jurisdictions)</span>
-    <span><span class="sw" style="background:rgba(227,181,74,.13);border:1px solid rgba(227,181,74,.22)"></span>Seeded: statewide officials researched (<span data-auto="tier_seeded">19</span>)</span>
-    <span><span class="sw" style="background:transparent;border:1px dashed rgba(155,164,174,.45)"></span>Seats seeded, research not started (<span data-auto="tier_none">1</span>)</span>
+    <span><span class="sw" style="background:rgba(227,181,74,.13);border:1px solid rgba(227,181,74,.22)"></span>Thin: statewide officials researched (<span data-auto="tier_seeded">19</span>)</span>
+    <span><span class="sw" style="background:transparent;border:1px dashed rgba(155,164,174,.45)"></span>Seats on file, research not started (<span data-auto="tier_none">1</span>)</span>
   </div>
 
 
@@ -645,7 +649,7 @@
 
   <div class="mappane" id="mpane-treasury" role="tabpanel" aria-labelledby="mtab-treasury" tabindex="0">
   <h4 class="mapttl">Treasury Tracker</h4>
-  <p>Shading shows how many governments in each jurisdiction have a published budget.  No tile moved and no new government arrived.  Nebraska&rsquo;s work was about years again, and every row of it landed on a government we already held.</p>
+  <p>Shading shows how many governments in each jurisdiction have a published budget.  No tile moved.  Wisconsin&rsquo;s 1,929 governments were already here; what changed this week is what their figures say about themselves.</p>
 
 <div class="usmap" data-map="treasury">
     <div class="st t2" style="grid-row:1;grid-column:1" title="Alaska: 18 governments with published budgets">AK</div>
@@ -717,9 +721,9 @@
 
 <div class="h2row" id="corrections"><h2>Corrections</h2><p>What this edition fixes in the one before it.  A published edition is never edited; the next one says what it corrects.</p></div>
 <div class="card">
-  <p style="font-size:13px;color:var(--dim)">Friday&rsquo;s edition gave three counts of disagreements between our two vote sources, and each of the three was one too high.  The files that hold them open with a line of column names, and we counted that line as a row.  The correct figures that night were 4,729 duplicated roll calls, 2,250 corrections and 101 duplicated bills.  The corrections file has gained seven rows since, and the other two have not moved.</p>
-  <p style="margin-top:10px;font-size:13px;color:var(--dim)">Friday also said the newest meeting on file was December 6.  No meeting carries that date.  December 6 is the day we wrote down a meeting held on December 1.  The newest meeting is dated December 4.</p>
-  <p style="margin-top:10px;font-size:13px;color:var(--dim)">Friday said a scheduled import had refused to write a zero-dollar budget 176 times for Berkeley.  Counting only Berkeley gives 175 at that moment.  One older refusal belongs to a different city.  Tonight Berkeley&rsquo;s count is 185.</p>
+  <p style="font-size:13px;color:var(--dim)">Tuesday&rsquo;s edition said we last added a meeting to On the Record on December 6.  The database stores that moment in universal time.  Read on the Pacific clock, which every other time on that page used, it was 17:26 on December 5.  The meeting itself was held on December 1, and the newest meeting on file is still December 4.</p>
+  <p style="margin-top:10px;font-size:13px;color:var(--dim)">Tuesday also said Fallacy Finders was four of six phases through its v1.1 release.  Its own plan says v1.1 is five phases, of which three are finished, one is four plans of seven, and one has not begun.  Nothing in that project has changed since August 12, so this is us misreading the plan rather than the work moving.</p>
+  <p style="margin-top:10px;font-size:13px;color:var(--dim)">Tuesday put the first Berkeley refusal at 20:13 Pacific on August 29.  August runs on daylight saving time, and read on that clock it was 21:13.  The date, the count and everything the figure is used for are unchanged.</p>
 </div>
 
 <div class="h2row" id="inform"><h2>Inform Pillar: Shared Facts</h2><p>Open to everyone, no login.  Evidence-based, anti-partisan.</p></div>
@@ -729,76 +733,76 @@
     <td class="fname">Empowered Compass</td>
     <td><span class="chip c-live">Live</span></td>
     <td><div class="meter"><span class="f"></span><span class="f"></span><span class="fl"></span><span></span></div><div class="mlabel">alpha</div></td>
-    <td class="fnote"><span class="clabel">Where it stands</span>A season is one round of research that voters can answer.  Three answers were written in four days, the first movement a voter can see since December 3.  Two Brewer, Maine council members gained a position on transportation, and one Culver City position was taken back.  The next season still holds 5,546 answers for 4,279 people, both figures identical to Friday&rsquo;s.  448 of those answers are positions we have taken back.  The library carries <span data-auto="topics">64</span> topics and the open season asks <span data-auto="topics_open">60</span>, which the live site confirms.</td>
-    <td class="fnote"><span class="clabel">What&rsquo;s next</span>Open the next season.  27,820 of the positions a voter can see still come from the season that closed in September, which is 88 per cent of them.  Publishing the next season would add 4,842 positions and take back 292.  The public figure would then read 36,123.  This is the tenth edition to ask.</td>
+    <td class="fnote"><span class="clabel">Where it stands</span>A round of research is a set of questions voters can answer.  Eight answers were touched in three days and every one sits in the round that is not public yet, so nothing a voter can read moved.  All eight are on one question, gun policy: one new position and seven taken back.  The unpublished round holds 5,547 answers for 4,280 people.  455 of those are positions we have taken back.  The library carries <span data-auto="topics">64</span> questions and the open round asks <span data-auto="topics_open">60</span>, which the live site confirms.</td>
+    <td class="fnote"><span class="clabel">What&rsquo;s next</span>Open the next round.  27,820 of the positions a voter can see still come from the round that closed in September, which is 88 per cent of them.  Publishing would add 4,836 positions and take back 292, leaving the public figure at 36,117.  This is the eleventh edition to ask.</td>
   </tr>
   <tr>
     <td class="fname">Empowered Essentials</td>
     <td><span class="chip c-live">Live Alpha</span></td>
     <td><div class="meter"><span class="f"></span><span class="f"></span><span class="fl"></span><span></span></div><div class="mlabel">alpha</div></td>
-    <td class="fnote"><span class="clabel">Where it stands</span>Type a ZIP code, get your representatives, with their funding, votes and positions.  These four days went on who holds the seat.  Los Angeles and Culver City swore in thirteen new officeholders on Monday, and your lookup moved with them that morning.  The browse list gained 36 cities, Honolulu among them, which gives Hawaii its first entry.  In what the site actually serves we counted 321 cities across 32 states.  The roster of named officials reads <span data-auto="pols_curated">16,525</span>, unchanged, and the pool of discovered names waiting for review reads <span data-auto="pool">77,813</span>.  We hold 10,126 portraits, one more than Friday.</td>
-    <td class="fnote"><span class="clabel">What&rsquo;s next</span>Seat the California local seats Friday&rsquo;s edition named.  None of them was seated.  Only three new terms were written anywhere in four days, and all three were the Los Angeles and Culver City swearing-in.  Then portraits for the 70 Puerto Rico mayors without one, owed and unchanged for an eighteenth cycle.  Of the 78 municipios that carry a mayor, only eight have a portrait.  Separately, 2,111 Indiana terms still carry no start date, ten fewer than Friday.</td>
+    <td class="fnote"><span class="clabel">Where it stands</span>Type a ZIP code, get your representatives, with their funding, votes and positions.  These three days went on one Indiana county.  The Monroe County school board and the Ellettsville town council both arrived, and between them they carry 1,719 votes.  Nothing else about who holds a seat changed: no term was written anywhere in the database.  The roster of named officials reads <span data-auto="pols_curated">16,525</span> and the pool of discovered names waiting for review reads <span data-auto="pool">77,813</span>, both unchanged.  We hold 10,126 portraits, the same as Tuesday.</td>
+    <td class="fnote"><span class="clabel">What&rsquo;s next</span>Seat the California local seats the last two editions named.  None was seated, and the reason is simple: not one new term was recorded anywhere in three days.  Then portraits for the 70 Puerto Rico mayors without one, owed and unchanged for a nineteenth cycle.  Of the 78 municipios that carry a mayor, eight have a portrait.  Separately, 2,111 Indiana terms still carry no start date, the same count as Tuesday.</td>
   </tr>
   <tr>
     <td class="fname">Treasury Tracker</td>
     <td><span class="chip c-live">Live</span></td>
     <td><div class="meter"><span class="f"></span><span class="f"></span><span class="fl"></span><span></span></div><div class="mlabel">alpha</div></td>
-    <td class="fnote"><span class="clabel">Where it stands</span>Another quiet stretch for places and a busy one for years.  No new government arrived and the roster stands at <span data-auto="budget_entities">15,230</span>.  Budget rows grew by 1,708 to 801,992, every one of them Nebraskan.  Rows carrying no address a reader could open still read <b>270</b>, the same as Friday.</td>
-    <td class="fnote"><span class="clabel">What&rsquo;s next</span>Grade the rest.  The ungraded pile did not move and still reads 207,855.  Every one of the new rows arrived carrying a grade, and every one of those grades came from an audit.  886 of them were read off scans that no machine could search until we gave them a text layer.  Berkeley is the other way: a scheduled import has now refused to write a zero-dollar budget <b>185 times</b>, ten of them in four days.</td>
+    <td class="fnote"><span class="clabel">Where it stands</span>A quiet stretch for new places and a loud one for old ones.  No government arrived and the roster stands at <span data-auto="budget_entities">15,230</span>.  Five budget rows were created, taking the total to 801,997.  Three of the five are the federal year just closed; the other two are a Nebraska county whose audit the publisher had linked with a dead address.</td>
+    <td class="fnote"><span class="clabel">What&rsquo;s next</span>Grade the rest.  The pile with no grade fell below 190,000 for the first time.  What is left is concentrated: Iowa holds 165,405 of it and Massachusetts 16,884.  Berkeley is the other way.  A scheduled import has now refused to write a zero-dollar budget <b>191 times</b>, six of them in three days, and it last refused on Thursday evening.</td>
   </tr>
   <tr>
     <td class="fname">Civic Trivia Championships</td>
     <td><span class="chip c-live">Live</span></td>
     <td><div class="meter"><span class="f"></span><span class="f"></span><span class="fl"></span><span></span></div><div class="mlabel">alpha</div></td>
-    <td class="fnote"><span class="clabel">Where it stands</span>The bank reconciles to the question for a ninth cycle.  It reads <span data-auto="trivia_active">3,339</span>, down from 3,376.  We wrote 384 questions and retired 421.  44 of 47 collections are active, unchanged.  494 live questions carry a seven-mark scale.  Across the questions with no scale the right answer is spread almost evenly over the four slots, which the method note sets out.</td>
-    <td class="fnote"><span class="clabel">What&rsquo;s next</span>Stop the round that writes questions nobody will ever see.  All 384 of these four days&rsquo; questions went into a Santa Monica round, every one of them stamped with an expiry date of December 1.  That date had already passed on the day they were written, and 380 have been retired since.  This is the third edition running to name the same fault.</td>
+    <td class="fnote"><span class="clabel">Where it stands</span>The bank reconciles to the question for a tenth cycle.  It reads <span data-auto="trivia_active">3,425</span>, up from 3,339.  We wrote 388 questions and retired 302.  A Culver City round opened on Thursday with 100 of them.  That takes the active collections to 45 of 48.  494 live questions carry a seven-mark scale.  Across the rest the right answer is spread almost evenly over the four slots, which the method note sets out.</td>
+    <td class="fnote"><span class="clabel">What&rsquo;s next</span>Stop the round that writes questions nobody will ever see.  288 of this cycle&rsquo;s 388 questions went into Santa Monica stamped with an expiry of December 1, a date already weeks past, and 284 were retired on the spot.  The Culver City hundred were stamped properly, with dates between 2027 and 2030, so the fault is in one round rather than the writer.  This is the fourth edition running to name it.</td>
   </tr>
   <tr>
     <td class="fname">Read &amp; Rank</td>
     <td><span class="chip c-dev">In Development</span></td>
     <td><div class="meter"><span class="f"></span><span class="f"></span><span></span><span></span></div><div class="mlabel">build</div></td>
-    <td class="fnote"><span class="clabel">Where it stands</span>A blind taste test for candidates, where the question rather than the race is the unit of comparison.  One change landed, and it was a routine update to borrowed code.  The ranking screen that arrived on November 18 is still the newest thing in it.  It left the home page on November 8 to be rebuilt as an election hub, so it is no longer in the two usage tables further down.</td>
-    <td class="fnote"><span class="clabel">What&rsquo;s next</span>It still waits on a pool of positions that has barely grown since the middle of November.  The three answers written in four days do not change that.</td>
+    <td class="fnote"><span class="clabel">Where it stands</span>A blind taste test for candidates, where the question rather than the race is the unit of comparison.  Four changes, all of them routine updates to shared code.  The ranking screen that arrived on November 18 is still the newest thing in it.  It left the home page on November 8 to be rebuilt as an election hub, so it is no longer in the two usage tables further down.</td>
+    <td class="fnote"><span class="clabel">What&rsquo;s next</span>It still waits on a pool of positions that has not grown for a reader since December 3.  The one answer written this cycle is in the round nobody can see.</td>
   </tr>
   <tr>
     <td class="fname">Fallacy Finders</td>
     <td><span class="chip c-dev">In Development</span></td>
     <td><div class="meter"><span class="f"></span><span class="f"></span><span></span><span></span></div><div class="mlabel">build</div></td>
-    <td class="fnote"><span class="clabel">Where it stands</span>v1.1 is 4 of 6 phases done and built the Fallacy Sleuth, which proposes timecoded fallacy tags at curation time, blind to the speaker.  Quiet for a twenty-first cycle, with no change since August 12.  It is still the one body of code with no copy anywhere but this machine, so its state can only be read here.</td>
-    <td class="fnote"><span class="clabel">What&rsquo;s next</span>The thing it depends on is still stopped.  On the Record took in no new sittings in these four days.</td>
+    <td class="fnote"><span class="clabel">Where it stands</span>v1.1 is three of five phases finished, with the fourth at four plans of seven.  It built the Fallacy Sleuth, which proposes timecoded fallacy tags at curation time, blind to the speaker.  Quiet for a twenty-second cycle, with no change since August 12.  It is still the one body of code with no copy anywhere but this machine, so its state can only be read here.</td>
+    <td class="fnote"><span class="clabel">What&rsquo;s next</span>The thing it depends on is still stopped.  On the Record took in no new sittings in these three days.</td>
   </tr>
 </table></div>
 
 <div class="h2row" id="connect"><h2>Connect Pillar: Shared Values</h2><p>Connected accounts, one human one voice.  No longer parked.</p></div>
-<p class="pillar-note">The pillar took 57 changes in four days.  The accounts and politician database took 59 between them, and Treasury Tracker 37.</p>
+<p class="pillar-note">The pillar took 40 changes in three days.  The accounts and politician database took 47 on its own, and Treasury Tracker 37.</p>
 <div class="tablebox features"><table>
   <tr><th>Feature</th><th>Status</th><th>Journey</th><th>Where it stands</th><th>What's next</th></tr>
   <tr>
     <td class="fname">Empowered Listening</td>
     <td><span class="chip c-dev">In Development</span></td>
     <td><div class="meter"><span class="f"></span><span class="f"></span><span class="fl"></span><span></span></div><div class="mlabel">build</div></td>
-    <td class="fnote"><span class="clabel">Where it stands</span>Structured debate infrastructure.  Eight changes, and none of them a new sitting.  The third sitting, held on December 10, is still the newest.  It remains the first with two debaters rather than three people, and the transcript filed all 65 lines under the seat that actually spoke them.</td>
-    <td class="fnote"><span class="clabel">What&rsquo;s next</span>Phase 5 has four checks left and every one of them needs a third person in the room, watching rather than speaking.  Phase 6 stays deferred, so Common Grounds still has no dated next step.</td>
+    <td class="fnote"><span class="clabel">Where it stands</span>Structured debate infrastructure.  Nine changes, and none of them a new sitting.  The third sitting, held on December 10, is still the newest.  The work went on the transcript: it is punctuated now, and a line ends where the speaker stopped rather than where the next one started.</td>
+    <td class="fnote"><span class="clabel">What&rsquo;s next</span>Five checks are left in phase 5.  Four are about what an observer sees and one is about how a timer renders, and every one of them needs a fourth person in a debate the tester does not sit in.  Phase 6 stays deferred, so Common Grounds still has no dated next step.</td>
   </tr>
   <tr>
     <td class="fname">Civic Spaces</td>
     <td><span class="chip c-live">Live</span></td>
     <td><div class="meter"><span class="f"></span><span class="f"></span><span class="fl"></span><span></span></div><div class="mlabel">alpha</div></td>
-    <td class="fnote"><span class="clabel">Where it stands</span>Geo-scoped communities, from neighborhood to federal.  39 changes, the most of any product in this pillar.  Nearly all of them settle who is allowed to post in a space and what an account can still do once it has been suspended.</td>
-    <td class="fnote"><span class="clabel">What&rsquo;s next</span>Phase 19 is still the named next step and still has no change against it.  It splits a community that has grown too big, moving the most recently joined half into a new one.  Its own written record has not been brought up to date since October 25.</td>
+    <td class="fnote"><span class="clabel">Where it stands</span>Geo-scoped communities, from neighborhood to federal.  27 changes, the most of any product in this pillar.  A shared link to a national post now opens the post instead of asking the reader to sign in.  The member directory moved onto the same panel as the friends list, and the search behind it waits for you to stop typing.</td>
+    <td class="fnote"><span class="clabel">What&rsquo;s next</span>Phase 19 is still the named next step and nothing has landed against it since November 2.  It splits a community that has grown too big, moving the most recently joined half into a new one.  Its first two plans are written and the other three wait on the first.</td>
   </tr>
   <tr>
     <td class="fname">Empowered Quests</td>
     <td><span class="chip c-live">Live</span></td>
     <td><div class="meter"><span class="f"></span><span class="f"></span><span class="fl"></span><span></span></div><div class="mlabel">alpha</div></td>
-    <td class="fnote"><span class="clabel">Where it stands</span>Fact-verification quests with consensus scoring; verified facts feed Essentials.  Three changes, all of them routine updates to borrowed code.</td>
+    <td class="fnote"><span class="clabel">Where it stands</span>Fact-verification quests with consensus scoring; verified facts feed Essentials.  No change at all in three days.</td>
     <td class="fnote"><span class="clabel">What&rsquo;s next</span>v1.6 planning.</td>
   </tr>
   <tr>
     <td class="fname">Focused Communities</td>
     <td><span class="chip c-paused">Paused</span></td>
     <td><div class="meter"><span class="f"></span><span class="f"></span><span class="fl"></span><span></span></div><div class="mlabel">build</div></td>
-    <td class="fnote"><span class="clabel">Where it stands</span>v1.0 shipped April 17, with per-topic forums wired to the Compass.  Seven changes landed, and every one was to written material rather than to the product.</td>
+    <td class="fnote"><span class="clabel">Where it stands</span>v1.0 shipped April 17, with per-topic forums wired to the Compass.  Four changes.  One of them separated picking a position from opening it out, and fixed empty notes and the counts on the map beside them.</td>
     <td class="fnote"><span class="clabel">What&rsquo;s next</span>v1.1 proper: badge ratification.</td>
   </tr>
   <tr>
@@ -821,25 +825,25 @@
 <div class="cols">
   <div class="card">
     <h3 class="serif">ev-accounts</h3>
-    <p>Auth, tiers, XP and gems, the politician database, geofencing and elections.  <b>59 changes, and the handover is the one a voter can see.</b></p>
-    <p style="margin-top:10px">The stored roll-call record is about <span data-auto="leg_votes">24.9 million</span> votes, and it reaches one more kind of place than it did on Friday.  It now covers Congress, 32 state legislatures, one city council and one county council.</p>
-    <p style="margin-top:10px">The county is Monroe County, Indiana.  Its council carries 2,430 recorded votes going back to January 2025, and all seven members have one.  Until Friday night the county sat in our list of places with its votes switched off.  We turned it on, and the number that arrived matched the number we expected to the vote.</p>
-    <p style="margin-top:10px">Two sources describe many of the same votes, and reconciling them carried on this cycle.  The rule puts a legislature&rsquo;s own record first and lets the commercial feed fill what it leaves.  When the two disagree, somebody reads the journal or the vote sheet and writes down which one is right.  2,257 such decisions are now on file, seven more than on Friday.  The two lists of duplicates did not move: 4,729 roll calls and 101 bills.</p>
-    <p style="margin-top:10px">The seating of November&rsquo;s winners did not move either.  117 of the 1,291 state seats with a winner still have nobody scheduled to start, which is the count we published on Friday.  Every one of them is a statewide executive or board seat, and all 1,075 legislative seats remain covered.</p>
-    <p style="margin-top:10px">Election results barely moved.  We hold 2,048 winners from the November ballot, two more than Friday.  98 of them are official and 1,950 are still calls.  Both new certifications are Culver City, which also swore its winners in.</p>
-    <p style="margin-top:10px">We re-ran the contradiction check for this edition.  It reports <b>340 groups of answers that disagree</b>, the same count as Friday, covering 2,524 rows.  Nothing has adjudicated any of them.  The check reports disagreement rather than error, and its own documentation says a mapping that is wrong for everyone who cites it produces no disagreement at all.</p>
-    <p style="margin-top:10px">No version number is printed on this card, because nothing in the repository produces one.</p>
+    <p>Auth, tiers, XP and gems, the politician database, geofencing and elections.  <b>47 changes, and two Indiana bodies are the ones a voter can see.</b></p>
+    <p style="margin-top:10px">The stored roll-call record is about <span data-auto="leg_votes">24.9 million</span> votes.  It covers Congress, 32 state legislatures and four local bodies, all four of them in Monroe County, Indiana.</p>
+    <p style="margin-top:10px">Two of those four arrived this week, 280 sittings and 1,719 votes between them.  Both had been prepared on December 13 and neither ran, because the job that reads them was still running the previous day&rsquo;s build.  Once that was fixed they loaded in two minutes on Wednesday morning.</p>
+    <p style="margin-top:10px">Nothing else in the vote record moved.  Two sources describe many of the same votes, and the three files that hold their disagreements all read exactly what they read on Tuesday: 4,729 duplicated roll calls, 2,257 corrections and 101 duplicated bills.</p>
+    <p style="margin-top:10px">The seating of November&rsquo;s winners did not move.  117 of the 1,291 state seats with a winner still have nobody scheduled to start, and every one of them is a statewide executive or board seat.  All 1,075 legislative seats remain covered.</p>
+    <p style="margin-top:10px">Election results did not move either.  We hold 2,048 winners from the November ballot, 98 of them made official by a state and 1,950 still calls.</p>
+    <p style="margin-top:10px">We re-ran the contradiction check for this edition.  It reports <b>340 groups of answers that disagree</b>, the same count as Tuesday, covering 2,524 rows.  It compares 9,492 of the 36,010 positions a voter can read; the rest cite nothing it can key on.  It reports disagreement rather than error.</p>
+    <p style="margin-top:10px">Photographs got a quiet clean-up.  Every portrait that carries a licence requiring credit now names the page it came from, where 29 did not.  The honest cost of that work is in the Road Ahead below.</p>
   </div>
   <div class="card">
     <h3 class="serif">On the Record</h3>
-    <p>Speaker-attributed, searchable transcripts of public meetings.  It is still stopped.  The totals read <span data-auto="meetings">213</span> meetings and <span data-auto="segments">25,994</span> transcript segments, and both are the figures they were on Friday.  We have identified <span data-auto="speakers">2,011</span> speakers, also unchanged.  Los Angeles City Council carries <span data-auto="council_votes">7,200</span> recorded votes.  The newest meeting on file is dated December 4.  The last time we added one was December 6.  One change landed in four days, a routine update to borrowed code.  Segments carry no creation date, so dated meetings are the evidence for any claim about freshness.  Built by volunteer Chris Andrews.</p>
+    <p>Speaker-attributed, searchable transcripts of public meetings.  It is still stopped.  The totals read <span data-auto="meetings">213</span> meetings and <span data-auto="segments">25,994</span> transcript segments, both the figures they were on Tuesday.  We have identified <span data-auto="speakers">2,011</span> speakers, also unchanged.  Los Angeles City Council carries <span data-auto="council_votes">7,200</span> recorded votes.  The newest meeting on file is dated December 4 and we added it on December 5.  Two changes landed in three days, both routine updates to shared code.  Segments carry no creation date, so dated meetings are the evidence for any claim about freshness.  Built by volunteer Chris Andrews.</p>
   </div>
 </div>
 <div class="h2row" id="data"><h2>Data Coverage Deep Dive</h2><p>The invisible work.  This is what &ldquo;evidence-based&rdquo; costs, and we paid it.</p></div>
 <div class="cols">
   <div class="card">
     <h3 class="serif">Sourced positions, by where they serve</h3>
-    <p>Three answers were written in four days, and this table moved by rather more than three.  One researched person left the California row for the no-seat row, taking thirteen answers with them, because their term ended on Sunday.  Maine gained the two new answers.  California gained the withdrawal, because taking a position back adds a row here rather than removing one.  The table counts answers we have stored rather than positions a voter can see.</p>
+    <p>One row joined this table in three days.  A Florida state senator was researched for the first time, which is why the last line gained a person and an answer and nothing else moved.  The table counts answers we have stored rather than positions a voter can see.</p>
     <div class="tablebox" style="margin-top:14px"><table>
       <tr><th>Coverage area</th><th>Politicians</th><th>Stances</th></tr>
       <tr><td>US Congress + national</td><td class="num">633</td><td class="num">10,822</td></tr>
@@ -858,75 +862,81 @@
       <tr><td>Arizona (state + local)</td><td class="num">136</td><td class="num">536</td></tr>
       <tr><td>Pennsylvania (state + local)</td><td class="num">236</td><td class="num">397</td></tr>
       <tr><td>Tennessee (state + local)</td><td class="num">147</td><td class="num">372</td></tr>
-      <tr><td>37 more jurisdictions</td><td class="num">2,107</td><td class="num">4,810</td></tr>
+      <tr><td>37 more jurisdictions</td><td class="num">2,108</td><td class="num">4,811</td></tr>
     </table></div>
-    <p style="margin-top:12px;font-size:13px">Both columns reconcile against the headline counts of <span data-auto="pols_with_stances">6,701</span> people and <span data-auto="stances">44,516</span> stored answers.  <span data-auto="stances_blanked">2,637</span> positions stand withdrawn.  Note what this table cannot show you.  A position we take back adds a row here rather than removing one.  It also counts the next season, which is why Pennsylvania holds 397 answers behind only twenty people a voter can read.  A row here is research we have done.  It is not yet a position anybody can see.  <span data-auto="verified_sources">2,722</span> sources were re-checked in a sweep that finished in April 2026, and that figure has not moved since, because every row in it was written then.</p>
-    <p style="margin-top:12px;font-size:13px">We certified nothing new, for a sixteenth cycle running.  One group of 57 state-level positions read from the public record is still the only measured part.  It was measured on October 3 and passed, with no severe disagreements between coders.  The rulebook it was measured against has had two revisions since.  Positions read from news reports and from politicians&rsquo; own statements are not measured at all, and neither is the local tier.</p>
+    <p style="margin-top:12px;font-size:13px">Both columns reconcile against the headline counts of <span data-auto="pols_with_stances">6,702</span> people and <span data-auto="stances">44,517</span> stored answers.  <span data-auto="stances_blanked">2,644</span> positions stand withdrawn, seven more than on Tuesday.  Note what this table cannot show you.  A position we take back adds a row here rather than removing one.  It also counts the unpublished round, which is why Pennsylvania holds 397 answers behind only twenty people a voter can read.  A row here is research we have done.  It is not yet a position anybody can see.  <span data-auto="verified_sources">2,722</span> sources were re-checked in a sweep that finished in April 2026, and that figure has not moved since, because every row in it was written then.</p>
+    <p style="margin-top:12px;font-size:13px">We certified nothing new, for a seventeenth cycle running.  One group of 57 state-level positions read from the public record is still the only measured part.  It was measured on October 3 and passed, with no severe disagreements between coders.  The rulebook it was measured against has had two revisions since.  Positions read from news reports and from politicians&rsquo; own statements are not measured at all, and neither is the local tier.</p>
   </div>
   <div class="card">
     <h3 class="serif">Budgets you can follow</h3>
-    <p>Treasury Tracker&rsquo;s database holds budget data for <b><span data-auto="budget_entities">15,230</span></b> government entities across all 50 states, spanning fiscal years <span data-auto="min_fy">1976</span> to <span data-auto="max_fy">2028</span>.  No new government arrived in four days.  All of the growth was Nebraska filling in years it was missing.</p>
+    <p>Treasury Tracker&rsquo;s database holds budget data for <b><span data-auto="budget_entities">15,230</span></b> government entities across all 50 states, spanning fiscal years <span data-auto="min_fy">1976</span> to <span data-auto="max_fy">2028</span>.  No new government arrived in three days, and almost no new rows.  The work went into what the rows already here say about themselves.</p>
     <ul>
       <li><b><span data-auto="t_cities">4,393</span></b> cities, <b><span data-auto="t_townships">3,217</span></b> townships, <b><span data-auto="t_towns">3,081</span></b> towns, <b><span data-auto="t_villages">1,614</span></b> villages, <b><span data-auto="t_counties">1,192</span></b> counties, <b><span data-auto="t_boroughs">949</span></b> boroughs, <b><span data-auto="t_states">50</span></b> states, and <b><span data-auto="t_other">734</span></b> others.</li>
       <li><b><span data-auto="line_items_m">13.1 million</span></b> line items, <b><span data-auto="transactions_m">7.8 million</span></b> payment records and <b><span data-auto="salaries">282,457</span></b> public salary records.</li>
-      <li><b>801,992 budget rows</b>, up 1,708 in four days.</li>
-      <li>Every row says where its figure came from.  <b>295,355</b> are printed in a document and <b>506,637</b> we worked out from figures that are.</li>
+      <li><b>801,997 budget rows</b>, five more than on Tuesday.</li>
+      <li>Every row says where its figure came from.  <b>295,360</b> are printed in a document and <b>506,637</b> we worked out from figures that are.</li>
       <li>Every row also carries a grade for how well its figure is checked.  The six grades add up to the row count above.
         <div class="tablebox" style="margin-top:8px"><table>
           <tr><th>How well checked</th><th>Rows</th></tr>
-          <tr><td>Self-reported, unaudited</td><td class="num">552,065</td></tr>
-          <tr><td>Unknown</td><td class="num">207,855</td></tr>
+          <tr><td>Self-reported, unaudited</td><td class="num">571,433</td></tr>
+          <tr><td>Unknown</td><td class="num">188,490</td></tr>
           <tr><td>Compiled from audited figures</td><td class="num">27,772</td></tr>
           <tr><td>Not applicable</td><td class="num">7,958</td></tr>
-          <tr><td>Audited to another recognised basis</td><td class="num">4,308</td></tr>
+          <tr><td>Audited to another recognised basis</td><td class="num">4,310</td></tr>
           <tr><td>Audited to government accounting standards</td><td class="num">2,034</td></tr>
         </table></div></li>
-      <li><b>The Unknown row did not move this time.</b>  It fell by 1,590 on Friday and has stood still since.  All 1,708 new rows arrived with an audit behind them, which is why the bottom two grades are the only ones that grew.</li>
-      <li><b>886 of those rows were read off scans</b> that no machine could search until we gave them a text layer.  652 came from files meant to be read by machine.  Another 108 came from scans somebody else had already made searchable, and 62 record nothing either way.</li>
-      <li><b>270 rows carry no address a reader could open</b>, the same as Friday.  Of those, 153 are federal and 37 Californian.</li>
+      <li><b>The Unknown row fell, and it is the only grade that lost anything.</b>  Everything that left it arrived in the row above, because those figures are what a government reported about itself with nobody auditing them.  The two new Nebraska rows are the only other change.</li>
+      <li><b>117 rows carry no address a reader could open</b>, down from 270.  All 153 that left were federal.  Of those still left, 37 are Californian, 35 Indianan and 26 Texan.</li>
       <li>The list of kinds above adds up to the total, and our refresh script complains if it stops doing so.</li>
     </ul>
   </div>
 </div>
 <div class="push" style="margin-top:18px">
-  <h3 class="serif">Nebraska passes half, and the townships are the half left behind</h3>
-  <p style="margin-top:10px">Friday&rsquo;s edition reported that 474 of Nebraska&rsquo;s 1,055 governments had figures past 2011.  Three days before that, only 87 did.  That work carried on over the weekend.  552 now do, and 254 of them reach 2025.  More than half the state is current for the first time.</p>
-  <p style="margin-top:10px">The 503 governments still stuck at 2011 or earlier are not spread evenly, and the shape of what is left is now clear.  430 of them are townships, and not one township in Nebraska holds a figure past 2011.  Every other kind of government is nearly done: seven villages in eight, six cities in seven, and all but three of the counties.</p>
-  <p style="margin-top:10px">That is a useful thing to know rather than a disappointing one.  Townships are the smallest governments the state has, and they file differently from everyone else.  The reason the gap exists is now a single answerable question instead of a long list of missing places.</p>
-  <p style="margin-top:10px">We checked this from outside the database rather than from inside it.  The list of places the Treasury front end actually serves returns the same 1,055 Nebraska governments, marks 552 as holding a year past 2011, and splits them by kind exactly as the database does.</p>
+  <h3 class="serif">One Indiana county now has four elected bodies you can follow</h3>
+  <p style="margin-top:10px">Monroe County, Indiana is the deepest place on the site.  Four of its elected bodies keep a vote record you can read: the Bloomington city council, the county council, the Ellettsville town council and the Monroe County school board.  Between them that is 1,214 sittings and 9,293 recorded votes.</p>
+  <p style="margin-top:10px">The last two arrived on Wednesday morning.  The school board brings 163 sittings back to January 2025, one for each of its seven members and for a member who has since left.  Ellettsville brings 117 sittings back to January 2024, across five council members.</p>
+  <p style="margin-top:10px">A school board is new ground.  Until this week every vote on the site came from a legislature, a city council or a county council.  School districts are not something you can browse to, so these votes are reached through the members themselves, from an address lookup or their pages.</p>
+  <p style="margin-top:10px">We checked it on the live site rather than in the database.  Asking the public site for one school board member&rsquo;s votes returns her record, starting with a personnel vote on October 27.  Asking for one Ellettsville member&rsquo;s returns his, starting with an April town marshal appointment.</p>
 </div>
 <div class="cols" style="margin-top:18px">
   <div class="card">
     <h3 class="serif">Follow the money</h3>
-    <p>The third leg, alongside votes and positions.  The platform holds <b><span data-auto="fin_contribs_m">32.7 million</span></b> individual campaign-finance contributions totaling <b>$<span data-auto="fin_dollars_b">9.7 billion</span></b>.  They cover <b><span data-auto="fin_pols">2,297</span></b> federal politicians and candidates across <b><span data-auto="fin_cycles">24</span></b> election cycles, <span data-auto="fin_min_cycle">1980</span> to <span data-auto="fin_max_cycle">2026</span>.  <b>The word federal is still the limit on everything this leg can do.</b>  Of the 1,168 people who won a state legislative seat in November, 36 have any campaign-finance record at all.  Of the 432 US House winners, 431 do.  Those four figures are the ones we published on Friday, re-measured tonight and unchanged.</p>
+    <p>The third leg, alongside votes and positions.  The platform holds <b><span data-auto="fin_contribs_m">32.8 million</span></b> individual campaign-finance contributions totaling <b>$<span data-auto="fin_dollars_b">9.7 billion</span></b>.  They cover <b><span data-auto="fin_pols">2,297</span></b> federal politicians and candidates across <b><span data-auto="fin_cycles">24</span></b> election cycles, <span data-auto="fin_min_cycle">1980</span> to <span data-auto="fin_max_cycle">2026</span>.  <b>The word federal is still the limit on everything this leg can do.</b>  Of the 1,168 people who won a state legislative seat in November, 36 have any campaign-finance record.  Of the 432 US House winners, 431 do.  We re-measured all four tonight and none had moved.</p>
   </div>
 </div>
 <!--
   Reach & Engagement: figures are hand-maintained from PostHog (project 444996),
   a rolling window.  refresh.mjs does NOT touch these — it only reads the platform
-  Postgres DB.  Last pulled: 30 and 90 days ending December 15, 2026, through the
+  Postgres DB.  Last pulled: 30 and 90 days ending December 18, 2026, through the
   project query API.
   The $host breakdown is run FIRST every cycle as a discovery step, then each app is
   re-queried as one dau series with an exact host filter so people are deduped rather
-  than summed.  Reconciled 2026-12-15: no new hostname at all, and every row of the host
-  map in briefing/README.md still holds.  www.empowered.vote and compass-frontend-mtj4
-  served nobody this quarter and stay in the filter anyway: a host with no traffic costs
-  nothing, and dropping it is how it comes back unnoticed.
+  than summed.  Reconciled 2026-12-18: no new hostname.  www.empowered.vote,
+  ev-landing.onrender.com, essentials-b1e0.onrender.com, compass-frontend-mtj4,
+  civic-trivia-frontend and treasury-tracker-frontend served nobody this quarter and stay
+  in the filter anyway: a host with no traffic costs nothing, and dropping it is how it
+  comes back unnoticed.
   READ & RANK IS NOT IN THESE TWO TABLES (README, host map).  It left the home-page
   showcase on 2026-11-08 and these tables only report products a reader can reach from
   the home page.  Its host row is struck through rather than deleted in the README so it
-  cannot be silently re-added as a "discovery" next cycle.  It drew 94 visits this quarter.
+  cannot be silently re-added as a "discovery" next cycle.  It drew 97 visits this quarter.
   THE TWO MANDATORY EXCLUSIONS are applied to every series here: environment is neither
   development nor preview, and NOT ($browser = Chrome iOS AND $viewport_width >= 1600).
   filterTestAccounts does neither.  Controlled before trusting: treasury's 90-day figure
-  reads 412 without them and 242 with them, and the cohort substitution used for the two
-  OR'd rows was run both ways on one single-event row and agreed exactly (61/61).
+  reads 425 without them and 255 with them, and the cohort substitution used for the two
+  OR'd rows was run both ways on one single-event row and agreed exactly (33/33, against a
+  TrendsQuery with filterTestAccounts: true).
+  ⚠ ONE DEVELOPMENT ROW SURVIVES THE FILTER ON PURPOSE.  Two pageviews on localhost:5173
+  from 2026-10-13 carry no "environment" property at all, and the filter deliberately lets a
+  missing value through (README: requiring environment='production' deletes 1,267 real
+  pageviews predating the stamp).  One visit of 979.  It leaves the window on its own
+  around 2027-01-11.
   The two OR'd rows (Treasury, main-site click-through) cannot come from a multi-series
   TrendsQuery — that returns one count per series, and summing them double-counts anyone who
   fired two events.  They are HogQL unions instead, pinned to Pacific midnight boundaries.
   Per README: the treasury_% event list was re-read from the events table rather than the
   taxonomy.  Seven events exist; the six in the recipe are all real, and treasury_donate_clicked
-  (3 events in the quarter) is still in neither the recipe nor the page.
+  (2 events in the quarter) is still in neither the recipe nor the page.
   The platform-wide figures are NOT from WebOverviewQuery this cycle.  That query only takes
   a flat list of property filters, so the bot exclusion — which is an OR of two conditions —
   cannot be expressed on it.  They are counted from $pageview events instead, with the same
@@ -935,49 +945,49 @@
 <div class="h2row" id="reach"><h2>Reach &amp; Engagement</h2><p>Who actually uses what we build.</p></div>
 <div class="cols">
   <div class="card">
-    <h3 class="serif">Flat again, and Treasury is the only row still creeping up</h3>
-    <p>There were <b>972</b> visits to our sites over the quarter, against 951 on Friday.  They ran to 1,501 sessions.  No app moved by more than six visits over the quarter, in either direction.</p>
-    <p style="margin-top:10px">Treasury has risen at every pull for three editions running and now reads 242 over the quarter.  It is the only row that has gone the same way every time.  Four days is far too short to call that, and we would rather print the slow line than find a story in it.</p>
-    <p style="margin-top:10px">The browser that calls itself Claude is still here and we still have not removed it.  32 of the visits counted in this section came from it, and they fetched 210 pages between them.  That is an AI assistant reading pages rather than a person.  Some of those are certainly our own.  We cannot tell which, so every figure here still counts them.</p>
-    <p style="margin-top:10px">Our &ldquo;clicked into an app&rdquo; figure counts three events together.  Two of them fired for exactly the same 131 people, which we checked rather than assumed, so they are one signal and not two.  The third adds six more.  <b>137 of the 516 visits that reached the main site clicked through.</b>  That is 27%.</p>
+    <h3 class="serif">Every app gained a little, and Treasury has now risen four pulls running</h3>
+    <p>There were <b>979</b> visits to our sites over the quarter, against 972 on Tuesday.  They ran to 1,506 sessions.</p>
+    <p style="margin-top:10px">Treasury reads 255 over the quarter and has gone up at every pull since the start of December.  Essentials reads 258 and stays just ahead of it.  These are three-day gaps on a ninety-day window, so the sensible reading is that the line is flat and slightly rising, not that anything happened this week.</p>
+    <p style="margin-top:10px">The browser that calls itself Claude is still here and we still have not removed it.  31 of the visits counted in this section came from it, and they fetched 208 pages between them.  That is an AI assistant reading pages rather than a person.  Some of those are certainly our own.  We cannot tell which, so every figure here still counts them.</p>
+    <p style="margin-top:10px">Our &ldquo;clicked into an app&rdquo; figure counts three events together.  Two of them fired for exactly the same 133 people, which we checked rather than assumed, so they are one signal and not two.  The third adds six more.  <b>139 of the 494 visits that reached the main site clicked through.</b>  That is 28%.</p>
     <div class="funnel" style="margin-top:18px">
       <p style="font-size:13px;color:var(--text);font-weight:600;margin:0 0 2px">Does the tool get used as a tool?</p>
       <p class="fcap" style="margin:0 0 8px">Everyone who arrived, against the people who did the one thing that app exists for.  Bars are the 90-day rate; counts are visits.</p>
       <div class="fhead"><span class="fcol">30d</span><span class="fcol">90d</span></div>
       <div class="fstep">
-        <div class="frow"><span class="flabel">Essentials &mdash; looked up an official (of 247)</span><span class="fcount"><span class="fcol f30">18</span><span class="fcol f90">61</span></span></div>
-        <div class="ftrack"><div class="fbar b2" style="width:25%">25%</div></div>
+        <div class="frow"><span class="flabel">Essentials &mdash; looked up an official (of 258)</span><span class="fcount"><span class="fcol f30">19</span><span class="fcol f90">63</span></span></div>
+        <div class="ftrack"><div class="fbar b2" style="width:24%">24%</div></div>
       </div>
       <div class="fstep">
-        <div class="frow"><span class="flabel">Compass &mdash; completed a calibration (of 205)</span><span class="fcount"><span class="fcol f30">5</span><span class="fcol f90">34</span></span></div>
-        <div class="ftrack"><div class="fbar b3" style="width:17%">17%</div></div>
+        <div class="frow"><span class="flabel">Compass &mdash; completed a calibration (of 207)</span><span class="fcount"><span class="fcol f30">5</span><span class="fcol f90">33</span></span></div>
+        <div class="ftrack"><div class="fbar b3" style="width:16%">16%</div></div>
       </div>
       <div class="fstep">
-        <div class="frow"><span class="flabel">Treasury &mdash; anything past the front page (of 242 &mdash; see below)</span><span class="fcount"><span class="fcol f30">11</span><span class="fcol f90">37</span></span></div>
-        <div class="ftrack"><div class="fbar b1" style="width:15%">n/a</div></div>
+        <div class="frow"><span class="flabel">Treasury &mdash; anything past the front page (of 255 &mdash; see below)</span><span class="fcount"><span class="fcol f30">14</span><span class="fcol f90">40</span></span></div>
+        <div class="ftrack"><div class="fbar b1" style="width:16%">n/a</div></div>
       </div>
       <div class="fstep">
-        <div class="frow"><span class="flabel">Civic Trivia &mdash; finished a game (of 82)</span><span class="fcount"><span class="fcol f30">4</span><span class="fcol f90">10</span></span></div>
-        <div class="ftrack"><div class="fbar b5" style="width:12%">12%</div></div>
+        <div class="frow"><span class="flabel">Civic Trivia &mdash; finished a game (of 88)</span><span class="fcount"><span class="fcol f30">6</span><span class="fcol f90">12</span></span></div>
+        <div class="ftrack"><div class="fbar b5" style="width:14%">14%</div></div>
       </div>
     </div>
-    <p class="fcap" style="max-width:none">Essentials leads the Compass for a fifteenth pull, 61 visits to 34.  The Compass is still much the deepest funnel, because 141 visits opened the quiz and 34 finished it.  Read &amp; Rank has left this table; the reason is in its row further up.</p>
+    <p class="fcap" style="max-width:none">Essentials leads the Compass for a sixteenth pull, 63 visits to 33.  The Compass is still much the deepest funnel, because 140 visits opened the quiz and 33 finished it.  Read &amp; Rank has left this table; the reason is in its row further up.</p>
   </div>
   <div class="card">
     <h3 class="serif">How many arrive</h3>
-    <p style="font-size:13.5px;color:var(--dim)">Visits per app, 30 days and the full quarter.  Each app is counted once across every hostname that serves it &mdash; Treasury drew traffic on four this quarter, the main site on three, Essentials and Civic Trivia on two each, and Compass on one.</p>
+    <p style="font-size:13.5px;color:var(--dim)">Visits per app, 30 days and the full quarter.  Each app is counted once across every hostname that serves it &mdash; Treasury drew traffic on three this quarter, and the main site on two.</p>
     <div class="ecohead"><span></span><span></span><span class="eh">30d</span><span class="eh">90d</span></div>
     <div class="eco">
-      <div class="ecorow me"><span class="ehost">main site</span><span class="etrack"><span class="ebar" style="width:100%"></span></span><span class="eval e30">157</span><span class="eval">516</span></div>
-      <div class="ecorow"><span class="ehost">essentials</span><span class="etrack"><span class="ebar" style="width:48%"></span></span><span class="eval e30">66</span><span class="eval">247</span></div>
-      <div class="ecorow"><span class="ehost">treasury</span><span class="etrack"><span class="ebar" style="width:47%"></span></span><span class="eval e30">96</span><span class="eval">242</span></div>
-      <div class="ecorow"><span class="ehost">compass</span><span class="etrack"><span class="ebar" style="width:40%"></span></span><span class="eval e30">68</span><span class="eval">205</span></div>
-      <div class="ecorow"><span class="ehost">civic trivia</span><span class="etrack"><span class="ebar" style="width:16%"></span></span><span class="eval e30">34</span><span class="eval">82</span></div>
+      <div class="ecorow me"><span class="ehost">main site</span><span class="etrack"><span class="ebar" style="width:100%"></span></span><span class="eval e30">150</span><span class="eval">494</span></div>
+      <div class="ecorow"><span class="ehost">essentials</span><span class="etrack"><span class="ebar" style="width:52%"></span></span><span class="eval e30">74</span><span class="eval">258</span></div>
+      <div class="ecorow"><span class="ehost">treasury</span><span class="etrack"><span class="ebar" style="width:52%"></span></span><span class="eval e30">109</span><span class="eval">255</span></div>
+      <div class="ecorow"><span class="ehost">compass</span><span class="etrack"><span class="ebar" style="width:42%"></span></span><span class="eval e30">67</span><span class="eval">207</span></div>
+      <div class="ecorow"><span class="ehost">civic trivia</span><span class="etrack"><span class="ebar" style="width:18%"></span></span><span class="eval e30">41</span><span class="eval">88</span></div>
     </div>
     <p class="fcap" style="max-width:none;margin-top:16px">We re-ran the hostname breakdown first, as we do every cycle.  No hostname is new and none turned up that we could not place.  Civic Spaces is absent from this table, and that is a measurement gap rather than a result.  It serves no traffic our analytics can see.</p>
-    <h3 class="serif" style="margin-top:22px">Treasury: 242 arrived, 37 used it, and the last was Friday morning</h3>
-    <p style="font-size:13.5px;color:var(--dim);margin-top:8px">The most recent use we can see is somebody drilling into a budget chart at twenty past ten on Friday.  Over the quarter those few people produced 179 category drills and 86 line-item views, with smaller counts for entity selections, year changes, chart switches and searches.</p>
-    <p style="font-size:13.5px;color:var(--dim);margin-top:10px">This is unmeasured rather than low.  We cannot count <i>people</i> anywhere: our analytics stores nothing on a reader&rsquo;s device, so it reads a returning visitor as a new one each day.  Every number in this section is a count of visits.  A second query splits the quarter&rsquo;s arrivals.  131 of them touched financials.empowered.vote and 131 used the explorer hosts.  124 arrived at an address that names a government.  Of those, 80 named our own budget and 55 named some other government&rsquo;s; eleven did both.  We are still not publishing a rate.</p>
+    <h3 class="serif" style="margin-top:22px">Treasury: 255 arrived, 40 used it, and the last was Thursday lunchtime</h3>
+    <p style="font-size:13.5px;color:var(--dim);margin-top:8px">The most recent use we can see is somebody drilling into a budget chart at seven minutes past noon on Thursday.  Over the quarter those few people produced 202 category drills and 95 line-item views, with smaller counts for entity selections, year changes, chart switches and searches.</p>
+    <p style="font-size:13.5px;color:var(--dim);margin-top:10px">This is unmeasured rather than low.  We cannot count <i>people</i> anywhere: our analytics stores nothing on a reader&rsquo;s device, so it reads a returning visitor as a new one each day.  Every number in this section is a count of visits.  A second query splits the quarter&rsquo;s arrivals.  136 of them touched financials.empowered.vote and 140 used the explorer hosts.  131 arrived at an address that names a government.  Of those, 84 named our own budget and 58 named some other government&rsquo;s; eleven did both.  We are still not publishing a rate.</p>
   </div>
 </div>
 
@@ -986,22 +996,29 @@
   <div class="horizon">
     <div class="when">Now to Dec</div>
     <div>
-      <h4>Open the next season</h4>
-      <p><b>4,550 positions would become visible the moment the next season opens</b>.  Three answers were written in four days, and none of them changed that figure.  The unpublished season holds 5,546 answers.  4,842 of them are positions nobody can read today.  Another 292 would take back a position that is visible now, so the net gain is 4,550.  It would take the public figure to 36,123, past 35,000 for the first time.  Publishing is still the single largest thing we could do for a reader, and this is the tenth edition to ask.</p>
+      <h4>Open the next round of Compass research</h4>
+      <p><b>4,544 positions would become visible the moment the next round opens</b>.  The unpublished round holds 5,547 answers.  4,836 of them are positions nobody can read today, and another 292 would take back a position that is visible now.  It would take the public figure past 36,000 for the first time.  This is still the single largest thing we could do for a reader, and the eleventh edition to ask for it.</p>
     </div>
   </div>
   <div class="horizon">
     <div class="when">Decisions waiting</div>
     <div>
       <h4>Twelve things that need somebody to say yes or no</h4>
-      <p>Open the next season, asked in ten editions since November 6.  Seat the California local seats that emptied earlier this month, asked twice and not begun.  Grade the 207,855 budget rows that carry no grade, asked five times and back to standing still.  Stop the round that writes questions which have already expired, asked four times.  Decide what to do about visits from AI assistants, which no filter we have removes, asked three times.  Give the Indiana records their start dates, asked five times.  Run the full Empowered Listening check, open for a seventh edition.  Settle the portraits with no usable rights statement, open for nine editions.  Measure a second group of positions, open since October 3.  Fix the Berkeley import, failing since August 30.  Ship Civic Spaces phase 19, named ten cycles ago.  Give Fallacy Finders a copy that lives off this machine, open for fifteen editions.</p>
+      <p>Open the next round of research, asked in eleven editions since November 6.  Seat the California local seats that emptied earlier this month, asked three times and not begun.  Grade the budget rows that still carry no measure of how well checked they are, asked six times and moving at last.  Stop the round that writes questions which have already expired, asked five times.  Decide what to do about visits from AI assistants, which no filter we have removes, asked four times.  Give the Indiana records their start dates, asked six times.  Run the full Empowered Listening check, open for an eighth edition.  Settle the portraits with no usable rights statement, open for ten editions.  Measure a second group of positions, open since October 3.  Fix the Berkeley import, failing since August 30.  Ship Civic Spaces phase 19, named eleven cycles ago.  Give Fallacy Finders a copy that lives off this machine, open for sixteen editions.</p>
+    </div>
+  </div>
+  <div class="horizon">
+    <div class="when">The honest cost</div>
+    <div>
+      <h4>Being accurate about photographs made one number worse</h4>
+      <p>999 of our 10,126 portraits carry no usable statement of who may use them, where Tuesday said 992.  Nothing got worse.  Seven portraits claimed a Creative Commons licence with nothing on file recording where that claim came from, so we replaced the claim with &ldquo;unknown&rdquo;.  Seven fewer portraits now say something we cannot stand behind.</p>
     </div>
   </div>
   <div class="horizon">
     <div class="when">The money half</div>
     <div>
       <h4>What the funding picture cannot show</h4>
-      <p>1,132 of the people who won a state legislative seat in November can show no funding picture at all, because our contributions come from federal filings.  The vote record covers 32 state legislatures, and since Friday night one county council as well.  The money record covers none of them.  A reader can now follow their state legislator back through nine years of votes and still cannot see who paid for the campaign.</p>
+      <p>1,132 of the people who won a state legislative seat in November can show no funding picture at all, because our contributions come from federal filings.  The vote record now reaches a school board in Indiana.  The money record still stops at the federal line.  A reader can follow their state legislator through nine years of votes and still not see who paid for the campaign.</p>
     </div>
   </div>
   <div class="horizon">
@@ -1032,42 +1049,40 @@
 <details class="method">
 <summary>How we counted (sources and method)</summary>
 <ul>
-  <li>This cycle covers the four days since the last edition&rsquo;s figures were taken, from 02:30 Pacific on December 11.</li>
+  <li>This cycle covers the three days since the last edition&rsquo;s figures were taken, from 02:30 Pacific on December 15.</li>
   <li>App statuses come from git history, read from each repository&rsquo;s published branch rather than a working copy, with an explicit time of day on the window.  Fallacy Finders has no remote and is the one repository read locally.  Civic Trivia has two remotes, and the counts come from the organisation&rsquo;s own branch, not the contributor fork.</li>
-  <li>Database counts were queried live on <span data-auto="asof">December 15, 2026</span>, in a single run.  Nothing was loading while we counted: the newest Compass answer was written the previous morning, the last budget row was touched at 23:39 Pacific, the last term was written at 19:04 Pacific, and nothing was writing to the database.  Civic Trivia writes four questions at the top of every hour and never stops, which is a trickle rather than a load.  We checked all four clocks again before publishing and none had moved.</li>
-  <li><b>The vote total is an estimate.</b>  An exact count reads all ten gigabytes of that table in one pass, which our own repository rules forbid against the production database.  No index helps: 2.8 million dead rows leave the table&rsquo;s visibility map cold, so every index route costs more than the scan it replaces.  We used the row count the database keeps for its own planner, 24,908,021, and checked it against five one-per-cent page samples, which ranged from 24.94 to 25.12 million.  We publish the figure to one decimal place because that is as far as we can defend it.</li>
-  <li>The county council&rsquo;s 2,430 votes were counted through the sittings they belong to, which is indexed, rather than by reading the vote table, which the rule above forbids.  Seven council members carry a record, the oldest vote is dated January 14, 2025 and the newest August 25, 2026.  The change that switched the county on predicted 2,430 votes, and 2,430 is what the database holds.  We also asked the live site for one member&rsquo;s votes and it returned Monroe County roll calls.</li>
-  <li>The handover was read both ways.  Inside the database, fourteen terms ended on December 13 and thirteen began on December 14, which leaves one council seat with nobody in it.  Outside it, the live site returns the new mayor with a term starting December 14, and returns no office at all for the outgoing one.  Eleven of the thirteen terms were written down before this cycle began, the earliest on November 19, and the two Culver City ones were written at 19:04 Pacific on December 14.</li>
-  <li>Only three new terms were written anywhere in the database in these four days, which is how we know the California seats named on Friday were not filled.</li>
-  <li>The 36 new cities were counted in the file the site actually serves rather than in the description of the change: 321 city entries across 32 state blocks, with Honolulu the only Hawaii entry.</li>
-  <li>The headline stance figure counts positions a voter can read: the newest published season&rsquo;s answer per person and topic, where that answer is not a withdrawal.  The next season is excluded because the service a voter reads excludes it.</li>
-  <li>We checked that from outside the database on four people.  The live site returned 41, 39, 28 and 25 positions, matching us to the row in every case.  The live topic list returned 60, which is the open season.</li>
-  <li><code>inform.seasons</code> was read again: one season closed, one open, one still being assembled.  No cutover happened this cycle.</li>
-  <li>Three Compass answers were written this cycle and none was rewritten.  We measured both shapes, because a withdrawal can be a new row or an edit to an old one.  Two are positions on transportation for Brewer, Maine council members, and the third is a withdrawal in Culver City, California.</li>
-  <li>The two readings of the stance total differ by 4,550, exactly as they did on Friday.  That is 4,842 answers counted in the wider reading and unreadable, less 292 withdrawals in the next season that a reader can still see today.</li>
-  <li>California&rsquo;s loss of one researched official is a term ending, not a record being deleted.  That person held thirteen stored answers and no other office on file, so they moved to the no-seat row whole.  The Culver City withdrawal adds a row back to California, which is why the stance column fell by twelve rather than thirteen.</li>
-  <li>Nebraska was confirmed from outside the database.  The place list served to the Treasury front end returns 1,055 Nebraska governments, marks 552 of them as holding a year past 2011, and splits them by kind exactly as the database does.  254 reach 2025.</li>
-  <li>Budget movement is counted on <code>updated_at</code>, because <code>created_at</code> is absent on about half of <code>treasury.budgets</code>.  1,708 rows were created this cycle and 8,725 touched.  Grades are read from the rows themselves and the six sum to 801,992.</li>
-  <li>Every new row arrived with an audit behind it.  Audited to another recognised basis rose by 1,072 and audited to government accounting standards by 636, which is 1,708 between them.  No other grade moved, so the ungraded pile stands where it did on Friday.</li>
-  <li>Of those new rows, 886 were read off scans that carried no searchable text until we added it, 652 came from files meant to be read by machine, 108 from scans somebody else had already made searchable, and 62 record nothing either way.</li>
-  <li>The coverage table reconciles against the stored answer count printed beside it, at 6,701 people and 44,516 answers.  Our refresh script ran that table against the map jurisdiction by jurisdiction, and all 51 state rows matched.</li>
-  <li>The seating figure counts state upper, lower, executive and board offices carrying a November 3 winner, against those with no term starting after that date: 117 of 1,291, the same two numbers as Friday.  Broken out, the 117 are 104 statewide executive offices, seven state board seats and six state education board seats.</li>
-  <li>The duplicate and correction counts are data rows in three files kept in the vote repository, read from its published branch, with each file&rsquo;s line of column names left out: 4,729 duplicated roll calls, 2,257 corrections and 101 duplicated bills.  At the start of this cycle the same three files read 4,729, 2,250 and 101.  Friday&rsquo;s edition counted the line of column names as data, which is the correction above.</li>
+  <li>Database counts were queried live on <span data-auto="asof">December 18, 2026</span>, in a single run.  Nothing was loading while we counted: the newest Compass answer was written at 09:42 Pacific on December 16, the last budget row was touched at 12:43 Pacific the same day, the last term was written on December 14 and no person has been added since December 12.  Civic Trivia writes four questions at the top of every hour and never stops, which is a trickle rather than a load.</li>
+  <li><b>The vote total is an estimate.</b>  An exact count reads all ten gigabytes of that table in one pass, which our own repository rules forbid against the production database.  No index helps: 2.9 million dead rows leave the table&rsquo;s visibility map cold, so every index route costs more than the scan it replaces.  We used the row count the database keeps for its own planner, 24,917,750, and checked it against five one-per-cent page samples, which ranged from 24.47 to 25.66 million.  We publish the figure to one decimal place because that is as far as we can defend it.</li>
+  <li>The two new bodies were counted through the sittings they belong to, which is indexed, rather than by reading the vote table, which the rule above forbids.  The school board holds 163 sittings and 1,134 votes across eight people, seven of them currently seated; Ellettsville holds 117 sittings and 585 votes across five.  The four Monroe County bodies together hold 1,214 sittings and 9,293 votes.</li>
+  <li>We asked the live public site for one member of each new body, rather than trusting our own query.  It returned the school board member&rsquo;s record beginning with a personnel vote on October 27, 2026, and the Ellettsville member&rsquo;s beginning with a town marshal appointment on April 13, 2026.</li>
+  <li>The headline stance figure counts positions a voter can read: the newest published round&rsquo;s answer per person and question, where that answer is not a withdrawal.  The unpublished round is excluded because the service a voter reads excludes it.</li>
+  <li>We checked that from outside the database on four people.  The live site returned 41, 39 and 28 positions for three sitting senators, matching us to the row, and 0 for the Florida senator researched this week, whose only answer is in the unpublished round.</li>
+  <li><code>inform.seasons</code> was read again: one round closed, one open, one still being assembled.  No cutover happened this cycle.</li>
+  <li>Eight Compass answers were touched this cycle and we measured both shapes, because a withdrawal can be a new row or an edit to an old one.  One was a new row and seven were edits of existing rows to zero.  All eight are the gun policy question, all in the unpublished round, written on December 16.</li>
+  <li>The two readings of the stance total differ by 4,544, against 4,550 on Tuesday.  That is 4,836 answers counted in the wider reading and unreadable, less 292 withdrawals in the unpublished round that a reader can still see today.</li>
+  <li>Budget movement is counted on <code>updated_at</code>, because <code>created_at</code> is absent on about half of <code>treasury.budgets</code>.  Five rows were created this cycle and 42,420 touched.  Grades are read from the rows themselves and the six add to 801,997.</li>
+  <li>Of the 42,420 touched, 19,212 are the Wisconsin regrade, 153 the federal one, 23,050 are Nebraska rows from 2001 to 2011 that recorded how their digits were read, and 5 are new.</li>
+  <li>Nebraska did not move this cycle and we confirmed that from outside the database.  The place list served to the Treasury front end still returns 1,055 Nebraska governments, still marks 552 as holding a year past 2011, and still shows all 430 townships stuck at 2011 or earlier.</li>
+  <li>The coverage table reconciles against the stored answer count printed beside it, at 6,702 people and 44,517 answers.  Our refresh script ran that table against the map jurisdiction by jurisdiction, and all 51 state rows matched.</li>
+  <li>The seating figure counts state upper, lower, executive and board offices carrying a November 3 winner, against those with no term starting after that date: 117 of 1,291, the same two numbers as Tuesday.  Broken out, the 117 are 104 statewide executive offices, seven state board seats and six state education board seats.</li>
+  <li>The duplicate and correction counts are data rows in three files kept in the vote repository, read from its published branch, with comment lines and each file&rsquo;s line of column names left out: 4,729 duplicated roll calls, 2,257 corrections and 101 duplicated bills.  All three read the same at the start of this cycle.</li>
   <li>State legislative winners are distinct people who won a state upper or lower house race on the November ballot: 1,168 of them.  A campaign-finance record is a row in <code>politician_sources</code>, which is the hop the contributions table joins through.  We re-ran all four figures in that card and none had moved.</li>
-  <li>The portrait rights figure counts default portraits whose licence field is null, empty, reads &ldquo;unknown&rdquo;, or records that the image was taken with no licence found: 992 today and 992 on Friday.  Portraits on file rose by one, and we cannot date rows in that table, so we cannot say which photograph that is.</li>
+  <li>The portrait rights figure counts default portraits whose licence field is null, empty, reads &ldquo;unknown&rdquo;, or records that the image was taken with no licence found: 999 today and 992 on Tuesday, on the same definition.  Portraits on file did not change, so the rise is seven existing rows being rewritten.</li>
   <li>The certified group of positions is 57 state-level, record-based stances, measured on October 3 at 0.830 and 0.932 with a Wilson lower bound of 0.904 and no severe disagreements.  It was certified against rulebook version 0.4, and the rulebook has read 0.6 since October 15.</li>
-  <li>Campaign-finance totals are read from a one-row summary rewritten once a day, not aggregated over the 32.7 million contributions on each run.  That row was 1.3 hours old.  The refresh script warns when it is more than 48 hours old and it did not warn.</li>
-  <li>Reach figures are the 30 and 90 days ending <span data-auto="asof">December 15, 2026</span>, each app counted once across every hostname serving it.  Two exclusions are applied to every one of them: our own development and preview traffic, and an automated client that loads a front page and leaves.  We controlled that before trusting it.  Treasury&rsquo;s quarter reads 412 without the two exclusions and 242 with them.</li>
-  <li>Visits from a browser identifying itself as Claude are <b>not</b> excluded.  Counted as one union rather than row by row, they are 32 over the quarter and 210 page views.</li>
+  <li>Campaign-finance totals are read from a one-row summary rewritten once a day, not aggregated over the 32.8 million contributions on each run.  That row had been rewritten eleven minutes before we read it.</li>
+  <li>Reach figures are the 30 and 90 days ending <span data-auto="asof">December 18, 2026</span>, each app counted once across every hostname serving it.  Two exclusions are applied to every one of them: our own development and preview traffic, and an automated client that loads a front page and leaves.  We controlled that before trusting it.  Treasury&rsquo;s quarter reads 425 without the two exclusions and 255 with them.</li>
+  <li>Two page views in the quarter are ours and are counted anyway.  They came from a development server on October 13 and carry no environment stamp, and the filter deliberately lets an unstamped row through rather than delete the 1,267 real page views that predate the stamp.  One visit of 979, and it leaves the window in January.</li>
+  <li>Visits from a browser identifying itself as Claude are <b>not</b> excluded.  Counted as one union rather than row by row, they are 31 over the quarter and 208 page views.</li>
   <li>The platform-wide visit and session counts do not come from the usual dashboard query.  That query only accepts a flat list of filters and cannot express the second exclusion, so we counted page views directly with both exclusions applied.  The average session length and bounce rate are not published, because we could not reproduce them on this basis.</li>
   <li>&ldquo;Visitors&rdquo; and the action counts are both unique identities over the same window, so a rate between them is fair but is not a strict funnel.  Our analytics stores nothing on a reader&rsquo;s device, so a reader returning on three days counts as three.  Every count in that section is visits, not people.</li>
-  <li>The trivia bank reconciles exactly: 3,376 on Friday, plus 384 written, less 421 expired, makes 3,339.  Expiries are read from each question&rsquo;s own history rather than its update time, which undercounts them.  Across the 2,845 live questions with no seven-mark scale, the right answer sits at A 25.1%, B 26.9%, C 24.7% and D 23.3%.</li>
-  <li>Berkeley&rsquo;s import has refused 185 times since its first refusal, which our clock reads as 20:13 Pacific on August 29 and the database stores as August 30.  It refuses twice a night, four times on December 12, and last did so at 19:07 Pacific on December 14.  One older refusal of the same kind belongs to a different city and last fired on August 27; counting it is what made Friday&rsquo;s figure one too high.</li>
+  <li>The trivia bank reconciles exactly: 3,339 on Tuesday, plus 388 written, less 302 expired, makes 3,425.  Expiries are read from each question&rsquo;s own history rather than its update time, which undercounts them.  Across the 2,931 live questions with no seven-mark scale, the right answer sits at A 25.1%, B 27.0%, C 24.5% and D 23.3%.</li>
+  <li>Berkeley&rsquo;s import has refused 191 times since its first refusal, which our clock reads as 21:13 Pacific on August 29.  It refuses twice a night, under two separate messages for two fiscal years, and last did so at 19:07 Pacific on December 17.  One older refusal of the same kind belongs to a different city and is left out.</li>
+  <li>The contradiction check was re-run for this edition.  It keys 9,492 of 36,010 voter-facing rows and reports 340 groups covering 2,524 rows.  Its largest single group is 188 rows citing one federal gun bill as sponsors and landing on different rungs, which is the question this cycle&rsquo;s research was about.</li>
 </ul>
 </details>
 
 <footer>
-  <b>This edition is permanently archived at <a href="/briefing/2026-12-15/" style="color:var(--gold)">empowered.vote/briefing/2026-12-15</a> and will not be edited after publication.</b>  In keeping with the platform&rsquo;s anti-partisan commitment, nothing in this report is colored red or blue.
+  <b>This edition is permanently archived at <a href="/briefing/2026-12-18/" style="color:var(--gold)">empowered.vote/briefing/2026-12-18</a> and will not be edited after publication.</b>  In keeping with the platform&rsquo;s anti-partisan commitment, nothing in this report is colored red or blue.
 </footer>
 
 </div>

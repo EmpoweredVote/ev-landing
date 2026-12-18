@@ -74,6 +74,7 @@ const loc = (r) => '/' + r.replace(/index.html$/, '');
 // had been missed. Add the outgoing edition here whenever a new one is published.
 const PAGES = [
   ['current', loc('briefing/index.html')],
+  ['archived 2026-12-15', loc('briefing/2026-12-15/index.html')],
   ['archived 2026-12-11', loc('briefing/2026-12-11/index.html')],
   ['archived 2026-12-08', loc('briefing/2026-12-08/index.html')],
   ['archived 2026-12-04', loc('briefing/2026-12-04/index.html')],
