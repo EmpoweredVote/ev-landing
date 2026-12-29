@@ -1150,5 +1150,12 @@ Render redeploys automatically on push.  The script needs `DATABASE_URL`
   ("to 1,118 by the 15th") rather than restating it as current, and report
   verified deltas beside it — the 16 Kitsap/Bainbridge seats are the only seats
   added since 08-16 with no portrait, and that is exact.
+- **"Nobody serving" is three different things, so split it before asking anyone to fix it.**  The
+  2026-12-25 edition listed seven California seats with nobody serving as one debt.  Three were true
+  vacancies (`offices.is_vacant`) that no research can fill.  On 2026-12-29 two more matched the same
+  query because Palm Desert replaced its at-large seats with district seats, so the old ones had
+  ended for good.  Only what is left after both is a gap in our records.
+- **A replaced officeholder can carry their portrait out of the count.**  Count portraits over people
+  serving today, every time, and never subtract from the last edition's figure.
 - Update narrative sections in a strategy session (or by hand) whenever the
   story changes, not just the numbers.
