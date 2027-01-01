@@ -2,31 +2,1079 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<base href="/briefing/2026-12-29/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.png">
 <title>Empowered Vote: State of the Platform &mdash; December 29, 2026</title>
-<!--
-  The December 29, 2026 briefing is the CURRENT one, so it is served from /briefing and this
-  dated address forwards to it.  When the next edition is published, this file is replaced by a
-  frozen copy of the page as it stood today (see briefing/README.md, "Publishing a new edition").
-  Keeping the dated address live from day one is the point: a link to /briefing/2026-12-29 has to
-  work when someone is reading this edition, not only after it has been superseded.
--->
-<link rel="canonical" href="https://empowered.vote/briefing/" />
+<link rel="canonical" href="https://empowered.vote/briefing/2026-12-29/" />
 <meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=/briefing/">
-<style>
-  :root{--ink:#0F1620;--text:#E9E5D9;--dim:#9BA4AE;--gold:#E3B54A}
-  body{background:var(--ink);color:var(--text);font-family:"Segoe UI",system-ui,sans-serif;
-       line-height:1.55;margin:0;padding:80px 24px;text-align:center}
-  a{color:var(--gold)}
-  p{color:var(--dim);max-width:52ch;margin:0 auto 12px}
-</style>
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Empowered Vote" />
+<meta property="og:title" content="Empowered Vote: State of the Platform" />
+<meta property="og:description" content="Where the Empowered Vote platform stands, in numbers anyone can check." />
+<meta property="og:image" content="https://empowered.vote/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Empowered Vote — antipartisan tools for shared solutions" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Empowered Vote: State of the Platform" />
+<meta name="twitter:description" content="Where the Empowered Vote platform stands, in numbers anyone can check." />
+<meta name="twitter:image" content="https://empowered.vote/og-image.png" />
+<script src="/analytics.js"></script>
 </head>
 <body>
-<p>The December 29, 2026 briefing is the current edition, so it is served from
-   <a href="/briefing/">empowered.vote/briefing/</a>.</p>
-<p>Taking you there now.</p>
-<script src="/briefing/forward.js"></script>
+
+<style>
+  :root{
+    --ink:#0F1620; --panel:#18222F; --panel2:#1E2A3A; --line:#2C3A4D;
+    --text:#E9E5D9; --dim:#9BA4AE; --gold:#E3B54A; --teal:#4FA8A0;
+    --live:#72BE78; --amber:#D99E3F; --paper:#C8CFD8;
+  }
+  *{box-sizing:border-box}
+  body{background:var(--ink);color:var(--text);font-family:"Segoe UI",system-ui,sans-serif;line-height:1.55;margin:0;padding:0 20px 80px}
+  .wrap{max-width:1200px;margin:0 auto}
+  .serif{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif}
+  header{padding:56px 0 8px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+  h1{font-size:clamp(30px,5vw,46px);margin:0 0 10px;font-weight:400;text-wrap:balance;line-height:1.15}
+  .sub{color:var(--dim);max-width:62ch;margin:0 0 28px;font-size:16px}
+  .sub b{color:var(--text);font-weight:600}
+  h2{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:0 0 6px}
+  .h2row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding:44px 0 10px;margin-bottom:18px;flex-wrap:wrap}
+  .h2row p{margin:0;color:var(--dim);font-size:14px}
+  .statband{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:32px 0 0}
+  .stat{background:var(--panel);padding:18px 16px}
+  .stat .n{font-size:clamp(22px,3vw,30px);font-variant-numeric:tabular-nums;color:var(--gold)}
+  .stat .l{font-size:12.5px;color:var(--dim);margin-top:4px;line-height:1.35}
+  .pillar-note{color:var(--dim);font-size:14px;max-width:70ch;margin:0 0 20px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  .tablebox{overflow-x:auto;background:var(--panel);border:1px solid var(--line)}
+  th{text-align:left;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:600;padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  td.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+  .fname{font-weight:600;white-space:nowrap}
+  .fnote{color:var(--dim);font-size:13px;max-width:46ch}
+  .chip{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:2px;white-space:nowrap}
+  .c-live{background:rgba(114,190,120,.14);color:var(--live);border:1px solid rgba(114,190,120,.4)}
+  .c-dev{background:rgba(217,158,63,.13);color:var(--amber);border:1px solid rgba(217,158,63,.4)}
+  .c-design{background:rgba(155,164,174,.12);color:var(--paper);border:1px solid rgba(155,164,174,.35)}
+  .c-paused{background:rgba(79,168,160,.12);color:var(--teal);border:1px solid rgba(79,168,160,.4)}
+  .meter{display:flex;gap:3px;width:104px}
+  .meter span{height:6px;flex:1;background:var(--line);border-radius:1px}
+  .meter .f{background:var(--gold)}
+  .meter .fl{background:var(--live)}
+  .mlabel{font-size:11px;color:var(--dim);margin-top:5px;letter-spacing:.04em}
+  /* 340px, not 300px.  At 300px a phone held sideways (~660px wide) split this
+     grid into two ~310px columns, which is narrower than the same phone gets in
+     portrait — so landscape was the WORSE reading experience.  340px keeps it
+     one-up until there is genuinely room for two. */
+  /* min(340px,100%), not a bare 340px.  The min value of minmax() is a HARD
+     floor: a bare 340px forces a 340px track inside a 280px container and the
+     PAGE overflows, which is how raising this from 300px broke a 320px phone
+     that had been fine.  min(…,100%) clamps the floor to the container. */
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:18px}
+  .card{background:var(--panel);border:1px solid var(--line);padding:20px 22px}
+  .card h3{margin:0 0 8px;font-size:16px}
+  .card p{margin:0;font-size:14px;color:var(--dim)}
+  .card p b{color:var(--text)}
+  .card ul{margin:10px 0 0;padding-left:18px;font-size:14px;color:var(--dim)}
+  .card li{margin-bottom:7px}
+  .card li b{color:var(--text);font-weight:600}
+  .gold{color:var(--gold)}
+  .push{background:linear-gradient(135deg,var(--panel2),var(--panel));border:1px solid var(--line);border-left:3px solid var(--gold);padding:24px 26px;margin-top:30px}
+  .push h3{margin:0 0 8px;font-size:19px;font-weight:400}
+  .push p{margin:0;color:var(--dim);font-size:14.5px;max-width:78ch}
+  .push p b{color:var(--text)}
+  .usmap{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;max-width:660px;margin:18px 0 14px}
+  .st{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:600;border-radius:2px;cursor:default}
+  .t3{background:var(--gold);color:#14202E}
+  .t2{background:rgba(227,181,74,.48);color:var(--text)}
+  .t1{background:rgba(227,181,74,.13);color:var(--dim);border:1px solid rgba(227,181,74,.22)}
+  .t0{background:transparent;color:var(--dim);border:1px dashed rgba(155,164,174,.45)}
+  .legend{display:flex;flex-wrap:wrap;gap:18px;font-size:12.5px;color:var(--dim)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .sw{width:13px;height:13px;border-radius:2px;display:inline-block}
+  .archived{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--amber);padding:14px 16px;margin:24px 0 0;font-size:14px;color:var(--dim)}
+  .archived b{color:var(--text)}
+  .archived a{color:var(--gold)}
+  /* Three maps, one set of boxes.  The tabs pick which number fills them; see the
+     comment on the tablist in the map card for why the panes work without script. */
+  .maptabs{display:flex;flex-wrap:wrap;gap:4px;margin:14px 0 2px;border-bottom:1px solid var(--line)}
+  /* 44px is the tap target this stylesheet already settled on for the archive links. */
+  .maptab{appearance:none;background:transparent;border:0;border-bottom:2px solid transparent;
+          color:var(--dim);font:inherit;font-size:13.5px;font-weight:600;letter-spacing:.01em;
+          padding:10px 13px;margin-bottom:-1px;min-height:44px;cursor:pointer}
+  .maptab:hover{color:var(--text)}
+  .maptab[aria-selected="true"]{color:var(--gold);border-bottom-color:var(--gold)}
+  .maptab:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
+  .mappane{padding-top:14px}
+  .mappane:focus{outline:none}
+  /* Each pane carries its own heading so the stacked, script-off rendering is readable.
+     With the tabs live that heading only repeats the tab label, so it is hidden -- by the
+     script, through .js-tabs, not unconditionally, or it would vanish for the readers who
+     are relying on it. */
+  .mapttl{margin:0 0 8px;font-size:14px;font-weight:600;color:var(--text)}
+  .js-tabs .mapttl{display:none}
+  /* ...and the mirror of that rule, which was missing.  The tab row is only a control
+     if the script is there to answer it; without .js-tabs every pane is already open
+     under its own heading, so a visible tablist is three buttons that look live and do
+     nothing when pressed.  Hide it in exactly the case the headings appear. */
+  html:not(.js-tabs) .maptabs{display:none}
+  .js-tabs .mappane[hidden]{display:none}
+  /* On a phone the three labels cannot share a 320px row, and letting them WRAP stacks
+     three 44px rows on top of the map -- 132px of chrome before the reader sees a tile.
+     A sideways-scrolling strip (what .jump does) would fit, but it hides the third tab
+     off the right edge, and a tab nobody can see is a tab nobody presses.  Three equal
+     columns with the label allowed to run to two lines keeps all three on screen. */
+  @media (max-width:560px){
+    .maptabs{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+    .maptab{font-size:11.5px;line-height:1.25;padding:8px 4px;text-align:center}
+  }
+  .horizon{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .horizon:last-child{border-bottom:none}
+  .horizon .when{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);padding-top:3px}
+  .horizon h4{margin:0 0 5px;font-size:15.5px}
+  .horizon p{margin:0;font-size:14px;color:var(--dim);max-width:75ch}
+  .people{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .person{background:var(--panel);border:1px solid var(--line);padding:8px 14px;font-size:13.5px}
+  .person small{display:block;color:var(--dim);font-size:12px}
+  footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:var(--dim);font-size:12.5px;max-width:80ch}
+  footer b{color:var(--paper)}
+  /* Reach & Engagement (usage funnel + ecosystem; hand-maintained from PostHog) */
+  .funnel{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+  .fstep .frow{display:flex;justify-content:space-between;align-items:baseline;font-size:13.5px;margin-bottom:5px;gap:12px}
+  .fstep .flabel{color:var(--text);font-weight:600}
+  .fstep .fcount{color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ftrack{height:26px;background:var(--line);border-radius:2px;overflow:hidden}
+  .fbar{height:100%;display:flex;align-items:center;padding:0 9px;min-width:42px;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .fbar.b1{background:rgba(155,164,174,.5);color:var(--text)}
+  .fbar.b2{background:var(--live);color:#12261A}
+  .fbar.b3{background:var(--gold);color:#14202E}
+  .fbar.b4{background:var(--teal);color:#0C1C1A}
+  .fbar.b5{background:var(--amber);color:#241A08}
+  .fcap{font-size:12.5px;color:var(--dim);margin:14px 0 0;max-width:52ch}
+  .eco{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+  .ecorow{display:grid;grid-template-columns:120px 1fr 40px 40px;align-items:center;gap:10px;font-size:13px}
+  .ecorow .ehost{color:var(--dim);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ecorow .eval{color:var(--dim);text-align:right;font-variant-numeric:tabular-nums}
+  .etrack{height:15px;background:var(--line);border-radius:2px;overflow:hidden}
+  .ebar{display:block;height:100%;background:rgba(155,164,174,.38);border-radius:2px}
+  .ecorow.me .ehost{color:var(--gold);font-weight:700}
+  .ecorow.me .ebar{background:var(--gold)}
+  .ecorow.me .eval{color:var(--gold);font-weight:700}
+  /* 30d/90d two-column headers for the funnel + visitor cards */
+  .fhead{display:flex;justify-content:flex-end;gap:10px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+  .fcol{width:46px;text-align:right;font-variant-numeric:tabular-nums}
+  .fstep .frow .fcount{display:flex;gap:10px}
+  .fstep .fcount .fcol{flex:none}
+  .fstep .fcount .f30{color:var(--dim)}
+  .fstep .fcount .f90{color:var(--text);font-weight:700}
+  .ecohead{display:grid;grid-template-columns:120px 1fr 40px 40px;gap:10px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:5px}
+  .ecohead .eh{text-align:right}
+  .eval.e30{color:var(--dim);font-weight:400}
+  /* ---- "How many arrive" on a phone -------------------------------------
+     .ecorow reserves 120px + 40px + 40px of fixed track plus 30px of gaps. On a
+     320px phone the row is 234px, so the 1fr bar track was left with FOUR PIXELS
+     -- and the bar is the whole point of the card. Measured 2026-09-23 on an
+     iPhone SE; the sweep did not catch it because a squashed grid track does not
+     overflow anything, it just stops meaning something.
+
+     Below 560px the bar moves to its own line and gets the full row width. The
+     30d/90d heading keeps its alignment because the header and the rows share
+     the same three columns. */
+  @media (max-width:560px){
+    .ecohead{grid-template-columns:1fr 34px 34px;gap:8px}
+    .ecohead span:first-child{display:none}
+    .ecorow{grid-template-columns:1fr 34px 34px;gap:3px 8px;
+            grid-template-areas:"host v30 v90" "bar bar bar"}
+    .ecorow .ehost{grid-area:host;text-align:left}
+    .ecorow .etrack{grid-area:bar;height:11px}
+    .ecorow .eval.e30{grid-area:v30}
+    .ecorow .eval:not(.e30){grid-area:v90}
+  }
+  /* .horizon is a 110px label beside the text.  On a 320px phone that leaves the
+     prose ~110px -- three or four words a line, a tall narrow ribbon.  Stack the
+     label above it instead.  Same class of defect as .ecorow above: a fixed grid
+     track that is reasonable on a laptop and eats half the row on a phone. */
+  @media (max-width:560px){
+    .horizon{grid-template-columns:1fr;gap:5px}
+    .horizon .when{padding-top:0}
+  }
+  /* The map is repeat(11,1fr), but a tile cannot shrink below the width of its
+     own two-letter label, so at 320px the grid pushed 19px PAST the card it sits
+     in.  It stayed inside the viewport the whole time, which is why a
+     viewport-overflow check never saw it -- the card is inset from the screen
+     edge.  Smaller label and tighter gap let the tiles shrink to fit. */
+  @media (max-width:430px){
+    .usmap{gap:3px}
+    .st{font-size:9px}
+  }
+  /* Past-briefings archive list.  Each edition is a dated snapshot and is never edited
+     after publication, so the list only ever grows. */
+  /* .archive and .atag lived here: a second copy of the Previous Briefings
+      picker, as a list under "Past Briefings". Removed 2026-10-21 -- the picker
+      is in the header where a reader looks before scrolling, and one list is
+      enough. Archived editions still carry theirs, frozen, as they should. */
+  /* 44px is Apple's minimum tap target; the bare inline link rendered 19px tall,
+     and these two links ARE the navigation for the archive.  Padding makes the
+     target finger-sized and the negative margin cancels it, so the list looks
+     exactly as it did.  The inline links inside prose ("Purpose mind map", the
+     footer permalink) are deliberately left alone -- padding a link inside a
+     sentence breaks the line spacing around it, and a reader reaches those with
+     a tap on a word, not a thumb aimed at a row. */
+  /* ---- "Previous Briefings", top right of the header -------------------
+     The only list of editions on this page, and the navigation for the whole
+     archive.  Until 2026-10-21 the "Past Briefings" section below carried the
+     same seven links again; this is now the single copy, put where a reader
+     looks for it before they have scrolled anywhere.
+
+     <details>, not a scripted menu, so it opens with no JavaScript at all --
+     the script at the foot of the page only adds close-on-outside-click and
+     Escape, and the control is fully usable without either.  The summary is a
+     real button to the keyboard and to a screen reader for free.
+
+     44px minimum height for the same reason the archive links carry padding:
+     this is a navigation target aimed at with a thumb, not a word inside a
+     sentence. */
+  .hrow{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+  .hrow .eyebrow{margin:0 0 14px}
+  .prevdrop{position:relative;flex:0 0 auto;margin-top:-4px}
+  .prevdrop>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:9px;
+    font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--gold);
+    border:1px solid var(--line);background:var(--panel);padding:0 14px;border-radius:2px;
+    min-height:44px;white-space:nowrap}
+  .prevdrop>summary::-webkit-details-marker{display:none}
+  .prevdrop>summary::marker{content:''}
+  .prevdrop>summary:hover{border-color:var(--gold)}
+  .prevdrop>summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .prevdrop .caret{display:inline-block;font-size:9px;line-height:1;transition:transform .12s ease}
+  .prevdrop[open] .caret{transform:rotate(180deg)}
+  /* Absolutely positioned, so it is OUT of flow and cannot widen the page.  It is also
+     not rendered at all while the <details> is shut, which is why it never reaches the
+     overflow checks in tests/layout/briefing-tables-mobile.cjs. */
+  .prevmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:30;width:320px;max-width:86vw;
+    background:var(--panel2);border:1px solid var(--line);box-shadow:0 12px 28px rgba(0,0,0,.5);padding:5px}
+  .prevmenu a{display:block;padding:11px 12px;color:var(--gold);text-decoration:none;font-weight:600;
+    font-size:14px;border-bottom:1px solid var(--line)}
+  .prevmenu a:last-child{border-bottom:none}
+  .prevmenu a:hover,.prevmenu a:focus-visible{background:var(--panel);text-decoration:underline}
+  .prevmenu small{display:block;color:var(--dim);font-size:12.5px;font-weight:400;margin-top:3px;
+    line-height:1.4;white-space:normal;text-decoration:none}
+  .prevmenu .cur{color:var(--live);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;
+    margin-left:7px;vertical-align:1px}
+  /* Below 560px the button takes the full width and the panel sits under it edge to edge;
+     a 320px panel hanging off a right edge is how a menu ends up half off a phone. */
+  @media (max-width:560px){
+    .prevdrop{width:100%;margin-top:0}
+    .prevdrop>summary{width:100%;justify-content:space-between}
+    .prevmenu{right:auto;left:0;width:100%;max-width:none}
+  }
+  /* ---- Feature tables on a phone ----------------------------------------
+     A five-column feature table cannot fit a phone.  Measured 2026-09-23 at
+     390px: the Inform table wanted 734px inside a 348px box, so every row took
+     2.1 screens of sideways dragging, and the two columns that carry the actual
+     writing ("Where it stands", "What's next") were the ones off-screen.
+     `.tablebox{overflow-x:auto}` hid this from a page-overflow check, because
+     the PAGE never overflowed -- only the box scrolled inside it.
+
+     Below 860px each row becomes a card instead: name, then status and journey
+     on one line, then the two prose columns stacked under their own headings,
+     which come from each cell's data-label.  Nothing is hidden; the same five
+     cells are all still there, in reading order.
+
+     Scoped to .tablebox.features on purpose -- the coverage table is three
+     narrow columns and reads correctly as a table at any width. */
+  @media (max-width:800px){
+    .tablebox.features{overflow-x:visible;background:transparent;border:none}
+    .tablebox.features table{display:block}
+    .tablebox.features tbody{display:block}
+    /* These tables have no <thead>; the header is the first row of <th>. */
+    .tablebox.features tr:first-child{display:none}
+    .tablebox.features tr{display:block;background:var(--panel);border:1px solid var(--line);
+                          padding:16px 18px;margin-bottom:12px}
+    .tablebox.features tr:last-child{margin-bottom:0}
+    .tablebox.features td{display:block;border:none;padding:0;max-width:none}
+    .tablebox.features td.fname{font-size:16px;font-weight:600;white-space:normal;margin-bottom:9px}
+    /* status chip and journey meter share one line */
+    .tablebox.features td:nth-child(2),
+    .tablebox.features td:nth-child(3){display:inline-block;vertical-align:top;margin:0 16px 4px 0}
+    .tablebox.features td.fnote{margin-top:13px;font-size:13.5px}
+    .tablebox.features .clabel{display:block;font-size:11px;letter-spacing:.1em;
+      text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:4px}
+  }
+  /* The coverage table stays a table, but at 390px its three columns ran 20px
+     past the box.  Tighter side padding is all it needed. */
+  @media (max-width:430px){
+    .tablebox th,.tablebox td{padding-left:9px;padding-right:9px}
+    .tablebox.features td{padding-left:0;padding-right:0}
+  }
+  /* The coverage table sits in a grid column that can be ~305px wide even when
+     the viewport is 768px, which is why the 430px query above did not reach it:
+     a viewport query cannot see a narrow COLUMN inside a wide page.  Tighter
+     side padding fixes it at every width, and a dense numeric table reads
+     better tight anyway. */
+  .tablebox:not(.features) th,
+  .tablebox:not(.features) td{padding-left:10px;padding-right:10px}
+  /* th is nowrap by default, so a feature-table heading never breaks mid-phrase.
+     That default was setting the COVERAGE table's minimum width: "COVERAGE AREA
+     POLITICIANS STANCES" on one unbreakable line runs ~46px wider than the column
+     it sits in on a 320px phone, and on a ~660px phone in landscape, where the
+     grid goes two-up and each column is ~310px.  Measured on iPhone SE, Galaxy
+     S9+ and iPhone 14/15 landscape, 2026-09-23.  Let those three headings wrap;
+     the figures keep their nowrap through td.num, which is the one that matters. */
+  .tablebox:not(.features) th{white-space:normal}
+  /* On a 320px phone the coverage table still could not fit: "POLITICIANS" is one
+     unbreakable 11-character word, and three columns of unbreakable words have a
+     minimum width no amount of padding reaches.  table-layout:fixed makes the
+     container the authority instead of the content -- the table is then GUARANTEED
+     to fit rather than estimated to -- with explicit shares so the wordy first
+     column keeps the room it needs.  Figures still never wrap. */
+  @media (max-width:430px){
+    .tablebox:not(.features) table{table-layout:fixed}
+    .tablebox:not(.features) th,
+    .tablebox:not(.features) td{padding-left:7px;padding-right:7px}
+    /* Break long words ONLY in the wordy first column.  Applied to every cell it
+       snapped the headings mid-word -- "POLITICIA / NS" -- which looks like a
+       rendering fault rather than a tight fit. */
+    .tablebox:not(.features) td:first-child{-webkit-hyphens:auto;hyphens:auto}
+    /* The two figure headings are single unbreakable words, so they get the room
+       to sit on one line: no letter-spacing and a smaller size here only. */
+    .tablebox:not(.features) th{font-size:9.5px;letter-spacing:normal}
+    .tablebox:not(.features) th:first-child,
+    .tablebox:not(.features) td:first-child{width:40%}
+    .tablebox:not(.features) th:nth-child(2),
+    .tablebox:not(.features) td:nth-child(2){width:32%}
+    .tablebox:not(.features) th:nth-child(3),
+    .tablebox:not(.features) td:nth-child(3){width:28%}
+  }
+  /* Per-card column headings for the phone layout.  Real DOM text rather than
+     ::before + attr(), because generated content is not reliably announced by a
+     screen reader — which would have left sighted readers with a label and
+     everyone else with an unlabelled block of prose.  Hidden on desktop, where
+     the table's own header row does this job. */
+  .clabel{display:none}
+  /* ---- Jump strip -------------------------------------------------------
+     This page runs 29.5 screens on a phone and about 10 on a laptop, so a
+     reader who wants Reach & Engagement should not have to scroll past four
+     pillars to reach it.  Sticky at every width, because a strip that only
+     lives at the top means scrolling back twenty screens to use it.
+
+     One line, scrolled sideways on a narrow screen rather than wrapped: eight
+     labels wrap to three lines at 320px, and a ~100px sticky bar would eat a
+     third of the viewport it is meant to help you read. */
+  .jump{position:sticky;top:0;z-index:20;margin:0 -20px;padding:0 20px;
+        background:var(--ink);border-bottom:1px solid var(--line)}
+  .jump ul{display:flex;gap:1px;list-style:none;margin:0;padding:0;
+           overflow-x:auto;scrollbar-width:none}
+  .jump ul::-webkit-scrollbar{display:none}
+  .jump a{display:block;white-space:nowrap;padding:11px 10px;font-size:12px;
+          letter-spacing:.07em;text-transform:uppercase;color:var(--dim);
+          text-decoration:none;border-bottom:2px solid transparent}
+  .jump a:hover{color:var(--text)}
+  .jump a[aria-current="true"]{color:var(--gold);border-bottom-color:var(--gold)}
+  /* Without this the sticky strip lands on top of the heading you just jumped
+     to, which reads as the link having gone to the wrong place. */
+  .h2row{scroll-margin-top:54px}
+  /* Deliberately NOT scroll-behavior:smooth.  This page is 19,598px tall, so a
+     jump from the top to Reach & Engagement is a multi-second blurred ride that
+     tells the reader nothing -- and on Chromium it had not finished 900ms after
+     the tap.  An instant jump is the right behaviour over this distance, and it
+     sidesteps the reduced-motion question rather than answering it. */
+  /* ---- "What changed since <day>" and the method note (2026-11-13) -----
+     Presentation only, added for the readability rules in README "Who reads
+     it". */
+  /* "What changed since <day>": one row per product, most important first */
+  ul.since{list-style:none;padding:0;margin:12px 0 0;border-top:1px solid var(--line)}
+  ul.since>li{display:grid;grid-template-columns:186px 1fr;gap:14px;align-items:baseline;
+    padding:10px 0;border-bottom:1px solid var(--line);color:var(--paper);font-size:14.5px;line-height:1.55}
+  ul.since ul{margin:0;padding-left:16px}
+  ul.since ul li{margin:0 0 3px}
+  ul.since ul li::marker{color:var(--dim)}
+  .tag{justify-self:start;font-size:11.5px;font-weight:700;letter-spacing:.04em;padding:2px 9px;
+    border-radius:999px;white-space:nowrap;color:var(--text);
+    background:color-mix(in srgb,var(--teal) 16%,transparent);
+    border:1px solid color-mix(in srgb,var(--teal) 40%,transparent)}
+  .tag--not-launched-yet{background:transparent;border-style:dashed;border-color:var(--line);color:var(--dim)}
+  .since-more{color:var(--teal);font-weight:600;text-decoration:none;white-space:nowrap}
+  .since-more:hover{text-decoration:underline}
+  .since-more:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:3px}
+  @media (max-width:560px){ul.since>li{grid-template-columns:1fr;gap:6px}}
+  details.method>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+  details.method>summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  details.method ul{margin:8px 0 0;padding-left:20px;line-height:1.55}
+  details.method li{margin:0 0 6px}
+</style>
+<div class="wrap">
+<div class="archived">
+  <b>This is an archived briefing.</b>  It was published on <b>December 29, 2026</b> and has not been
+  changed since.  Every figure on this page was true on that date and is not kept current.
+  For where the platform stands today, read the <a href="/briefing/">current briefing</a>.
+</div>
+<header>
+  <div class="hrow">
+    <p class="eyebrow">Empowered Vote &middot; Progress Briefing &middot; <span data-auto="asof">December 29, 2026</span></p>
+    <details class="prevdrop">
+      <summary>Previous Briefings <span class="caret">&#9660;</span></summary>
+      <div class="prevmenu">
+        <a href="/briefing/2026-12-29/">December 29, 2026<span class="cur">current</span><small>You can now see 2025 public pay for 482 California cities.</small></a>
+        <a href="/briefing/2026-12-25/">December 25, 2026<small>We wrote 21,949 research answers in three days and published none of them.</small></a>
+        <a href="/briefing/2026-12-22/">December 22, 2026<small>One school board meeting is the whole of what four days added.</small></a>
+        <a href="/briefing/2026-12-18/">December 18, 2026<small>Almost no new data arrived, and far more of what we hold can be checked.</small></a>
+        <a href="/briefing/2026-12-15/">December 15, 2026<small>Los Angeles changed hands on Monday, and our pages changed with it.</small></a>
+        <a href="/briefing/2026-12-11/">December 11, 2026<small>Officeholder pages took up to 24 seconds to appear, and now take under a second.</small></a>
+        <a href="/briefing/2026-12-08/">December 8, 2026<small>3.6 million more recorded votes are now on your representatives&rsquo; pages.</small></a>
+        <a href="/briefing/2026-12-04/">December 4, 2026<small>Three states of budgets arrived and the Compass did not move.</small></a>
+        <a href="/briefing/2026-12-01/">December 1, 2026<small>We added 2,043 Indiana county officials and opened the budgets of 947 Iowa cities.</small></a>
+        <a href="/briefing/2026-11-24/">November 24, 2026<small>We can now tell you when 1,228 election winners take office.</small></a>
+        <a href="/briefing/2026-11-20/">November 20, 2026<small>We can now name the winner in 1,074 of 1,102 state legislative races.</small></a>
+        <a href="/briefing/2026-11-13/">November 13, 2026<small>The map gained 343 officials and a voter can read a position for eight of them.</small></a>
+        <a href="/briefing/2026-11-10/">November 10, 2026<small>The state legislature results were in an Associated Press file we had never opened.</small></a>
+        <a href="/briefing/2026-11-06/">November 6, 2026<small>We can show the position, the money and the face for four in five of the called winners, and for one in four of everyone who ran.</small></a>
+        <a href="/briefing/2026-11-03/">November 3, 2026<small>It is election day, and a voter can read a position for 1,663 of the 3,900 candidates on the ballots we hold.</small></a>
+        <a href="/briefing/2026-10-29/">October 29, 2026<small>The provenance debt is paid: 207,185 budgets now say where their numbers came from.</small></a>
+        <a href="/briefing/2026-10-27/">October 27, 2026<small>We researched 102 officials, could seat none of them, and for the first time a voter can read that.</small></a>
+        <a href="/briefing/2026-10-23/">October 23, 2026<small>A debt five editions old is paid and a promise three days old is not.</small></a>
+        <a href="/briefing/2026-10-20/">October 20, 2026<small>Georgia twice over: 2,246 governments get budgets and 15 officials get positions; every new budget arrives with no provenance grade; the slot-C question is answered.</small></a>
+        <a href="/briefing/2026-10-13/">October 13, 2026<small>717 school districts and a kind of government we had never held; the stance line stops dead; a fix that had landed all along.</small></a>
+        <a href="/briefing/2026-10-10/">October 10, 2026<small>The stance total rose while the positions a voter can read fell; 8.4 million roll-call votes; New York City.</small></a>
+        <a href="/briefing/2026-10-05/">October 5, 2026<small>Six cities researched and nothing published; a sponsor list that seated four members; the first certified reliability stratum.</small></a>
+        <a href="/briefing/2026-09-29/">September 29, 2026<small>Four states seated in eight days; the trivia bank audited collection by collection; a measurement that broke by being fixed.</small></a>
+        <a href="/briefing/2026-09-22/">September 22, 2026<small>Three states seated; Tennessee 1 to 115; the Maine misfile corrected; On the Record restarts.</small></a>
+        <a href="/briefing/2026-09-11/">September 11, 2026<small>Treasury Tracker goes statewide in four states; Season 2 opens to voters; the first rise in the stance total in months.</small></a>
+      </div>
+    </details>
+  </div>
+  <h1 class="serif">You can now see 2025 public pay for 482 California cities.</h1>
+  <p class="sub">Where the Empowered Vote platform stands, in numbers anyone can check.  This edition covers the four days since Friday.</p>
+
+  <div class="statband">
+    <div class="stat"><div class="n">481</div><div class="l">California cities that gained 2025 public pay</div></div>
+    <div class="stat"><div class="n">281,628</div><div class="l">Los Angeles city payments added, dated since July 1</div></div>
+    <div class="stat"><div class="n">250</div><div class="l">portraits of officials added</div></div>
+    <div class="stat"><div class="n">24</div><div class="l">people recorded in seats they already hold</div></div>
+    <div class="stat"><div class="n" data-auto="stances_live">31,573</div><div class="l">positions a voter can see, unchanged since December 13</div></div>
+    <div class="stat"><div class="n" data-auto="commits30">~1,300</div><div class="l">code changes landed in the last 30 days</div></div>
+  </div>
+
+  <h3 class="serif" style="margin-top:26px">What changed since Friday</h3>
+  <ul class="since">
+    <li><span class="tag tag--treasury-tracker">Treasury Tracker</span><ul>
+      <li>You can now see what 481 more California cities paid their employees in 2025.  With Los Angeles, that makes 482.</li>
+      <li>Los Angeles now shows its payments from July 1 to December 24, with a note that its budget year is only half over.</li>
+      <li>Los Angeles payroll totals for 2025 and 2026 were inaccurate.  They were too high by $54 million and $21 million, and now match the city&rsquo;s own figures. <a class="since-more" href="https://treasurytracker.empowered.vote">Take a look<span aria-hidden="true"> &rarr;</span></a></li>
+    </ul></li>
+    <li><span class="tag tag--essentials">Essentials</span><ul>
+      <li>Three Puerto Rico towns and 15 city seats in California and Texas now show the people who hold them, in place of people who had left.</li>
+      <li>&ldquo;Since&rdquo; on an official&rsquo;s page now means the day they first took that office.  Terms that began on the first of a month no longer show the month before.</li>
+      <li>We added 250 portraits, and office contact details for more than 300 officials. <a class="since-more" href="https://essentials.empowered.vote">Take a look<span aria-hidden="true"> &rarr;</span></a></li>
+    </ul></li>
+    <li><span class="tag tag--not-launched-yet">Not launched yet</span><ul>
+      <li>We also made progress on the next round of Compass research and on Empowered Listening. <a class="since-more" href="/maps/purpose-map.html">See the Mind Map<span aria-hidden="true"> &rarr;</span></a></li>
+    </ul></li>
+  </ul>
+
+  <div class="push">
+    <h3 class="serif">A year of city pay had been public, and our import could not ask for it</h3>
+    <p style="margin-top:10px">California publishes what every city pays its employees.  Our copy stopped at 2024, because the list of years was typed into our import by hand.  We fixed that on Monday and loaded 2025 the same morning.  Banning and Chino also gained 2024, which we had been missing.</p>
+    <p style="margin-top:10px">Los Angeles moved twice.  We added the city&rsquo;s payments for the budget year that began in July, which come to $5.7 billion so far.  We also corrected its payroll.  Our import had been counting some rows twice and missing others, so the row count looked right while the total was wrong.</p>
+    <p style="margin-top:10px">The state vote feed came back on Sunday.  Its supplier had suspended our downloads on December 20.  All 32 states loaded without a failure, and Congress added 12,833 recorded votes.</p>
+    <p style="margin-top:10px">Compass research went on in the round that is not public yet.  We wrote 9,535 answers covering 5,859 officials between Saturday morning and Monday evening.  Seven in ten record that we looked and found nothing firm enough to place the person.  The number of positions a voter can see did not move.</p>
+  </div>
+</header>
+
+<nav class="jump" aria-label="Sections">
+  <ul>
+    <li><a href="#coverage">Coverage</a></li>
+    <li><a href="#corrections">Corrections</a></li>
+    <li><a href="#inform">Inform</a></li>
+    <li><a href="#connect">Connect</a></li>
+    <li><a href="#platform">Platform</a></li>
+    <li><a href="#data">Data</a></li>
+    <li><a href="#reach">Reach</a></li>
+    <li><a href="#ahead">Road Ahead</a></li>
+    <li><a href="#people">People</a></li>
+  </ul>
+</nav>
+
+<div class="h2row" id="coverage"><h2>Coverage across the map</h2><p>Three readings of the same 52 boxes.  Only the fill changes.  The gap between one tab and the next is the work still to do.</p></div>
+<div class="card">
+  <!--
+    The tabs are an ENHANCEMENT.  With JavaScript off every pane renders, stacked, each
+    under its own heading and legend, so the page still carries all three maps.  The
+    script loaded at the foot of the page hides the inactive panes and nothing else.  That is
+    the same bargain the jump strip and the Previous Briefings picker already make here.
+  -->
+  <div class="maptabs" role="tablist" aria-label="Which coverage the map shows">
+    <button type="button" class="maptab" role="tab" id="mtab-seeded" aria-controls="mpane-seeded" aria-selected="true">Officials on file</button>
+    <button type="button" class="maptab" role="tab" id="mtab-stances" aria-controls="mpane-stances" aria-selected="false">Stance research</button>
+    <button type="button" class="maptab" role="tab" id="mtab-treasury" aria-controls="mpane-treasury" aria-selected="false">Treasury Tracker</button>
+  </div>
+
+  <div class="mappane" id="mpane-seeded" role="tabpanel" aria-labelledby="mtab-seeded" tabindex="0">
+  <h4 class="mapttl">Officials on file</h4>
+  <p>Shading shows how many officials each jurisdiction has on file, <b>researched or not</b>.  This is the figure the next tab is a fraction of.  Three tiles rose in four days: Texas by 11, and Maine and California by three each.  No tile changed shade.</p>
+
+<div class="usmap" data-map="seeded">
+    <div class="st t2" style="grid-row:1;grid-column:1" title="Alaska: 82 officials on file, 75 researched">AK</div>
+    <div class="st t3" style="grid-row:1;grid-column:11" title="Maine: 494 officials on file, 270 researched">ME</div>
+    <div class="st t1" style="grid-row:2;grid-column:10" title="Vermont: 5 officials on file, 5 researched">VT</div>
+    <div class="st t1" style="grid-row:2;grid-column:11" title="New Hampshire: 6 officials on file, 4 researched">NH</div>
+    <div class="st t3" style="grid-row:3;grid-column:1" title="Washington: 236 officials on file, 209 researched">WA</div>
+    <div class="st t3" style="grid-row:3;grid-column:2" title="Idaho: 128 officials on file, 116 researched">ID</div>
+    <div class="st t1" style="grid-row:3;grid-column:3" title="Montana: 4 officials on file, 4 researched">MT</div>
+    <div class="st t3" style="grid-row:3;grid-column:4" title="North Dakota: 167 officials on file, 132 researched">ND</div>
+    <div class="st t3" style="grid-row:3;grid-column:5" title="Minnesota: 248 officials on file, 236 researched">MN</div>
+    <div class="st t1" style="grid-row:3;grid-column:6" title="Illinois: 6 officials on file, 6 researched">IL</div>
+    <div class="st t3" style="grid-row:3;grid-column:7" title="Wisconsin: 399 officials on file, 279 researched">WI</div>
+    <div class="st t3" style="grid-row:3;grid-column:8" title="Michigan: 207 officials on file, 179 researched">MI</div>
+    <div class="st t1" style="grid-row:3;grid-column:9" title="New York: 4 officials on file, 4 researched">NY</div>
+    <div class="st t1" style="grid-row:3;grid-column:10" title="Rhode Island: 5 officials on file, 5 researched">RI</div>
+    <div class="st t3" style="grid-row:3;grid-column:11" title="Massachusetts: 442 officials on file, 348 researched">MA</div>
+    <div class="st t3" style="grid-row:4;grid-column:1" title="Oregon: 305 officials on file, 207 researched">OR</div>
+    <div class="st t3" style="grid-row:4;grid-column:2" title="Nevada: 141 officials on file, 102 researched">NV</div>
+    <div class="st t1" style="grid-row:4;grid-column:3" title="Wyoming: 4 officials on file, 4 researched">WY</div>
+    <div class="st t3" style="grid-row:4;grid-column:4" title="South Dakota: 133 officials on file, 115 researched">SD</div>
+    <div class="st t1" style="grid-row:4;grid-column:5" title="Iowa: 6 officials on file, 5 researched">IA</div>
+    <div class="st t3" style="grid-row:4;grid-column:6" title="Indiana: 2,734 officials on file, 294 researched">IN</div>
+    <div class="st t3" style="grid-row:4;grid-column:7" title="Ohio: 167 officials on file, 154 researched">OH</div>
+    <div class="st t3" style="grid-row:4;grid-column:8" title="Pennsylvania: 303 officials on file, 279 researched">PA</div>
+    <div class="st t1" style="grid-row:4;grid-column:9" title="New Jersey: 2 officials on file, 2 researched">NJ</div>
+    <div class="st t1" style="grid-row:4;grid-column:10" title="Connecticut: 6 officials on file, 6 researched">CT</div>
+    <div class="st t3" style="grid-row:5;grid-column:1" title="California: 2,148 officials on file, 556 researched">CA</div>
+    <div class="st t3" style="grid-row:5;grid-column:2" title="Utah: 585 officials on file, 245 researched">UT</div>
+    <div class="st t3" style="grid-row:5;grid-column:3" title="Colorado: 183 officials on file, 164 researched">CO</div>
+    <div class="st t2" style="grid-row:5;grid-column:4" title="Nebraska: 34 officials on file, 18 researched">NE</div>
+    <div class="st t3" style="grid-row:5;grid-column:5" title="Missouri: 253 officials on file, 238 researched">MO</div>
+    <div class="st t3" style="grid-row:5;grid-column:6" title="Kentucky: 177 officials on file, 149 researched">KY</div>
+    <div class="st t1" style="grid-row:5;grid-column:7" title="West Virginia: 4 officials on file, 4 researched">WV</div>
+    <div class="st t3" style="grid-row:5;grid-column:8" title="Virginia: 196 officials on file, 175 researched">VA</div>
+    <div class="st t3" style="grid-row:5;grid-column:9" title="Maryland: 234 officials on file, 208 researched">MD</div>
+    <div class="st t1" style="grid-row:5;grid-column:10" title="Delaware: 5 officials on file, 4 researched">DE</div>
+    <div class="st t3" style="grid-row:6;grid-column:2" title="Arizona: 175 officials on file, 161 researched">AZ</div>
+    <div class="st t2" style="grid-row:6;grid-column:3" title="New Mexico: 21 officials on file, 11 researched">NM</div>
+    <div class="st t3" style="grid-row:6;grid-column:4" title="Kansas: 186 officials on file, 179 researched">KS</div>
+    <div class="st t1" style="grid-row:6;grid-column:5" title="Arkansas: 7 officials on file, 6 researched">AR</div>
+    <div class="st t3" style="grid-row:6;grid-column:6" title="Tennessee: 175 officials on file, 165 researched">TN</div>
+    <div class="st t3" style="grid-row:6;grid-column:7" title="North Carolina: 235 officials on file, 215 researched">NC</div>
+    <div class="st t3" style="grid-row:6;grid-column:8" title="South Carolina: 230 officials on file, 174 researched">SC</div>
+    <div class="st t2" style="grid-row:6;grid-column:9" title="District of Columbia: 24 officials on file, 15 researched">DC</div>
+    <div class="st t1" style="grid-row:7;grid-column:4" title="Oklahoma: 7 officials on file, 5 researched">OK</div>
+    <div class="st t2" style="grid-row:7;grid-column:5" title="Louisiana: 10 officials on file, 9 researched">LA</div>
+    <div class="st t3" style="grid-row:7;grid-column:6" title="Mississippi: 246 officials on file, 186 researched">MS</div>
+    <div class="st t2" style="grid-row:7;grid-column:7" title="Alabama: 27 officials on file, 18 researched">AL</div>
+    <div class="st t3" style="grid-row:7;grid-column:8" title="Georgia: 338 officials on file, 276 researched">GA</div>
+    <div class="st t2" style="grid-row:8;grid-column:1" title="Hawaii: 99 officials on file, 93 researched">HI</div>
+    <div class="st t3" style="grid-row:8;grid-column:4" title="Texas: 553 officials on file, 338 researched">TX</div>
+    <div class="st t3" style="grid-row:8;grid-column:9" title="Florida: 266 officials on file, 222 researched">FL</div>
+    <div class="st t3" style="grid-row:8;grid-column:10" title="Puerto Rico: 160 officials on file, 85 researched">PR</div>
+  </div>
+  <div class="legend">
+    <span><span class="sw" style="background:var(--gold)"></span>Deep: 100+ officials (<span data-auto="seat_deep">31</span> jurisdictions)</span>
+    <span><span class="sw" style="background:rgba(227,181,74,.48)"></span>Growing: 10 to 99 (<span data-auto="seat_growing">7</span>)</span>
+    <span><span class="sw" style="background:rgba(227,181,74,.13);border:1px solid rgba(227,181,74,.22)"></span>Thin: 1 to 9 (<span data-auto="seat_seeded">14</span>)</span>
+    <span><span class="sw" style="background:transparent;border:1px dashed rgba(155,164,174,.45)"></span>None on file (<span data-auto="seat_none">0</span>)</span>
+  </div>
+
+
+  <p style="margin-top:12px;font-size:13px">Hover any state for its officials on file and how many we have researched.  We have researched 6,959 of the people on these tiles, against 6,309 on Friday.  Federal seats are on none of these maps, and the table further down counts them.  Another 1,781 researched people sit on no tile at all.  The table splits them into a national row and a row for people holding no seat we can place.</p>
+  </div>
+
+  <div class="mappane" id="mpane-stances" role="tabpanel" aria-labelledby="mtab-stances" tabindex="0">
+  <h4 class="mapttl">Stance research</h4>
+  <p>Hover any state for its exact count.  <b>This map counts everyone we have researched, whichever round of research their answers sit in, so it is not the headline figure.</b>  41 of the 52 tiles rose in four days.  4,176 of the people shaded here have no position a voter can see yet.</p>
+
+<div class="usmap" data-map="stances">
+    <div class="st t2" style="grid-row:1;grid-column:1" title="Alaska: 75 researched officials">AK</div>
+    <div class="st t3" style="grid-row:1;grid-column:11" title="Maine: 270 researched officials">ME</div>
+    <div class="st t1" style="grid-row:2;grid-column:10" title="Vermont: 5 researched officials">VT</div>
+    <div class="st t1" style="grid-row:2;grid-column:11" title="New Hampshire: 4 researched officials">NH</div>
+    <div class="st t3" style="grid-row:3;grid-column:1" title="Washington: 209 researched officials">WA</div>
+    <div class="st t3" style="grid-row:3;grid-column:2" title="Idaho: 116 researched officials">ID</div>
+    <div class="st t1" style="grid-row:3;grid-column:3" title="Montana: 4 researched officials">MT</div>
+    <div class="st t3" style="grid-row:3;grid-column:4" title="North Dakota: 132 researched officials">ND</div>
+    <div class="st t3" style="grid-row:3;grid-column:5" title="Minnesota: 236 researched officials">MN</div>
+    <div class="st t1" style="grid-row:3;grid-column:6" title="Illinois: 6 researched officials">IL</div>
+    <div class="st t3" style="grid-row:3;grid-column:7" title="Wisconsin: 279 researched officials">WI</div>
+    <div class="st t3" style="grid-row:3;grid-column:8" title="Michigan: 179 researched officials">MI</div>
+    <div class="st t1" style="grid-row:3;grid-column:9" title="New York: 4 researched officials">NY</div>
+    <div class="st t1" style="grid-row:3;grid-column:10" title="Rhode Island: 5 researched officials">RI</div>
+    <div class="st t3" style="grid-row:3;grid-column:11" title="Massachusetts: 348 researched officials">MA</div>
+    <div class="st t3" style="grid-row:4;grid-column:1" title="Oregon: 207 researched officials">OR</div>
+    <div class="st t3" style="grid-row:4;grid-column:2" title="Nevada: 102 researched officials">NV</div>
+    <div class="st t1" style="grid-row:4;grid-column:3" title="Wyoming: 4 researched officials">WY</div>
+    <div class="st t3" style="grid-row:4;grid-column:4" title="South Dakota: 115 researched officials">SD</div>
+    <div class="st t1" style="grid-row:4;grid-column:5" title="Iowa: 5 researched officials">IA</div>
+    <div class="st t3" style="grid-row:4;grid-column:6" title="Indiana: 294 researched officials">IN</div>
+    <div class="st t3" style="grid-row:4;grid-column:7" title="Ohio: 154 researched officials">OH</div>
+    <div class="st t3" style="grid-row:4;grid-column:8" title="Pennsylvania: 279 researched officials">PA</div>
+    <div class="st t1" style="grid-row:4;grid-column:9" title="New Jersey: 2 researched officials">NJ</div>
+    <div class="st t1" style="grid-row:4;grid-column:10" title="Connecticut: 6 researched officials">CT</div>
+    <div class="st t3" style="grid-row:5;grid-column:1" title="California: 556 researched officials">CA</div>
+    <div class="st t3" style="grid-row:5;grid-column:2" title="Utah: 245 researched officials">UT</div>
+    <div class="st t3" style="grid-row:5;grid-column:3" title="Colorado: 164 researched officials">CO</div>
+    <div class="st t2" style="grid-row:5;grid-column:4" title="Nebraska: 18 researched officials">NE</div>
+    <div class="st t3" style="grid-row:5;grid-column:5" title="Missouri: 238 researched officials">MO</div>
+    <div class="st t3" style="grid-row:5;grid-column:6" title="Kentucky: 149 researched officials">KY</div>
+    <div class="st t1" style="grid-row:5;grid-column:7" title="West Virginia: 4 researched officials">WV</div>
+    <div class="st t3" style="grid-row:5;grid-column:8" title="Virginia: 175 researched officials">VA</div>
+    <div class="st t3" style="grid-row:5;grid-column:9" title="Maryland: 208 researched officials">MD</div>
+    <div class="st t1" style="grid-row:5;grid-column:10" title="Delaware: 4 researched officials">DE</div>
+    <div class="st t3" style="grid-row:6;grid-column:2" title="Arizona: 161 researched officials">AZ</div>
+    <div class="st t2" style="grid-row:6;grid-column:3" title="New Mexico: 11 researched officials">NM</div>
+    <div class="st t3" style="grid-row:6;grid-column:4" title="Kansas: 179 researched officials">KS</div>
+    <div class="st t1" style="grid-row:6;grid-column:5" title="Arkansas: 6 researched officials">AR</div>
+    <div class="st t3" style="grid-row:6;grid-column:6" title="Tennessee: 165 researched officials">TN</div>
+    <div class="st t3" style="grid-row:6;grid-column:7" title="North Carolina: 215 researched officials">NC</div>
+    <div class="st t3" style="grid-row:6;grid-column:8" title="South Carolina: 174 researched officials">SC</div>
+    <div class="st t2" style="grid-row:6;grid-column:9" title="District of Columbia: 15 researched officials">DC</div>
+    <div class="st t1" style="grid-row:7;grid-column:4" title="Oklahoma: 5 researched officials">OK</div>
+    <div class="st t1" style="grid-row:7;grid-column:5" title="Louisiana: 9 researched officials">LA</div>
+    <div class="st t3" style="grid-row:7;grid-column:6" title="Mississippi: 186 researched officials">MS</div>
+    <div class="st t2" style="grid-row:7;grid-column:7" title="Alabama: 18 researched officials">AL</div>
+    <div class="st t3" style="grid-row:7;grid-column:8" title="Georgia: 276 researched officials">GA</div>
+    <div class="st t2" style="grid-row:8;grid-column:1" title="Hawaii: 93 researched officials">HI</div>
+    <div class="st t3" style="grid-row:8;grid-column:4" title="Texas: 338 researched officials">TX</div>
+    <div class="st t3" style="grid-row:8;grid-column:9" title="Florida: 222 researched officials">FL</div>
+    <div class="st t2" style="grid-row:8;grid-column:10" title="Puerto Rico: 85 researched officials">PR</div>
+  </div>
+  <div class="legend">
+    <span><span class="sw" style="background:var(--gold)"></span>Deep: 100+ officials (<span data-auto="tier_deep">30</span> jurisdictions)</span>
+    <span><span class="sw" style="background:rgba(227,181,74,.48)"></span>Growing: 10 to 99 (<span data-auto="tier_growing">7</span> jurisdictions)</span>
+    <span><span class="sw" style="background:rgba(227,181,74,.13);border:1px solid rgba(227,181,74,.22)"></span>Thin: statewide officials researched (<span data-auto="tier_seeded">15</span>)</span>
+    <span><span class="sw" style="background:transparent;border:1px dashed rgba(155,164,174,.45)"></span>Seats on file, research not started (<span data-auto="tier_none">0</span>)</span>
+  </div>
+
+
+  <p style="margin-top:12px;font-size:13px">A tile here can only be a part of the same tile on the first tab.  California rose the most, from 449 people researched to 556.  Puerto Rico went from 29 to 85.  Nevada, Nebraska and New Mexico each moved up a shade.  Indiana has the widest gap, with 294 researched of 2,734 on file.</p>
+  </div>
+
+  <div class="mappane" id="mpane-treasury" role="tabpanel" aria-labelledby="mtab-treasury" tabindex="0">
+  <h4 class="mapttl">Treasury Tracker</h4>
+  <p>Shading shows how many governments in each jurisdiction have a published budget.  No tile moved, because the new city pay belongs to cities already on the map.</p>
+
+<div class="usmap" data-map="treasury">
+    <div class="st t2" style="grid-row:1;grid-column:1" title="Alaska: 18 governments with published budgets">AK</div>
+    <div class="st t1" style="grid-row:1;grid-column:11" title="Maine: 1 government with published budgets">ME</div>
+    <div class="st t1" style="grid-row:2;grid-column:10" title="Vermont: 1 government with published budgets">VT</div>
+    <div class="st t1" style="grid-row:2;grid-column:11" title="New Hampshire: 1 government with published budgets">NH</div>
+    <div class="st t2" style="grid-row:3;grid-column:1" title="Washington: 13 governments with published budgets">WA</div>
+    <div class="st t1" style="grid-row:3;grid-column:2" title="Idaho: 1 government with published budgets">ID</div>
+    <div class="st t1" style="grid-row:3;grid-column:3" title="Montana: 1 government with published budgets">MT</div>
+    <div class="st t1" style="grid-row:3;grid-column:4" title="North Dakota: 3 governments with published budgets">ND</div>
+    <div class="st t3" style="grid-row:3;grid-column:5" title="Minnesota: 944 governments with published budgets">MN</div>
+    <div class="st t1" style="grid-row:3;grid-column:6" title="Illinois: 1 government with published budgets">IL</div>
+    <div class="st t3" style="grid-row:3;grid-column:7" title="Wisconsin: 1,929 governments with published budgets">WI</div>
+    <div class="st t3" style="grid-row:3;grid-column:8" title="Michigan: 1,857 governments with published budgets">MI</div>
+    <div class="st t3" style="grid-row:3;grid-column:9" title="New York: 2,331 governments with published budgets">NY</div>
+    <div class="st t1" style="grid-row:3;grid-column:10" title="Rhode Island: 1 government with published budgets">RI</div>
+    <div class="st t3" style="grid-row:3;grid-column:11" title="Massachusetts: 357 governments with published budgets">MA</div>
+    <div class="st t2" style="grid-row:4;grid-column:1" title="Oregon: 11 governments with published budgets">OR</div>
+    <div class="st t1" style="grid-row:4;grid-column:2" title="Nevada: 3 governments with published budgets">NV</div>
+    <div class="st t1" style="grid-row:4;grid-column:3" title="Wyoming: 1 government with published budgets">WY</div>
+    <div class="st t1" style="grid-row:4;grid-column:4" title="South Dakota: 3 governments with published budgets">SD</div>
+    <div class="st t3" style="grid-row:4;grid-column:5" title="Iowa: 1,047 governments with published budgets">IA</div>
+    <div class="st t3" style="grid-row:4;grid-column:6" title="Indiana: 660 governments with published budgets">IN</div>
+    <div class="st t3" style="grid-row:4;grid-column:7" title="Ohio: 342 governments with published budgets">OH</div>
+    <div class="st t3" style="grid-row:4;grid-column:8" title="Pennsylvania: 2,620 governments with published budgets">PA</div>
+    <div class="st t1" style="grid-row:4;grid-column:9" title="New Jersey: 1 government with published budgets">NJ</div>
+    <div class="st t1" style="grid-row:4;grid-column:10" title="Connecticut: 1 government with published budgets">CT</div>
+    <div class="st t3" style="grid-row:5;grid-column:1" title="California: 542 governments with published budgets">CA</div>
+    <div class="st t2" style="grid-row:5;grid-column:2" title="Utah: 16 governments with published budgets">UT</div>
+    <div class="st t1" style="grid-row:5;grid-column:3" title="Colorado: 5 governments with published budgets">CO</div>
+    <div class="st t3" style="grid-row:5;grid-column:4" title="Nebraska: 1,055 governments with published budgets">NE</div>
+    <div class="st t1" style="grid-row:5;grid-column:5" title="Missouri: 1 government with published budgets">MO</div>
+    <div class="st t1" style="grid-row:5;grid-column:6" title="Kentucky: 2 governments with published budgets">KY</div>
+    <div class="st t1" style="grid-row:5;grid-column:7" title="West Virginia: 1 government with published budgets">WV</div>
+    <div class="st t3" style="grid-row:5;grid-column:8" title="Virginia: 172 governments with published budgets">VA</div>
+    <div class="st t1" style="grid-row:5;grid-column:9" title="Maryland: 2 governments with published budgets">MD</div>
+    <div class="st t1" style="grid-row:5;grid-column:10" title="Delaware: 1 government with published budgets">DE</div>
+    <div class="st t1" style="grid-row:6;grid-column:2" title="Arizona: 6 governments with published budgets">AZ</div>
+    <div class="st t1" style="grid-row:6;grid-column:3" title="New Mexico: 1 government with published budgets">NM</div>
+    <div class="st t1" style="grid-row:6;grid-column:4" title="Kansas: 3 governments with published budgets">KS</div>
+    <div class="st t1" style="grid-row:6;grid-column:5" title="Arkansas: 1 government with published budgets">AR</div>
+    <div class="st t1" style="grid-row:6;grid-column:6" title="Tennessee: 2 governments with published budgets">TN</div>
+    <div class="st t1" style="grid-row:6;grid-column:7" title="North Carolina: 7 governments with published budgets">NC</div>
+    <div class="st t2" style="grid-row:6;grid-column:8" title="South Carolina: 60 governments with published budgets">SC</div>
+    <div class="st t0" style="grid-row:6;grid-column:9" title="District of Columbia: no budgets published yet">DC</div>
+    <div class="st t1" style="grid-row:7;grid-column:4" title="Oklahoma: 1 government with published budgets">OK</div>
+    <div class="st t1" style="grid-row:7;grid-column:5" title="Louisiana: 1 government with published budgets">LA</div>
+    <div class="st t1" style="grid-row:7;grid-column:6" title="Mississippi: 3 governments with published budgets">MS</div>
+    <div class="st t1" style="grid-row:7;grid-column:7" title="Alabama: 1 government with published budgets">AL</div>
+    <div class="st t3" style="grid-row:7;grid-column:8" title="Georgia: 696 governments with published budgets">GA</div>
+    <div class="st t1" style="grid-row:8;grid-column:1" title="Hawaii: 5 governments with published budgets">HI</div>
+    <div class="st t2" style="grid-row:8;grid-column:4" title="Texas: 17 governments with published budgets">TX</div>
+    <div class="st t3" style="grid-row:8;grid-column:9" title="Florida: 480 governments with published budgets">FL</div>
+    <div class="st t0" style="grid-row:8;grid-column:10" title="Puerto Rico: no budgets published yet">PR</div>
+  </div>
+  <div class="legend">
+    <span><span class="sw" style="background:var(--gold)"></span>Deep: 100+ governments (<span data-auto="tre_deep">14</span> jurisdictions)</span>
+    <span><span class="sw" style="background:rgba(227,181,74,.48)"></span>Growing: 10 to 99 (<span data-auto="tre_growing">6</span>)</span>
+    <span><span class="sw" style="background:rgba(227,181,74,.13);border:1px solid rgba(227,181,74,.22)"></span>Thin: 1 to 9 (<span data-auto="tre_seeded">30</span>)</span>
+    <span><span class="sw" style="background:transparent;border:1px dashed rgba(155,164,174,.45)"></span>No budgets published yet (<span data-auto="tre_none">2</span>)</span>
+  </div>
+
+
+  <p style="margin-top:12px;font-size:13px">The 52 tiles hold <b>15,229</b> governments between them.  The federal government makes <b><span data-auto="budget_entities">15,230</span></b>, which is the roster counted in the Treasury section below.</p>
+  </div>
+
+</div>
+
+<div class="h2row" id="corrections"><h2>Corrections</h2><p>What this edition fixes in the one before it.  A published edition is never edited; the next one says what it corrects.</p></div>
+<div class="card">
+  <p style="font-size:13px;color:var(--dim)">Friday&rsquo;s edition said seven California seats still had nobody serving, and asked for all seven to be finished.  Three of them are true vacancies, so there is nobody for us to add.  They are a US House seat, a state Assembly seat and a Los Angeles City Council seat.  The other four are gaps in our records: three council seats in Santa Clarita and one in Azusa.</p>
+  <p style="margin-top:10px;font-size:13px;color:var(--dim)">Friday&rsquo;s edition also said eight Puerto Rico mayors had a portrait.  One of those eight had already left office, so the figure for sitting mayors was seven.</p>
+</div>
+
+<div class="h2row" id="inform"><h2>Inform Pillar: Shared Facts</h2><p>Open to everyone, no login.  Evidence-based, anti-partisan.</p></div>
+<div class="tablebox features"><table>
+  <tr><th>Feature</th><th>Status</th><th>Journey</th><th>Where it stands</th><th>What's next</th></tr>
+  <tr>
+    <td class="fname">Empowered Compass</td>
+    <td><span class="chip c-live">Live</span></td>
+    <td><div class="meter"><span class="f"></span><span class="f"></span><span class="fl"></span><span></span></div><div class="mlabel">alpha</div></td>
+    <td class="fnote"><span class="clabel">Where it stands</span>A round of research is a set of questions voters can answer.  The round we are assembling now holds 36,994 answers for 7,468 officials, and no reader can see it yet.  The newest position a voter can read is still dated December 13.  Our library carries <span data-auto="topics">64</span> questions and the open round asks <span data-auto="topics_open">60</span>, which the live site confirms.</td>
+    <td class="fnote"><span class="clabel">What&rsquo;s next</span>Open the next round.  The Road Ahead below sets out what that would change.  Most of what voters see today, 27,820 positions, comes from the round that closed in September.</td>
+  </tr>
+  <tr>
+    <td class="fname">Empowered Essentials</td>
+    <td><span class="chip c-live">Live Alpha</span></td>
+    <td><div class="meter"><span class="f"></span><span class="f"></span><span class="fl"></span><span></span></div><div class="mlabel">alpha</div></td>
+    <td class="fnote"><span class="clabel">Where it stands</span>Type a ZIP code, get your representatives, with their funding, votes and positions.  We recorded 196 terms of office.  169 are earlier terms, added so a page can say when someone first took the job.  24 are people serving now, and three are members of Congress who start on January 3.  The roster of named officials reads <span data-auto="pols_curated">16,559</span>, and <span data-auto="pool">77,805</span> discovered names wait for review.</td>
+    <td class="fnote"><span class="clabel">What&rsquo;s next</span>Fill the four California council seats we are missing.  Then find portraits for Puerto Rico&rsquo;s mayors, because 71 of 78 have none.  2,111 Indiana terms still carry no start date.</td>
+  </tr>
+  <tr>
+    <td class="fname">Treasury Tracker</td>
+    <td><span class="chip c-live">Live</span></td>
+    <td><div class="meter"><span class="f"></span><span class="f"></span><span class="fl"></span><span></span></div><div class="mlabel">alpha</div></td>
+    <td class="fnote"><span class="clabel">Where it stands</span>The first new data in more than a week.  We added 484 yearly records: 483 of city pay in California and one of Los Angeles payments.  No new government joined, so the roster stands at <span data-auto="budget_entities">15,230</span>.  We also stopped our import from changing the capital letters in department names.  No dollar figure was affected by that one.</td>
+    <td class="fnote"><span class="clabel">What&rsquo;s next</span>Grade the budgets that carry no measure of how well they are checked.  Berkeley&rsquo;s scheduled import has now refused to write a zero-dollar budget <b>217 times</b>, ten of them since Friday.</td>
+  </tr>
+  <tr>
+    <td class="fname">Civic Trivia Championships</td>
+    <td><span class="chip c-live">Live</span></td>
+    <td><div class="meter"><span class="f"></span><span class="f"></span><span class="fl"></span><span></span></div><div class="mlabel">alpha</div></td>
+    <td class="fnote"><span class="clabel">Where it stands</span>The bank reads <span data-auto="trivia_active">3,419</span> questions, the same as Friday.  We wrote 288 and 288 expired.  Nothing changed for a player.</td>
+    <td class="fnote"><span class="clabel">What&rsquo;s next</span>Fix our question writer.  All 288 new questions were for Santa Monica, and all carried an expiry date of December 1.  They were out of date before they were written.</td>
+  </tr>
+  <tr>
+    <td class="fname">Read &amp; Rank</td>
+    <td><span class="chip c-dev">In Development</span></td>
+    <td><div class="meter"><span class="f"></span><span class="f"></span><span></span><span></span></div><div class="mlabel">build</div></td>
+    <td class="fnote"><span class="clabel">Where it stands</span>A blind taste test for candidates, where you compare answers to one question at a time.  It took only a routine update to shared code.  It left the home page on November 8 to be rebuilt as an election hub, so it is not in the two usage tables further down.</td>
+    <td class="fnote"><span class="clabel">What&rsquo;s next</span>It ranks positions a voter can read, so it also waits on the next round of Compass research.</td>
+  </tr>
+  <tr>
+    <td class="fname">Fallacy Finders</td>
+    <td><span class="chip c-dev">In Development</span></td>
+    <td><div class="meter"><span class="f"></span><span class="f"></span><span></span><span></span></div><div class="mlabel">build</div></td>
+    <td class="fnote"><span class="clabel">Where it stands</span>It proposes timecoded fallacy tags for a debate without knowing who is speaking.  Three of the five phases of version 1.1 are finished.  Nothing has changed since August 12.  The code still has no copy anywhere but one machine.</td>
+    <td class="fnote"><span class="clabel">What&rsquo;s next</span>It depends on new meetings from On the Record, which took in none.</td>
+  </tr>
+</table></div>
+
+<div class="h2row" id="connect"><h2>Connect Pillar: Shared Values</h2><p>Connected accounts, one human one voice.  No longer parked.</p></div>
+<p class="pillar-note">Two of these products moved in four days.  Civic Spaces took 26 changes and Empowered Listening took six.</p>
+<div class="tablebox features"><table>
+  <tr><th>Feature</th><th>Status</th><th>Journey</th><th>Where it stands</th><th>What's next</th></tr>
+  <tr>
+    <td class="fname">Empowered Listening</td>
+    <td><span class="chip c-dev">In Development</span></td>
+    <td><div class="meter"><span class="f"></span><span class="f"></span><span class="fl"></span><span></span></div><div class="mlabel">build</div></td>
+    <td class="fnote"><span class="clabel">Where it stands</span>Structured debates with a live transcript.  People watching a debate used to read the words several seconds before the video caught up.  The transcript now waits for the picture.</td>
+    <td class="fnote"><span class="clabel">What&rsquo;s next</span>The full test run has not moved since November 19.  Its first check asks whether a speaker sees the rebuttal checklist, and it needs a person to answer.</td>
+  </tr>
+  <tr>
+    <td class="fname">Civic Spaces</td>
+    <td><span class="chip c-live">Live</span></td>
+    <td><div class="meter"><span class="f"></span><span class="f"></span><span class="fl"></span><span></span></div><div class="mlabel">alpha</div></td>
+    <td class="fnote"><span class="clabel">Where it stands</span>Discussion spaces from neighborhood to federal.  It can now also hold communities that are not places, and adding one no longer takes new code.  Members see only the communities they belong to.  The report button and the moderation queue now work in dark mode.</td>
+    <td class="fnote"><span class="clabel">What&rsquo;s next</span>Phase 19, which splits a community that has grown too big.  Nothing has landed on it since November 2, and phase 20 has now gone ahead of it.</td>
+  </tr>
+  <tr>
+    <td class="fname">Empowered Quests</td>
+    <td><span class="chip c-live">Live</span></td>
+    <td><div class="meter"><span class="f"></span><span class="f"></span><span class="fl"></span><span></span></div><div class="mlabel">alpha</div></td>
+    <td class="fnote"><span class="clabel">Where it stands</span>Volunteers check facts together, and verified facts feed Essentials.  Only routine updates landed.</td>
+    <td class="fnote"><span class="clabel">What&rsquo;s next</span>v1.6 planning.</td>
+  </tr>
+  <tr>
+    <td class="fname">Focused Communities</td>
+    <td><span class="chip c-paused">Paused</span></td>
+    <td><div class="meter"><span class="f"></span><span class="f"></span><span class="fl"></span><span></span></div><div class="mlabel">build</div></td>
+    <td class="fnote"><span class="clabel">Where it stands</span>v1.0 shipped April 17, with a forum per topic wired to the Compass.  Only routine updates landed.</td>
+    <td class="fnote"><span class="clabel">What&rsquo;s next</span>v1.1 proper: badge ratification.</td>
+  </tr>
+  <tr>
+    <td class="fname">Emparks</td>
+    <td><span class="chip c-design">Design</span></td>
+    <td><div class="meter"><span class="f"></span><span></span><span></span><span></span></div><div class="mlabel">design</div></td>
+    <td class="fnote"><span class="clabel">Where it stands</span>Platform-wide annotation system, five mark types.  Full design doc; no build yet.</td>
+    <td class="fnote"><span class="clabel">What&rsquo;s next</span>Awaits Connect-pillar capacity.</td>
+  </tr>
+  <tr>
+    <td class="fname">Common Grounds</td>
+    <td><span class="chip c-design">Design</span></td>
+    <td><div class="meter"><span class="f"></span><span></span><span></span><span></span></div><div class="mlabel">design</div></td>
+    <td class="fnote"><span class="clabel">Where it stands</span>Adversarial-collaboration mediation.  Full design doc; depends on Empowered Listening and Fallacy Finders arbiters.</td>
+    <td class="fnote"><span class="clabel">What&rsquo;s next</span>Builds after its dependencies land.</td>
+  </tr>
+</table></div>
+
+<div class="h2row" id="platform"><h2>Platform Core &amp; Infrastructure</h2><p>The shared spine every app plugs into.</p></div>
+<div class="cols">
+  <div class="card">
+    <h3 class="serif">ev-accounts</h3>
+    <p>Sign-in, the politician database, address lookup and elections.  It took 291 changes in four days, and most of them are research records and the tools that check them.</p>
+    <p style="margin-top:10px">The stored roll-call record is about <span data-auto="leg_votes">24.9 million</span> votes.  It covers Congress, 32 state legislatures and four local bodies in Monroe County, Indiana.  Sunday&rsquo;s import read the changed state files again and left the total about where it was.</p>
+    <p style="margin-top:10px">The four Monroe County bodies now carry 1,212 items we have read, six more than Friday.  They span 232 meeting days.  Another 19 items are waiting on minutes.</p>
+    <p style="margin-top:10px">We hold 2,051 winners from the November ballot, and 101 have been made official by a state.  Three are new and all three are official.  They won House seats in Minnesota and Louisiana, and they take office on January 3.</p>
+    <p style="margin-top:10px">118 of the 1,291 state seats with a November winner still have nobody scheduled to start.  All but one are statewide executive or board seats.</p>
+    <p style="margin-top:10px">One of our checks looks for officials who acted the same way on the same bill and were still placed differently.  It now reports 372 such groups, against 353 on Friday.  It reads the unpublished research too, so it grows as that round grows.  A group is a reason to read again, and some of them will prove to be right.</p>
+  </div>
+  <div class="card">
+    <h3 class="serif">On the Record</h3>
+    <p>Searchable transcripts of public meetings that say who is speaking.  It is still stopped, and no code changed in four days.  It holds <span data-auto="meetings">213</span> meetings, <span data-auto="segments">25,994</span> transcript segments and <span data-auto="speakers">2,011</span> identified speakers.  Los Angeles City Council carries <span data-auto="council_votes">7,200</span> recorded votes.  The newest meeting on file is dated December 4.  Built by volunteer Chris Andrews.</p>
+  </div>
+</div>
+<div class="h2row" id="data"><h2>Data Coverage Deep Dive</h2><p>The invisible work.  This is what &ldquo;evidence-based&rdquo; costs, and we paid it.</p></div>
+<div class="cols">
+  <div class="card">
+    <h3 class="serif">Sourced positions, by where they serve</h3>
+    <p>This table counts every answer we have stored, including the round voters cannot see yet.  Congress grew the most among the rows we name, and California came next.</p>
+    <div class="tablebox" style="margin-top:14px"><table>
+      <tr><th>Coverage area</th><th>Politicians</th><th>Stances</th></tr>
+      <tr><td>US Congress + national</td><td class="num">678</td><td class="num">15,565</td></tr>
+      <tr><td>California (state + local)</td><td class="num">556</td><td class="num">6,538</td></tr>
+      <tr><td>2026 candidates &amp; people with no current seat</td><td class="num">1,103</td><td class="num">5,970</td></tr>
+      <tr><td>Massachusetts (state + local)</td><td class="num">348</td><td class="num">5,339</td></tr>
+      <tr><td>Texas (state + local)</td><td class="num">338</td><td class="num">4,016</td></tr>
+      <tr><td>Maryland (state + local)</td><td class="num">208</td><td class="num">3,583</td></tr>
+      <tr><td>Maine (state + local)</td><td class="num">270</td><td class="num">2,882</td></tr>
+      <tr><td>Virginia (state + local)</td><td class="num">175</td><td class="num">2,116</td></tr>
+      <tr><td>Oregon (state + local + county)</td><td class="num">207</td><td class="num">1,610</td></tr>
+      <tr><td>Wisconsin (state + county + local)</td><td class="num">279</td><td class="num">1,566</td></tr>
+      <tr><td>Utah (state + city + county)</td><td class="num">245</td><td class="num">1,550</td></tr>
+      <tr><td>Washington (state + county + city)</td><td class="num">209</td><td class="num">1,543</td></tr>
+      <tr><td>Pennsylvania (state + local)</td><td class="num">279</td><td class="num">1,407</td></tr>
+      <tr><td>North Carolina (state + local)</td><td class="num">215</td><td class="num">1,405</td></tr>
+      <tr><td>Arizona (state + local)</td><td class="num">161</td><td class="num">1,198</td></tr>
+      <tr><td>Tennessee (state + local)</td><td class="num">165</td><td class="num">1,030</td></tr>
+      <tr><td>38 more jurisdictions</td><td class="num">3,304</td><td class="num">18,646</td></tr>
+    </table></div>
+    <p style="margin-top:12px;font-size:13px">The columns add up to <span data-auto="pols_with_stances">8,740</span> people and <span data-auto="stances">75,964</span> stored answers.  For <span data-auto="stances_blanked">19,731</span> pairs of person and question, our newest answer is that we could not support a position.  A separate sweep re-checked <span data-auto="verified_sources">2,722</span> sources and finished in April 2026.</p>
+  </div>
+  <div class="card">
+    <h3 class="serif">Budgets you can follow</h3>
+    <p>Treasury Tracker covers governments in all 50 states, with fiscal years from <span data-auto="min_fy">1976</span> to <span data-auto="max_fy">2028</span>.</p>
+    <ul>
+      <li><b><span data-auto="t_cities">4,393</span></b> cities, <b><span data-auto="t_townships">3,217</span></b> townships, <b><span data-auto="t_towns">3,081</span></b> towns, <b><span data-auto="t_villages">1,614</span></b> villages, <b><span data-auto="t_counties">1,192</span></b> counties, <b><span data-auto="t_boroughs">949</span></b> boroughs, <b><span data-auto="t_states">50</span></b> states, and <b><span data-auto="t_other">734</span></b> others.</li>
+      <li><b><span data-auto="line_items_m">13.1 million</span></b> line items and <b><span data-auto="transactions_m">8.1 million</span></b> payment records.</li>
+      <li><b>802,481 yearly records</b>, 484 of them new.</li>
+      <li>Every one says where its figure came from.  <b>295,844</b> are printed in a public source and <b>506,637</b> we worked out from figures that are.</li>
+      <li>118 of them carry no web address a reader could open, one more than Friday.</li>
+      <li>Every one also carries a grade for how well its figure is checked.  City pay is not a budget, so the new records count as &ldquo;not applicable&rdquo;.
+        <div class="tablebox" style="margin-top:8px"><table>
+          <tr><th>How well checked</th><th>Rows</th></tr>
+          <tr><td>Self-reported, unaudited</td><td class="num">571,433</td></tr>
+          <tr><td>Unknown</td><td class="num">188,490</td></tr>
+          <tr><td>Compiled from audited figures</td><td class="num">27,772</td></tr>
+          <tr><td>Not applicable</td><td class="num">8,442</td></tr>
+          <tr><td>Audited to another recognised basis</td><td class="num">4,310</td></tr>
+          <tr><td>Audited to government accounting standards</td><td class="num">2,034</td></tr>
+        </table></div></li>
+      <li>The &ldquo;unknown&rdquo; pile has not moved for a fourth edition.  Iowa holds 165,405 of it.</li>
+    </ul>
+  </div>
+</div>
+<div class="push" style="margin-top:18px">
+  <h3 class="serif">How well two readers agree</h3>
+  <p style="margin-top:10px">When an official&rsquo;s position rests only on their own words, we hold it back until fresh readers check it.  They read the same words without seeing our answer.  One group, on fossil fuels, passed that check on Sunday.  The readers agreed with 65 of 66 placements, and the one they missed stays on hold.</p>
+  <p style="margin-top:10px">It was the sixth try.  The first five failed, and each failure led us to correct placements or tighten the rules.  None of those positions is public yet.</p>
+  <p style="margin-top:10px">Our formal measure of reliability still covers one group: 57 state-level positions taken from the public record, measured on October 3.  Nothing has been added to it since.  <b>We do not know yet how reliable the rest of this month&rsquo;s research is.</b></p>
+</div>
+<div class="cols" style="margin-top:18px">
+  <div class="card">
+    <h3 class="serif">Follow the money</h3>
+    <p>The platform holds <b><span data-auto="fin_contribs_m">32.9 million</span></b> campaign contributions totaling <b>$<span data-auto="fin_dollars_b">9.7 billion</span></b>.  They cover <b><span data-auto="fin_pols">2,298</span></b> federal politicians and candidates across <b><span data-auto="fin_cycles">24</span></b> election cycles, <span data-auto="fin_min_cycle">1980</span> to <span data-auto="fin_max_cycle">2026</span>.</p>
+    <p style="margin-top:10px">These are federal filings, so state and local officials mostly have none.  Of the 435 people elected to the US House, 434 have a record.  Of the 1,168 who won a state legislative seat, 36 do.</p>
+  </div>
+</div>
+<!--
+  Reach & Engagement: figures are hand-maintained from PostHog (project 444996),
+  a rolling window.  refresh.mjs does NOT touch these; it only reads the platform
+  Postgres DB.  Last pulled: 30 and 90 days ending December 29, 2026, through the
+  project query API.
+  The $host breakdown was run and reconciled 2026-12-29: no new hostname, and nine hosts
+  carried traffic after the exclusions.  Hosts that served nobody stay in the filter: a
+  host with no traffic costs nothing, and dropping it is how it comes back unnoticed.
+  READ & RANK IS NOT IN THESE TWO TABLES (README, host map).  It drew 97 visits this quarter.
+  THE TWO MANDATORY EXCLUSIONS are applied to every series here: environment is neither
+  development nor preview, and NOT ($browser = Chrome iOS AND $viewport_width >= 1600).
+  Treasury's 90-day figure reads 411 without them and 241 with them.  The cohort
+  substitution agreed exactly on ctc_game_completed (12/12, against a TrendsQuery with
+  filterTestAccounts: true).
+  The OR'd rows (Treasury, main-site click-through) are HogQL unions, so nobody who fired
+  two events is counted twice.  Platform-wide figures are counted from $pageview events
+  because WebOverviewQuery cannot express the second exclusion.
+-->
+<div class="h2row" id="reach"><h2>Reach &amp; Engagement</h2><p>Who actually uses what we build.</p></div>
+<div class="cols">
+  <div class="card">
+    <h3 class="serif">Visits are slightly down again</h3>
+    <p>Our sites had <b>934</b> visits over the last 90 days, against 951 on Friday.  Essentials and Treasury Tracker are level, at 242 and 241.</p>
+    <p style="margin-top:10px"><b>127 of the 458 visits to the main site clicked through to an app.</b>  That is 28%, the same share as Friday.</p>
+    <p style="margin-top:10px">28 visits came from a browser that identifies itself as Claude, which is an AI assistant.  Some of those are our own.  We cannot tell which, so they are still in every count here.</p>
+    <div class="funnel" style="margin-top:18px">
+      <p style="font-size:13px;color:var(--text);font-weight:600;margin:0 0 2px">Does the tool get used as a tool?</p>
+      <p class="fcap" style="margin:0 0 8px">Everyone who arrived, against the visits that did the one thing that app exists for.  Bars are the 90-day rate; counts are visits.</p>
+      <div class="fhead"><span class="fcol">30d</span><span class="fcol">90d</span></div>
+      <div class="fstep">
+        <div class="frow"><span class="flabel">Essentials &mdash; looked up an official (of 242)</span><span class="fcount"><span class="fcol f30">14</span><span class="fcol f90">59</span></span></div>
+        <div class="ftrack"><div class="fbar b2" style="width:24%">24%</div></div>
+      </div>
+      <div class="fstep">
+        <div class="frow"><span class="flabel">Compass &mdash; completed a calibration (of 199)</span><span class="fcount"><span class="fcol f30">4</span><span class="fcol f90">29</span></span></div>
+        <div class="ftrack"><div class="fbar b3" style="width:15%">15%</div></div>
+      </div>
+      <div class="fstep">
+        <div class="frow"><span class="flabel">Treasury &mdash; anything past the front page (of 241 &mdash; see below)</span><span class="fcount"><span class="fcol f30">9</span><span class="fcol f90">37</span></span></div>
+        <div class="ftrack"><div class="fbar b1" style="width:15%">n/a</div></div>
+      </div>
+      <div class="fstep">
+        <div class="frow"><span class="flabel">Civic Trivia &mdash; finished a game (of 84)</span><span class="fcount"><span class="fcol f30">5</span><span class="fcol f90">12</span></span></div>
+        <div class="ftrack"><div class="fbar b5" style="width:14%">14%</div></div>
+      </div>
+    </div>
+    <p class="fcap" style="max-width:none">134 visits started the Compass quiz and 29 finished it.  Civic Trivia saw 23 games started and 12 finished.</p>
+  </div>
+  <div class="card">
+    <h3 class="serif">How many arrive</h3>
+    <p style="font-size:13.5px;color:var(--dim)">Visits per app, over 30 days and the full quarter.  Each app is counted once, whichever of its web addresses people used.</p>
+    <div class="ecohead"><span></span><span></span><span class="eh">30d</span><span class="eh">90d</span></div>
+    <div class="eco">
+      <div class="ecorow me"><span class="ehost">main site</span><span class="etrack"><span class="ebar" style="width:100%"></span></span><span class="eval e30">112</span><span class="eval">458</span></div>
+      <div class="ecorow"><span class="ehost">essentials</span><span class="etrack"><span class="ebar" style="width:53%"></span></span><span class="eval e30">57</span><span class="eval">242</span></div>
+      <div class="ecorow"><span class="ehost">treasury</span><span class="etrack"><span class="ebar" style="width:53%"></span></span><span class="eval e30">105</span><span class="eval">241</span></div>
+      <div class="ecorow"><span class="ehost">compass</span><span class="etrack"><span class="ebar" style="width:43%"></span></span><span class="eval e30">48</span><span class="eval">199</span></div>
+      <div class="ecorow"><span class="ehost">civic trivia</span><span class="etrack"><span class="ebar" style="width:18%"></span></span><span class="eval e30">35</span><span class="eval">84</span></div>
+    </div>
+    <p class="fcap" style="max-width:none;margin-top:16px">Civic Spaces is missing because it sends nothing our analytics can see.  That is a gap in our measuring, and it says nothing about how much the site is used.</p>
+    <h3 class="serif" style="margin-top:22px">Nobody has gone past Treasury&rsquo;s front page in twelve days</h3>
+    <p style="font-size:13.5px;color:var(--dim);margin-top:8px">The last use we can see was on December 17.  So nobody we can count has opened the new city pay figures yet.  They have been up for less than a day.</p>
+    <p style="font-size:13.5px;color:var(--dim);margin-top:10px">Our analytics stores nothing on a reader&rsquo;s device, so someone who returns on three days counts as three visits.  113 visits to Treasury Tracker reached the address of a named government.  72 of those saw our own budget and 51 saw another government&rsquo;s, with ten seeing both.  We do not publish a rate for Treasury, because our own page draws so much of that traffic.</p>
+  </div>
+</div>
+
+<div class="h2row" id="ahead"><h2>The Road Ahead</h2><p>How much further we have to go.</p></div>
+<div class="card">
+  <div class="horizon">
+    <div class="when">Next</div>
+    <div>
+      <h4>Open the next round of Compass research</h4>
+      <p>Opening it today would raise the positions voters can see from 31,573 to 46,327.  It would add 16,073 and withdraw 1,319 that we can no longer support.  Voters could look up 7,612 officials, where they can look up 4,270 now.  The round has no opening date.</p>
+    </div>
+  </div>
+  <div class="horizon">
+    <div class="when">Decisions waiting</div>
+    <div>
+      <h4>Twelve things that need somebody to say yes or no</h4>
+      <ul>
+        <li>Open the next round of research.  Asked since November 6.</li>
+        <li>Add the four California council members we are missing.  Asked in six editions.</li>
+        <li>Grade the budgets that carry no measure of how well they are checked.  Asked in nine editions.</li>
+        <li>Stop our question writer from producing expired trivia.  Asked in eight editions.</li>
+        <li>Decide how to count visits from AI assistants.  Asked in seven editions.</li>
+        <li>Find start dates for the Indiana terms that lack them.  Asked in nine editions.</li>
+        <li>Finish the Empowered Listening test run.  Parked since November 19.</li>
+        <li>Settle the 999 portraits with no usable rights statement.  Open for thirteen editions.</li>
+        <li>Measure a second group of positions for reliability.  Open since October 3.</li>
+        <li>Fix the Berkeley import.  Failing since August 29.</li>
+        <li>Ship Civic Spaces phase 19.  Named fourteen editions ago.</li>
+        <li>Give Fallacy Finders a second copy on another machine.  Open for nineteen editions.</li>
+      </ul>
+      <p style="margin-top:10px">One item came off Friday&rsquo;s list.  The state vote import works again.</p>
+    </div>
+  </div>
+  <div class="horizon">
+    <div class="when">January</div>
+    <div>
+      <h4>New terms begin</h4>
+      <p>The new Congress starts on January 3.  When a term we hold begins, the official&rsquo;s page and your address lookup should change that day.  We will check that they did in the next edition.</p>
+    </div>
+  </div>
+  <div class="horizon">
+    <div class="when">The long game</div>
+    <div>
+      <h4>The Empower pillar</h4>
+      <p>Designed but not built: the Gems stipend economy, Awareness Exchange, Badges, Symposium tournaments, Emparks, Common Grounds, and tools for citizens to run for office on the strength of their solutions.  Roughly a third of the founding vision, waiting on the first two pillars.</p>
+    </div>
+  </div>
+</div>
+
+<div class="h2row" id="people"><h2>The People Doing This</h2><p>A volunteer-built platform, visible in the commit history.</p></div>
+<div class="card">
+  <div class="people">
+    <div class="person">Chris Cantrell<small>founder, systems design, data pipelines</small></div>
+    <div class="person">Chris Andrews<small>On the Record, Essentials campaign finance</small></div>
+    <div class="person">Krishna Patel<small>UX design; the Civic Spaces shell</small></div>
+    <div class="person">Radhika Joglekar<small>UX &amp; logo design</small></div>
+    <div class="person">Aditi Deshpande<small>UX design</small></div>
+    <div class="person">Peter Torres<small>treasurer</small></div>
+    <div class="person">Ryan Rinkel<small>secretary</small></div>
+    <div class="person">Debra Maniscalco<small>outreach</small></div>
+  </div>
+  <h3 class="serif" style="margin-top:22px">The purpose, mapped</h3>
+  <p>An interactive <a href="/maps/purpose-map.html" style="color:var(--gold);text-decoration:underline">Purpose mind map</a> walks the whole vision &mdash; the thesis, and the Why, How, Who and What &mdash; with a short explainer on every concept and pillar feature.</p>
+</div>
+
+<details class="method">
+<summary>How we counted (sources and method)</summary>
+<ul>
+  <li>This cycle runs from 02:30 Pacific on December 25, when the last edition&rsquo;s figures were taken.  No research answer was written within an hour either side of that moment.</li>
+  <li>Database counts were queried live on <span data-auto="asof">December 29, 2026</span>.  The last research answer had been written 6 hours 25 minutes earlier, at 19:45 Pacific on Monday, so no load was running.</li>
+  <li>App statuses come from git history, read from each repository&rsquo;s published branch with an explicit time of day on the window.  Fallacy Finders has no remote and is read locally.</li>
+  <li>City pay is counted as rows of type &ldquo;salaries&rdquo; in <code>treasury.budgets</code>.  Of the 484 rows created, 481 are cities for 2025, two are Banning and Chino for 2024, and one is Los Angeles payments for fiscal year 2027.  Los Angeles already had a 2025 pay row.  We fetched Burbank from the live service to confirm it is being served.</li>
+  <li>The state&rsquo;s own file is the source for the 481 cities: Government Compensation in California, 2025, from the State Controller.</li>
+  <li>Los Angeles payroll was stored as $6,940,711,675.98 for 2025 and $5,368,680,157.13 for 2026.  It is now $6,886,963,243.29 and $5,347,612,942.18.  The old import asked for pages without a fixed order, so rows moved between pages while it read.</li>
+  <li>Los Angeles payments for the current budget year total $5,711,618,307.59 across 281,628 payments, dated July 1 to December 24.  The year runs from July to June.</li>
+  <li>The six grades add to 802,481, and so do the two kinds of source.  No existing grade changed.</li>
+  <li>The headline position figure takes the newest published round&rsquo;s answer per person and question, where that answer is not a withdrawal.  The live site returned 41, 39, 39, 39 and 39 positions for five members of Congress, and our count matched each one.</li>
+  <li>Counting the unpublished round as well gives 46,327.  That is 16,073 positions nobody can read yet, less 1,319 withdrawals that have not taken effect.</li>
+  <li>The unpublished round holds 36,994 answers, of which 17,754 record no supportable position.  This cycle created 9,535 rows, 6,716 of them of that kind, and edited 1,524 older ones.  The stored total rose 9,531, so four rows were removed.</li>
+  <li>679 people were researched for the first time.  4,154 people on the research map are there only because of the unpublished round.</li>
+  <li><code>inform.seasons</code> was read again: one round closed, one open, one still being assembled with no opening date.</li>
+  <li>The coverage table reconciles at 8,740 people and 75,964 answers, and all 51 state rows matched the map.</li>
+  <li>The 196 terms of office are the rows created this cycle.  169 ended in the past, 24 are being served today and three start on January 3.</li>
+  <li>California seats are counted as offices.  411 had their latest term end in the first half of December, and 402 have somebody serving.  Of the nine without, two are Palm Desert seats that were replaced by district seats, three are marked vacant and four are gaps in our records.</li>
+  <li>The portrait count is 10,427, against 10,177 on Friday.  999 have no usable rights statement, the same as Friday, so all 250 new ones carry one.  That table has no creation date, so new portraits are the difference between two counts.</li>
+  <li>&ldquo;More than 300 officials&rdquo; is 326 people across two changes whose contact details were read from official pages.</li>
+  <li><b>The vote total is an estimate.</b>  An exact count reads ten gigabytes, which our rules forbid against the production database.  The database&rsquo;s own running count is 24.9 million, and three one-per-cent samples gave 24.5 to 25.0 million.</li>
+  <li>The state vote import finished at 06:20 Pacific on December 27 with 32 of 32 states loaded.  It wrote 1,164,118 vote rows, most of them replacing rows we already held.</li>
+  <li>The state seats count covers upper, lower, executive and board offices with a November 3 winner and no term starting after that date: 104 executive, seven board, six education board and one Assembly seat.</li>
+  <li>The two Louisiana House winners came from runoffs.  Our records file them under the November 3 election.</li>
+  <li>The check on differing placements keys 10,189 of 46,627 rows and reports 372 groups covering 2,894 rows.</li>
+  <li>The own-words check was the sixth run on that group: 65 of 66 placements, with the pass mark of 63 set before the reading.  Fresh readers also gave a position to one of 30 blanks, and the limit was one.</li>
+  <li>The certified group of 57 was measured at 0.830 and 0.932 with a lower bound of 0.904 and no severe disagreements, against rulebook version 0.4.  The rulebook is now a draft 0.7.</li>
+  <li>Campaign-finance totals come from a summary rewritten once a day, last at 00:39 Pacific today.</li>
+  <li>The trivia bank reconciles exactly: 3,419, plus 288 written, less 288 expired.  Expiries are read from each question&rsquo;s own history.  Three of the new questions were still waiting to be retired when we counted.  Across the 2,925 questions without a seven-mark scale, the right answer sits at A 25.2%, B 27.1%, C 24.5% and D 23.1%.</li>
+  <li>Berkeley&rsquo;s import has refused 217 times since August 29.  One connection failure of a different kind is left out.</li>
+  <li>Reach figures are the 30 and 90 days ending <span data-auto="asof">December 29, 2026</span>.  Two exclusions apply to all of them: our own development and preview traffic, and an automated client that loads a front page and leaves.  Treasury&rsquo;s quarter reads 411 without them and 241 with them.</li>
+  <li>Our stand-in for the test-account filter was run both ways on one event and agreed, at 12 against 12.  The hostname list was reconciled and nothing on it is new.</li>
+  <li>The 934 visits ran to 1,411 sessions.  The clicked-through figure is a union of three events, so nobody is counted twice.</li>
+</ul>
+</details>
+
+<footer>
+  <b>This edition is permanently archived at <a href="/briefing/2026-12-29/" style="color:var(--gold)">empowered.vote/briefing/2026-12-29</a> and will not be edited after publication.</b>  In keeping with the platform&rsquo;s anti-partisan commitment, nothing in this report is colored red or blue.
+</footer>
+
+</div>
+
+<script src="section-marker.js"></script>
+
+<script src="coverage-maps.js"></script>
+
+<script src="briefing-picker.js"></script>
 </body>
 </html>

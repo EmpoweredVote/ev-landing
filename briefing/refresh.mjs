@@ -574,7 +574,14 @@ let commits30 = 0, reposCounted = 0;
 for (const r of REPOS) {
   if (!existsSync(r)) continue;
   try {
-    commits30 += Number(execFileSync('git', ['-C', r, 'rev-list', '--count', '--since=30 days ago', 'HEAD'], { encoding: 'utf8' }).trim());
+    // Count the PUBLISHED branch, not HEAD.  On 2026-12-29 the local EV-Accounts checkout was two
+    // weeks old and the page said ~1,300 where the answer was 1,972.  HEAD is the fallback for the
+    // one repo with no remote.  Fetch the repos first; this does not.
+    let ref = 'HEAD';
+    try {
+      ref = execFileSync('git', ['-C', r, 'symbolic-ref', '--short', 'refs/remotes/origin/HEAD'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    } catch { /* no origin */ }
+    commits30 += Number(execFileSync('git', ['-C', r, 'rev-list', '--count', '--since=30 days ago', ref], { encoding: 'utf8' }).trim());
     reposCounted++;
   } catch { /* repo unreadable; skip */ }
 }

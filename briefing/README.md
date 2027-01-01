@@ -1157,5 +1157,15 @@ Render redeploys automatically on push.  The script needs `DATABASE_URL`
   ended for good.  Only what is left after both is a gap in our records.
 - **A replaced officeholder can carry their portrait out of the count.**  Count portraits over people
   serving today, every time, and never subtract from the last edition's figure.
+- **The "Officials on file" map counts people whose term has not STARTED yet.**  Its test is only that
+  the term has not ended, so a seat waiting to change hands counts both people.  Indiana fell 2,734 to
+  2,412 on 2027-01-01 with nothing lost.  Expect the same drop after every big term start.
+- **`pool` is not all discovered names.**  Someone whose last term ends, with no candidacy and no
+  research, falls into it.  On 2027-01-01 that was 873 of 78,183.  Count them apart before saying
+  "waiting for review".
+- **The 30-day commit count reads `origin/HEAD` now, so fetch the sibling repos first.**  It read the
+  local `HEAD` until 2027-01-01, and a stale EV-Accounts checkout made it a third too low.
+- **Do not list opening the next season under "Decisions waiting".**  Its timing is settled by the
+  founder.  State what the unpublished round holds and stop there.
 - Update narrative sections in a strategy session (or by hand) whenever the
   story changes, not just the numbers.
